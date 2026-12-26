@@ -1084,16 +1084,16 @@ async function coreWordToPdf(buf){
 }
 async function coreWordToExcel(buf){
   var blocks=await docxBlocks(buf);
-  var sheets=[];var texts=[];
+  var rows=[];var tables=0,texts=0;
   blocks.forEach(function(b){
-    if(b.type==='table')sheets.push({name:'Table '+(sheets.length+1),rows:b.rows});
-    else if(b.text)texts.push([b.text]);
+    if(b.type==='table'){tables++;b.rows.forEach(function(r){rows.push(r);});}
+    else if(b.text){rows.push([b.text]);texts++;}
   });
-  if(!sheets.length){
-    if(!texts.length)throw new Error('EMPTY');
-    return {blob:xlsxBlob([{name:'Text',rows:texts}]),note:'No tables found — '+texts.length+' text lines placed in one column'};
-  }
-  return {blob:xlsxBlob(sheets),note:sheets.length+' table'+(sheets.length>1?'s':'')+' → '+sheets.length+' sheet'+(sheets.length>1?'s':'')};
+  if(!rows.length)throw new Error('EMPTY');
+  var parts=[];
+  if(texts)parts.push(texts+' text line'+(texts>1?'s':''));
+  if(tables)parts.push(tables+' table'+(tables>1?'s':''));
+  return {blob:xlsxBlob([{name:'Document',rows:rows}]),note:parts.join(' + ')+' → 1 sheet, in document order'};
 }
 async function coreWordToPpt(buf){
   var blocks=await docxBlocks(buf);
@@ -1161,6 +1161,7 @@ async function corePptxToExcel(buf){
   if(!slides.length)throw new Error('EMPTY');
   var sheets=slides.map(function(sl,idx){
     var rows=[];
+    if(sl.tables.length&&sl.lines.length)rows.push([sl.lines[0]]);
     sl.tables.forEach(function(tb,ti){if(ti>0)rows.push([]);tb.forEach(function(r){rows.push(r);});});
     if(!rows.length)rows=sl.lines.map(function(l){return [l];});
     if(!rows.length)rows=[['(No text on this slide.)']];

@@ -83,6 +83,8 @@ h2{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}
 .mini-btn{min-height:36px;min-width:36px;width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;padding:0;flex:none}
 .mini-btn:hover{border-color:var(--red);color:var(--red)}
 .drop.drag{border-color:var(--red);background:#FEF3F2}
+#dropOverlay{position:fixed;inset:10px;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.94);border:3px dashed var(--red);border-radius:16px;color:#1D2939;font-size:24px;font-weight:700;text-align:center;padding:24px;pointer-events:none}
+#dropOverlay.show{display:flex}
 .strength-track{height:10px;background:#EEF0F3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .strength-fill{height:100%;width:0;border-radius:99px;transition:width .25s}
 .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -187,6 +189,7 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--line);margi
 </head>
 <body>
 <div id="progressBar" aria-hidden="true"></div>
+<div id="dropOverlay" aria-hidden="true">Drop your file here</div>
 <header>
   <div class="wrap">
     <div class="hbar">
@@ -522,6 +525,7 @@ function dropHTML(accept,multiple,label){
   +'<div class="filelist" id="tList"></div>';
 }
 function bindDrop(onFiles){
+  window.KZ_DROP=onFiles;
   var drop=document.getElementById('tDrop'),inp=document.getElementById('tFile');
   drop.setAttribute('tabindex','0');drop.setAttribute('role','button');drop.setAttribute('aria-label','Choose or drop files');
   drop.addEventListener('click',function(){inp.click();});
@@ -1353,6 +1357,19 @@ if(window.KITZIVO_TOOL)id=window.KITZIVO_TOOL;
 if(!id){var seg=location.pathname.replace(/^\/+|\/+$/g,'');if(seg&&seg.indexOf('/')===-1)id=seg;}
 if(!id){var m=/[?&]tool=([a-z0-9-]+)/i.exec(location.search||'');if(m)id=m[1];}
 if(id&&toolById(id))openTool(id);
+})();
+</script>
+<script>
+/* Page-wide drag & drop: while a file tool is open, a file dropped anywhere
+   on the page goes to that tool, and the browser never opens the file. */
+(function(){
+  var ov=document.getElementById('dropOverlay'),depth=0;
+  function hasFiles(e){return e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0;}
+  function active(){var d=document.getElementById('tDrop');return !!(window.KZ_DROP&&d&&d.offsetParent!==null);}
+  window.addEventListener('dragenter',function(e){if(!hasFiles(e))return;e.preventDefault();if(!active())return;depth++;ov.classList.add('show');});
+  window.addEventListener('dragover',function(e){if(hasFiles(e))e.preventDefault();});
+  window.addEventListener('dragleave',function(e){if(!hasFiles(e))return;depth--;if(depth<=0){depth=0;ov.classList.remove('show');}});
+  window.addEventListener('drop',function(e){if(!hasFiles(e))return;e.preventDefault();depth=0;ov.classList.remove('show');if(active()&&e.dataTransfer.files.length)window.KZ_DROP(e.dataTransfer.files);});
 })();
 </script>
 </body>

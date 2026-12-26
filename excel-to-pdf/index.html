@@ -855,11 +855,52 @@ function sheetName(name,used){
   while(used[n]){n=base.slice(0,27)+' ('+(i++)+')';}
   used[n]=1;return n;
 }
+/* A cell's own fill colour as 'RRGGBB', from SheetJS cellStyles data.
+   Only solid pattern fills with an explicit RGB are honoured; theme colours
+   and anything else come back null (= no fill, stay neutral). SheetJS CE does
+   not expose fonts, borders or alignment, so those can never be invented here. */
+function cellFillHex(cell){
+  if(!cell||!cell.s)return null;
+  var s=cell.s;
+  if(s.patternType&&s.patternType!=='solid')return null;
+  var fg=s.fgColor;
+  if(!fg||fg.rgb==null)return null;
+  var rgb=String(fg.rgb);
+  if(rgb.length===8)rgb=rgb.slice(2);
+  if(!/^[0-9A-Fa-f]{6}$/.test(rgb))return null;
+  return rgb.toUpperCase();
+}
+function hexRgb(hex){return [parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)];}
+/* Readable text colour ON a fill of the given hex: white on dark fills, dark on light. */
+function textOnHex(hex){
+  var c=hexRgb(hex);
+  return (0.299*c[0]+0.587*c[1]+0.114*c[2])<140?[255,255,255]:[36,36,36];
+}
 function xlsxSheets(buf){
-  var wb=XLSX.read(buf,{type:'array'});
+  var wb=XLSX.read(buf,{type:'array',cellStyles:true});
   return wb.SheetNames.map(function(n){
-    var rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false});
-    return {name:n,rows:trimRows(rows)};
+    var ws=wb.Sheets[n];
+    var raw=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+    var fills=raw.map(function(row,r){
+      return row.map(function(_,c){return cellFillHex(ws[XLSX.utils.encode_cell({r:r,c:c})]);});
+    });
+    var rows=trimRows(raw);
+    var h=rows.length,w=h?rows[0].length:0;
+    fills=fills.slice(0,h).map(function(fr){var out=fr.slice(0,w);while(out.length<w)out.push(null);return out;});
+    var merges=[];
+    (ws['!merges']||[]).forEach(function(m){
+      var r=m.s.r,c=m.s.c,rs=m.e.r-m.s.r+1,cs=m.e.c-m.s.c+1;
+      if(r>=h||c>=w)return;
+      rs=Math.min(rs,h-r);cs=Math.min(cs,w-c);
+      if(rs>1||cs>1)merges.push({r:r,c:c,rs:rs,cs:cs});
+    });
+    var colW=[];
+    for(var i=0;i<w;i++){
+      var col=ws['!cols']&&ws['!cols'][i];
+      var cw=col?(col.wch||col.width):null;
+      colW.push(cw&&cw>0?cw:8.43);
+    }
+    return {name:n,rows:rows,fills:fills,merges:merges,colW:colW};
   });
 }
 function xlsxBlob(sheetList){
@@ -868,54 +909,317 @@ function xlsxBlob(sheetList){
   var out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
   return new Blob([out],{type:XLSX_MIME});
 }
-/* Word (.docx) -> block list: headings, paragraphs, bullets, tables */
+/* Word (.docx) -> block list: headings, paragraphs, bullets, tables, images.
+   Text blocks keep mammoth's run-level markup as `runs` ([{text,bold,italic}])
+   so converters can honour the file's own bold/italic instead of flattening
+   everything to plain text. `text` stays the plain string for simple users. */
 async function docxBlocks(buf){
   var r=await mammoth.convertToHtml({arrayBuffer:buf});
   var d=new DOMParser().parseFromString(r.value,'text/html');
   function tableOf(tbl){var rows=[];Array.prototype.forEach.call(tbl.rows,function(tr){var cells=[];Array.prototype.forEach.call(tr.cells,function(td){cells.push(td.textContent.replace(/\s+/g,' ').trim());});rows.push(cells);});return trimRows(rows);}
+  function runsOf(el){
+    var runs=[];
+    function walk(node,bold,italic){
+      Array.prototype.forEach.call(node.childNodes,function(ch){
+        if(ch.nodeType===3){if(ch.textContent)runs.push({text:ch.textContent,bold:bold,italic:italic});}
+        else if(ch.nodeType===1){
+          var t=ch.tagName.toLowerCase();
+          if(t==='img'||t==='br')return;
+          walk(ch,bold||t==='strong'||t==='b',italic||t==='em'||t==='i');
+        }
+      });
+    }
+    walk(el,false,false);
+    if(runs.length){
+      runs[0].text=runs[0].text.replace(/^\s+/,'');
+      runs[runs.length-1].text=runs[runs.length-1].text.replace(/\s+$/,'');
+      runs=runs.filter(function(rn){return rn.text!=='';});
+    }
+    return runs;
+  }
+  function imagesOf(el){
+    var imgs=[];
+    Array.prototype.forEach.call(el.querySelectorAll('img'),function(im){var src=im.getAttribute('src');if(src&&src.indexOf('data:')===0)imgs.push(src);});
+    return imgs;
+  }
+  function pushTextBlock(el,type,level){
+    var t=el.textContent.trim();
+    if(t){var b={type:type,text:t,runs:runsOf(el)};if(level)b.level=level;blocks.push(b);}
+    imagesOf(el).forEach(function(src){blocks.push({type:'image',src:src});});
+  }
   var blocks=[];
   Array.prototype.forEach.call(d.body.childNodes,function(el){
     if(el.nodeType!==1)return;
     var tag=el.tagName.toLowerCase();
-    if(/^h[1-6]$/.test(tag)){var t=el.textContent.trim();if(t)blocks.push({type:'heading',level:parseInt(tag.charAt(1),10),text:t});}
-    else if(tag==='p'){var p=el.textContent.trim();if(p)blocks.push({type:'para',text:p});}
-    else if(tag==='ul'||tag==='ol'){Array.prototype.forEach.call(el.children,function(li){var lt=li.textContent.trim();if(lt)blocks.push({type:'bullet',text:lt});});}
+    if(/^h[1-6]$/.test(tag))pushTextBlock(el,'heading',parseInt(tag.charAt(1),10));
+    else if(tag==='p')pushTextBlock(el,'para');
+    else if(tag==='ul'||tag==='ol'){Array.prototype.forEach.call(el.children,function(li){pushTextBlock(li,'bullet');});}
     else if(tag==='table'){var tb=tableOf(el);if(tb.length)blocks.push({type:'table',rows:tb});}
+    else if(tag==='img'){var src=el.getAttribute('src');if(src&&src.indexOf('data:')===0)blocks.push({type:'image',src:src});}
   });
   return blocks;
 }
-/* PowerPoint (.pptx) -> per-slide text lines + tables, read from the slide XML */
-async function pptxSlides(buf){
+/* PowerPoint (.pptx) parsing. The zip the converters already open contains far
+   more than text: slide backgrounds, per-run font sizes/colours/bold, table
+   cell fills and spans, and the slide's images with their positions. The
+   parser below reads all of it so outputs can follow the FILE's design.
+   pptxSlides() projects the rich parse back to the plain {lines, tables}
+   shape (plus extras) that the Word/Excel converters have always used. */
+function childTag(el,name){
+  if(!el)return null;
+  for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===1&&n.tagName===name)return n;}
+  return null;
+}
+function childTags(el,name){
+  var out=[];
+  if(!el)return out;
+  for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===1&&n.tagName===name)out.push(n);}
+  return out;
+}
+function emuPt(v){return (v||0)/12700;}
+/* Solid-fill colour ('RRGGBB') under an element (rPr, tcPr, bgPr...), resolving
+   srgbClr directly and schemeClr/sysClr through the theme colour map. */
+function fillHexOf(el,theme){
+  if(!el)return null;
+  var sf=childTag(el,'a:solidFill');
+  if(!sf)return null;
+  var sr=childTag(sf,'a:srgbClr');
+  if(sr&&sr.getAttribute('val'))return sr.getAttribute('val').toUpperCase();
+  var sc=childTag(sf,'a:schemeClr');
+  if(sc&&theme){var v=theme[sc.getAttribute('val')];if(v)return v;}
+  var sy=childTag(sf,'a:sysClr');
+  if(sy&&sy.getAttribute('lastClr'))return sy.getAttribute('lastClr').toUpperCase();
+  return null;
+}
+function pptxBg(d,theme){
+  var bg=d.getElementsByTagName('p:bg')[0];
+  if(!bg)return null;
+  var bgPr=childTag(bg,'p:bgPr');
+  return bgPr?fillHexOf(bgPr,theme):null;
+}
+async function pptxRels(zip,path){
+  var map={};
+  var f=zip.files[path];
+  if(!f)return map;
+  var d=new DOMParser().parseFromString(await f.async('string'),'text/xml');
+  Array.prototype.forEach.call(d.getElementsByTagName('Relationship'),function(r){
+    map[r.getAttribute('Id')]={target:r.getAttribute('Target'),type:r.getAttribute('Type')};
+  });
+  return map;
+}
+function resolvePptxTarget(baseDir,target){
+  if(!target)return '';
+  if(target.charAt(0)==='/')return target.replace(/^\/+/,'');
+  var parts=(baseDir+'/'+target).split('/');var out=[];
+  parts.forEach(function(p){if(p==='..')out.pop();else if(p&&p!=='.')out.push(p);});
+  return out.join('/');
+}
+function pptxXfrm(container){
+  if(!container)return null;
+  var x=childTag(container,'a:xfrm');
+  if(!x)return null;
+  var off=childTag(x,'a:off'),ext=childTag(x,'a:ext');
+  if(!off||!ext)return null;
+  return {x:emuPt(parseInt(off.getAttribute('x'),10)||0),y:emuPt(parseInt(off.getAttribute('y'),10)||0),w:emuPt(parseInt(ext.getAttribute('cx'),10)||0),h:emuPt(parseInt(ext.getAttribute('cy'),10)||0)};
+}
+function pptxPara(p,theme){
+  var pPr=childTag(p,'a:pPr');
+  var align=pPr?pPr.getAttribute('algn'):null;
+  var bullet=!!(pPr&&childTag(pPr,'a:buChar'));
+  var defSz=null;
+  if(pPr){var defRPr=childTag(pPr,'a:defRPr');if(defRPr&&defRPr.getAttribute('sz'))defSz=parseInt(defRPr.getAttribute('sz'),10)/100;}
+  var runs=[];
+  Array.prototype.forEach.call(p.childNodes,function(ch){
+    if(ch.nodeType!==1)return;
+    if(ch.tagName==='a:br'){runs.push({text:'',brk:true,bold:false,italic:false,size:null,color:null});return;}
+    if(ch.tagName!=='a:r'&&ch.tagName!=='a:fld')return;
+    var rPr=childTag(ch,'a:rPr');
+    var tEl=childTag(ch,'a:t');
+    runs.push({
+      text:tEl?tEl.textContent:'',
+      size:rPr&&rPr.getAttribute('sz')?parseInt(rPr.getAttribute('sz'),10)/100:null,
+      bold:!!(rPr&&rPr.getAttribute('b')==='1'),
+      italic:!!(rPr&&rPr.getAttribute('i')==='1'),
+      color:rPr?fillHexOf(rPr,theme):null
+    });
+  });
+  var endPr=childTag(p,'a:endParaRPr');
+  var size=null,color=null,i;
+  for(i=0;i<runs.length;i++){if(runs[i].text){size=runs[i].size;break;}}
+  if(size==null)size=defSz;
+  if(size==null&&endPr&&endPr.getAttribute('sz'))size=parseInt(endPr.getAttribute('sz'),10)/100;
+  for(i=0;i<runs.length;i++){if(runs[i].text&&runs[i].color){color=runs[i].color;break;}}
+  if(!color&&endPr)color=fillHexOf(endPr,theme);
+  return {align:align,bullet:bullet,runs:runs,text:runs.map(function(r){return r.text;}).join(''),size:size,color:color};
+}
+function pptxTextEl(frameEl,theme){
+  var spPr=childTag(frameEl,'p:spPr');
+  var xf=pptxXfrm(spPr);
+  var txBody=childTag(frameEl,'p:txBody');
+  if(!txBody)return null;
+  var bodyPr=childTag(txBody,'a:bodyPr');
+  var ins={l:7.2,r:7.2,t:3.6,b:3.6},anchor='t';
+  if(bodyPr){
+    ['l','r','t','b'].forEach(function(k){var v=bodyPr.getAttribute(k+'Ins');if(v!=null)ins[k]=emuPt(parseInt(v,10)||0);});
+    anchor=bodyPr.getAttribute('anchor')||'t';
+  }
+  var paras=[];
+  childTags(txBody,'a:p').forEach(function(p){paras.push(pptxPara(p,theme));});
+  if(!paras.some(function(pa){return pa.text.trim();}))return null;
+  var phEl=frameEl.getElementsByTagName('p:ph')[0];
+  return {kind:'text',x:xf?xf.x:null,y:xf?xf.y:null,w:xf?xf.w:null,h:xf?xf.h:null,ins:ins,anchor:anchor,paras:paras,ph:phEl?phEl.getAttribute('type'):null};
+}
+function pptxTableEl(gf,theme){
+  var xf=pptxXfrm(gf);
+  var tbl=gf.getElementsByTagName('a:tbl')[0];
+  if(!tbl)return null;
+  var colPt=[];
+  var grid=childTag(tbl,'a:tblGrid');
+  if(grid)childTags(grid,'a:gridCol').forEach(function(gc){colPt.push(emuPt(parseInt(gc.getAttribute('w'),10)||0));});
+  var textRows=[],fillGrid=[],merges=[],fontSize=null;
+  var colOrigin={};
+  childTags(tbl,'a:tr').forEach(function(tr,r){
+    var tRow=[],fRow=[],rowOrigin=null;
+    childTags(tr,'a:tc').forEach(function(tc,c){
+      tRow.push(Array.prototype.map.call(tc.getElementsByTagName('a:t'),function(t){return t.textContent;}).join('').replace(/\s+/g,' ').trim());
+      var tcPr=childTag(tc,'a:tcPr');
+      fRow.push(tcPr?fillHexOf(tcPr,theme):null);
+      if(fontSize==null){var rEl=tc.getElementsByTagName('a:rPr')[0];if(rEl&&rEl.getAttribute('sz'))fontSize=parseInt(rEl.getAttribute('sz'),10)/100;}
+      var gs=parseInt(tc.getAttribute('gridSpan')||'1',10),rs=parseInt(tc.getAttribute('rowSpan')||'1',10);
+      var hM=tc.getAttribute('hMerge')==='1'||tc.getAttribute('hMerge')==='true';
+      var vM=tc.getAttribute('vMerge')==='1'||tc.getAttribute('vMerge')==='true';
+      if(hM&&rowOrigin)rowOrigin.cs=Math.max(rowOrigin.cs,c-rowOrigin.c+1);
+      else if(vM&&colOrigin[c])colOrigin[c].rs=Math.max(colOrigin[c].rs,r-colOrigin[c].r+1);
+      else if(gs>1||rs>1){var m={r:r,c:c,rs:rs,cs:gs};merges.push(m);rowOrigin=m;colOrigin[c]=m;}
+      else{rowOrigin=null;if(!vM)colOrigin[c]=null;}
+    });
+    textRows.push(tRow);fillGrid.push(fRow);
+  });
+  var rows=trimRows(textRows);
+  var h=rows.length,w=h?rows[0].length:0;
+  if(!h)return null;
+  var fills=fillGrid.slice(0,h).map(function(fr){var out=fr.slice(0,w);while(out.length<w)out.push(null);return out;});
+  merges=merges.filter(function(m){return m.r<h&&m.c<w;}).map(function(m){return {r:m.r,c:m.c,rs:Math.min(m.rs,h-m.r),cs:Math.min(m.cs,w-m.c)};}).filter(function(m){return m.rs>1||m.cs>1;});
+  return {kind:'table',x:xf?xf.x:null,y:xf?xf.y:null,w:xf?xf.w:null,rows:rows,fills:fills,merges:merges,colPt:colPt.slice(0,w),fontSize:fontSize};
+}
+function imgPxSize(bytes,ext){
+  try{
+    if(ext==='png'&&bytes.length>24){
+      var w=((bytes[16]<<24)|(bytes[17]<<16)|(bytes[18]<<8)|bytes[19])>>>0;
+      var h=((bytes[20]<<24)|(bytes[21]<<16)|(bytes[22]<<8)|bytes[23])>>>0;
+      if(w&&h)return [w,h];
+    }else if(ext==='gif'&&bytes.length>10){
+      return [bytes[6]|(bytes[7]<<8),bytes[8]|(bytes[9]<<8)];
+    }else if(ext==='jpg'||ext==='jpeg'){
+      var i=2;
+      while(i+9<bytes.length){
+        if(bytes[i]!==0xFF){i++;continue;}
+        var mk=bytes[i+1];
+        if(mk===0xC0||mk===0xC2){return [((bytes[i+7]<<8)|bytes[i+8]),((bytes[i+5]<<8)|bytes[i+6])];}
+        if(mk===0xD8||mk===0x01){i+=2;continue;}
+        var len=(bytes[i+2]<<8)|bytes[i+3];
+        if(len<2)break;
+        i+=2+len;
+      }
+    }
+  }catch(e){}
+  return null;
+}
+async function pptxPicEl(picEl,zip,rels){
+  var blip=picEl.getElementsByTagName('a:blip')[0];
+  if(!blip)return null;
+  var rid=blip.getAttribute('r:embed');
+  if(!rid){for(var i=0;i<blip.attributes.length;i++){if(blip.attributes[i].localName==='embed'){rid=blip.attributes[i].value;break;}}}
+  var rel=rid&&rels[rid];
+  if(!rel)return null;
+  var target=resolvePptxTarget('ppt/slides',rel.target);
+  var f=zip.files[target];
+  if(!f)return null;
+  var xf=pptxXfrm(childTag(picEl,'p:spPr'));
+  var ext=(target.split('.').pop()||'png').toLowerCase();
+  var bytes=await f.async('uint8array');
+  var b64=await f.async('base64');
+  var mime=ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='gif'?'image/gif':ext==='bmp'?'image/bmp':'image/png';
+  var px=imgPxSize(bytes,ext);
+  return {kind:'pic',x:xf?xf.x:0,y:xf?xf.y:0,w:xf?xf.w:0,h:xf?xf.h:0,
+    dataUrl:'data:'+mime+';base64,'+b64,format:(ext==='jpg'||ext==='jpeg')?'JPEG':(ext==='gif'?'GIF':'PNG'),
+    ext:ext==='jpeg'?'jpg':ext,bytes:bytes,px:px?px[0]:null,py:px?px[1]:null};
+}
+async function pptxWalk(node,zip,rels,theme,elements){
+  for(var i=0;i<node.childNodes.length;i++){
+    var ch=node.childNodes[i];
+    if(ch.nodeType!==1)continue;
+    if(ch.tagName==='p:sp'){var te=pptxTextEl(ch,theme);if(te)elements.push(te);}
+    else if(ch.tagName==='p:pic'){var pe=await pptxPicEl(ch,zip,rels);if(pe)elements.push(pe);}
+    else if(ch.tagName==='p:graphicFrame'){
+      if(ch.getElementsByTagName('a:tbl').length){var tbe=pptxTableEl(ch,theme);if(tbe)elements.push(tbe);}
+    }
+    else if(ch.tagName==='p:grpSp'){await pptxWalk(ch,zip,rels,theme,elements);}
+  }
+}
+async function pptxParse(buf){
   var zip=await JSZip.loadAsync(buf);
+  var theme={};
+  if(zip.files['ppt/theme/theme1.xml']){
+    var td=new DOMParser().parseFromString(await zip.files['ppt/theme/theme1.xml'].async('string'),'text/xml');
+    var scheme=td.getElementsByTagName('a:clrScheme')[0];
+    if(scheme)Array.prototype.forEach.call(scheme.childNodes,function(n){
+      if(n.nodeType!==1)return;
+      var nm=n.tagName.replace(/^a:/,'');
+      var sr=childTag(n,'a:srgbClr'),sy=childTag(n,'a:sysClr');
+      if(sr&&sr.getAttribute('val'))theme[nm]=sr.getAttribute('val').toUpperCase();
+      else if(sy&&sy.getAttribute('lastClr'))theme[nm]=sy.getAttribute('lastClr').toUpperCase();
+    });
+  }
+  var slideW=12192000,slideH=6858000;
+  if(zip.files['ppt/presentation.xml']){
+    var pd=new DOMParser().parseFromString(await zip.files['ppt/presentation.xml'].async('string'),'text/xml');
+    var szEl=pd.getElementsByTagName('p:sldSz')[0];
+    if(szEl){slideW=parseInt(szEl.getAttribute('cx'),10)||slideW;slideH=parseInt(szEl.getAttribute('cy'),10)||slideH;}
+  }
   var names=Object.keys(zip.files).filter(function(n){return /^ppt\/slides\/slide\d+\.xml$/.test(n);});
   names.sort(function(a,b){return parseInt(a.match(/slide(\d+)\.xml/)[1],10)-parseInt(b.match(/slide(\d+)\.xml/)[1],10);});
   var slides=[];
   for(var i=0;i<names.length;i++){
     var xml=await zip.files[names[i]].async('string');
     var d=new DOMParser().parseFromString(xml,'text/xml');
-    var tables=[];
-    Array.prototype.forEach.call(d.getElementsByTagName('a:tbl'),function(tbl){
-      var rows=[];
-      Array.prototype.forEach.call(tbl.getElementsByTagName('a:tr'),function(tr){
-        var cells=[];
-        Array.prototype.forEach.call(tr.getElementsByTagName('a:tc'),function(tc){
-          cells.push(Array.prototype.map.call(tc.getElementsByTagName('a:t'),function(t){return t.textContent;}).join('').replace(/\s+/g,' ').trim());
-        });
-        rows.push(cells);
-      });
-      rows=trimRows(rows);if(rows.length)tables.push(rows);
-    });
-    var lines=[];
-    Array.prototype.forEach.call(d.getElementsByTagName('a:p'),function(p){
-      var node=p,inTbl=false;
-      while(node){if(node.tagName==='a:tbl'){inTbl=true;break;}node=node.parentNode;}
-      if(inTbl)return;
-      var t=Array.prototype.map.call(p.getElementsByTagName('a:t'),function(x){return x.textContent;}).join('').replace(/\s+/g,' ').trim();
-      if(t)lines.push(t);
-    });
-    slides.push({lines:lines,tables:tables});
+    var base=names[i].split('/').pop();
+    var rels=await pptxRels(zip,'ppt/slides/_rels/'+base+'.rels');
+    var bg=pptxBg(d,theme);
+    if(!bg){
+      for(var rid in rels){
+        if(/slideLayout$/.test(rels[rid].type||'')){
+          var lp=resolvePptxTarget('ppt/slides',rels[rid].target);
+          if(zip.files[lp]){var ld=new DOMParser().parseFromString(await zip.files[lp].async('string'),'text/xml');bg=pptxBg(ld,theme);}
+          break;
+        }
+      }
+    }
+    var elements=[];
+    var spTree=d.getElementsByTagName('p:spTree')[0];
+    if(spTree)await pptxWalk(spTree,zip,rels,theme,elements);
+    slides.push({bg:bg,wPt:emuPt(slideW),hPt:emuPt(slideH),elements:elements});
   }
   return slides;
+}
+/* PowerPoint (.pptx) -> per-slide text lines + tables (plain projection of
+   pptxParse, with the parsed styling kept alongside for richer converters) */
+async function pptxSlides(buf){
+  var parsed=await pptxParse(buf);
+  return parsed.map(function(sl){
+    var lines=[],lineInfo=[],tables=[],tableData=[],images=[];
+    sl.elements.forEach(function(el){
+      if(el.kind==='text'){
+        el.paras.forEach(function(pa){
+          var t=pa.text.replace(/\s+/g,' ').trim();
+          if(t){lines.push(t);lineInfo.push({size:pa.size,bold:pa.runs.some(function(r){return r.bold;}),color:pa.color});}
+        });
+      }
+      else if(el.kind==='table'){tables.push(el.rows);tableData.push(el);}
+      else if(el.kind==='pic'){images.push(el);}
+    });
+    return {lines:lines,lineInfo:lineInfo,tables:tables,tableData:tableData,images:images,bg:sl.bg};
+  });
 }
 /* PDF -> per-page text lines grouped by vertical position (pdf.js) */
 function pdfPageLines(items){
@@ -969,17 +1273,49 @@ function docxBorders(){
   var D=window.docx;var b={style:D.BorderStyle.SINGLE,size:4,color:'C9CED6'};
   return {top:b,bottom:b,left:b,right:b,insideHorizontal:b,insideVertical:b};
 }
-function docxTable(rows){
+/* rows -> Word table. opts (optional) carries the source file's own styling:
+   fills ('RRGGBB' per cell), merges ({r,c,rs,cs}), colW (relative widths) and
+   boldFirstRow:false to stop the house bold-first-row when the caller already
+   has the file's real styling. Without opts the historic behaviour is kept. */
+function docxTable(rows,opts){
+  opts=opts||{};
   var D=window.docx;var w=0;
   rows.forEach(function(r){if(r.length>w)w=r.length;});
-  return new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},borders:docxBorders(),rows:rows.map(function(r,ri){
+  var merges=opts.merges||[];
+  var covered={};
+  merges.forEach(function(m){for(var r=m.r;r<m.r+m.rs;r++)for(var c=m.c;c<m.c+m.cs;c++){if(r!==m.r||c!==m.c)covered[r+','+c]=1;}});
+  var colWidths=null;
+  if(opts.colW&&opts.colW.length===w){
+    var sum=opts.colW.reduce(function(a,b){return a+b;},0)||1;
+    colWidths=opts.colW.map(function(cw){return Math.max(240,Math.round(9360*cw/sum));});
+  }
+  var tableOpts={width:{size:100,type:D.WidthType.PERCENTAGE},borders:docxBorders(),rows:rows.map(function(r,ri){
     var cells=[];
     for(var i=0;i<w;i++){
+      if(covered[ri+','+i])continue;
       var txt=r[i]==null?'':String(r[i]);
-      cells.push(new D.TableCell({children:[new D.Paragraph({children:[new D.TextRun({text:txt,bold:ri===0})]})]}));
+      var f=opts.fills&&opts.fills[ri]?opts.fills[ri][i]:null;
+      var runOpts={text:txt,bold:opts.boldFirstRow===false?false:ri===0};
+      var cellOpts={};
+      if(f){
+        cellOpts.shading={type:D.ShadingType.CLEAR,color:'auto',fill:f};
+        runOpts.color=textOnHex(f)[0]===255?'FFFFFF':'242424';
+      }
+      cellOpts.children=[new D.Paragraph({children:[new D.TextRun(runOpts)]})];
+      merges.forEach(function(m){if(m.r===ri&&m.c===i){if(m.cs>1)cellOpts.columnSpan=m.cs;if(m.rs>1)cellOpts.rowSpan=m.rs;}});
+      cells.push(new D.TableCell(cellOpts));
     }
     return new D.TableRow({children:cells});
-  })});
+  })};
+  if(colWidths)tableOpts.columnWidths=colWidths;
+  return new D.Table(tableOpts);
+}
+function docxImagePara(im){
+  var D=window.docx;
+  var w=im.px||480,h=im.py||360;
+  if(w>600){h=Math.round(h*600/w);w=600;}
+  var type=(im.ext==='jpg'||im.ext==='gif'||im.ext==='bmp')?im.ext:'png';
+  return new D.Paragraph({children:[new D.ImageRun({data:im.bytes,transformation:{width:w,height:h},type:type})]});
 }
 async function docxBlob(children){
   var D=window.docx;
@@ -997,7 +1333,48 @@ function docxPara(text,bold){
 /* jsPDF helpers */
 function jsPdfTable(doc,rows,y,margin){
   var head=rows.length?[rows[0]]:[];var body=rows.slice(1);
-  doc.autoTable({head:head,body:body,startY:y,margin:{left:margin,right:margin},styles:{fontSize:8,cellPadding:3,overflow:'linebreak'},headStyles:{fillColor:[217,45,32],textColor:255,fontStyle:'bold'}});
+  doc.autoTable({head:head,body:body,startY:y,margin:{left:margin,right:margin},theme:'plain',styles:{fontSize:8,cellPadding:3,overflow:'linebreak'},headStyles:{fillColor:[242,242,242],textColor:[36,36,36],fontStyle:'bold'}});
+  return doc.lastAutoTable.finalY;
+}
+/* AutoTable from a styled grid {rows, fills, merges, colW}: every cell keeps
+   the source file's own fill (readable text colour derived from that fill);
+   no brand colours are ever introduced. opts: greyFirstRow (cells in row 0
+   without a fill get a neutral light grey), colPt (explicit pt column widths
+   instead of colW proportions), fontSize. */
+function autoTableGrid(doc,grid,y,margin,opts){
+  opts=opts||{};
+  var rows=grid.rows,fills=grid.fills||[],merges=grid.merges||[];
+  var covered={};
+  merges.forEach(function(m){for(var r=m.r;r<m.r+m.rs;r++)for(var c=m.c;c<m.c+m.cs;c++){if(r!==m.r||c!==m.c)covered[r+','+c]=1;}});
+  var body=rows.map(function(row,r){
+    var out=[];
+    row.forEach(function(txt,c){
+      if(covered[r+','+c])return;
+      var cell={content:txt};
+      merges.forEach(function(m){if(m.r===r&&m.c===c){if(m.cs>1)cell.colSpan=m.cs;if(m.rs>1)cell.rowSpan=m.rs;}});
+      var f=fills[r]?fills[r][c]:null;
+      var st={};
+      if(f){st.fillColor=hexRgb(f);st.textColor=textOnHex(f);}
+      else if(r===0&&opts.greyFirstRow)st.fillColor=[242,242,242];
+      if(opts.fontSize)st.fontSize=opts.fontSize;
+      if(Object.keys(st).length)cell.styles=st;
+      out.push(cell);
+    });
+    return out;
+  });
+  var colStyles=null;
+  if(opts.colPt&&opts.colPt.length){
+    colStyles={};
+    opts.colPt.forEach(function(cw,i){if(cw>0)colStyles[i]={cellWidth:cw};});
+  }else if(grid.colW&&grid.colW.length){
+    var avail=doc.internal.pageSize.getWidth()-margin.left-margin.right;
+    var sum=grid.colW.reduce(function(a,b){return a+b;},0)||1;
+    colStyles={};
+    grid.colW.forEach(function(cw,i){colStyles[i]={cellWidth:avail*cw/sum};});
+  }
+  var atOpts={body:body,startY:y,margin:margin,theme:'plain',styles:{fontSize:opts.fontSize||8,cellPadding:3,overflow:'linebreak',textColor:[36,36,36]}};
+  if(colStyles)atOpts.columnStyles=colStyles;
+  doc.autoTable(atOpts);
   return doc.lastAutoTable.finalY;
 }
 /* ---------- conversion cores: ArrayBuffer in, {blob|pptx, note} out ---------- */
@@ -1007,15 +1384,16 @@ async function coreExcelToPdf(buf){
   var doc=null,totalRows=0;
   sheets.forEach(function(sh,idx){
     var cols=sh.rows.length?sh.rows[0].length:0;
-    var orient=cols>5?'landscape':'portrait';
+    var totalW=(sh.colW||[]).reduce(function(a,b){return a+b;},0);
+    var orient=(cols>5||totalW>95)?'landscape':'portrait';
     if(!doc)doc=new window.jspdf.jsPDF({orientation:orient,unit:'pt',format:'a4'});
     else doc.addPage('a4',orient);
-    var pw=doc.internal.pageSize.getWidth(),margin=36;
+    var margin=36;
     doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(36,36,36);
     doc.text(sh.name,margin,42);
     totalRows+=sh.rows.length;
     if(!sh.rows.length){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('(This sheet is empty.)',margin,66);return;}
-    jsPdfTable(doc,sh.rows,54,margin);
+    autoTableGrid(doc,sh,54,{left:margin,right:margin},{greyFirstRow:true});
   });
   return {blob:doc.output('blob'),note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalRows+' rows'};
 }
@@ -1027,7 +1405,7 @@ async function coreExcelToWord(buf){
     if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
     children.push(docxHeading(sh.name,1));
     totalRows+=sh.rows.length;
-    if(sh.rows.length)children.push(docxTable(sh.rows));
+    if(sh.rows.length)children.push(docxTable(sh.rows,{fills:sh.fills,merges:sh.merges,colW:sh.colW,boldFirstRow:false}));
     else children.push(docxPara('(This sheet is empty.)'));
   });
   var blob=await docxBlob(children);
@@ -1039,6 +1417,30 @@ async function coreExcelToPpt(buf){
   var pptx=new PptxGenJS();
   pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
   var totalSlides=0;
+  /* One cell of the sheet as a PptxGenJS table cell: the file's own fill (and a
+     readable text colour on it) or nothing — never a house colour. Spans are
+     clamped to the rows actually present on this slide. */
+  function pptCell(sh,r,c,included){
+    var o={text:sh.rows[r][c]==null?'':String(sh.rows[r][c]),options:{}};
+    var f=sh.fills&&sh.fills[r]?sh.fills[r][c]:null;
+    if(f){o.options.fill={color:f};o.options.color=textOnHex(f)[0]===255?'FFFFFF':'242424';}
+    (sh.merges||[]).forEach(function(m){
+      if(m.r===r&&m.c===c){
+        if(m.cs>1)o.options.colspan=m.cs;
+        var rs=0;included.forEach(function(gr){if(gr>=m.r&&gr<m.r+m.rs)rs++;});
+        if(rs>1)o.options.rowspan=rs;
+      }
+    });
+    return o;
+  }
+  function coveredCell(sh,r,c,includedSet){
+    var cov=false;
+    (sh.merges||[]).forEach(function(m){
+      if(cov)return;
+      if(r>=m.r&&r<m.r+m.rs&&c>=m.c&&c<m.c+m.cs&&(r!==m.r||c!==m.c)&&includedSet[r])cov=true;
+    });
+    return cov;
+  }
   sheets.forEach(function(sh){
     var rows=sh.rows;
     if(!rows.length){
@@ -1047,16 +1449,25 @@ async function coreExcelToPpt(buf){
       s0.addText('This sheet is empty.',{x:0.5,y:1.3,w:12.3,h:0.6,fontSize:14,color:'595959'});
       return;
     }
-    var head=rows[0],body=rows.slice(1),per=14,chunks=[];
+    var body=rows.slice(1),per=14,chunks=[];
     if(!body.length)chunks.push([]);
     for(var i=0;i<body.length;i+=per)chunks.push(body.slice(i,i+per));
-    var ncols=head.length;
-    var colW=[];for(var c=0;c<ncols;c++)colW.push(12.3/ncols);
+    var ncols=rows[0].length;
+    var wsum=(sh.colW||[]).reduce(function(a,b){return a+b;},0)||ncols;
+    var colW=(sh.colW||[]).map(function(cw){return 12.3*cw/wsum;});
+    while(colW.length<ncols)colW.push(12.3/ncols);
     chunks.forEach(function(chunk,ci){
       var s=pptx.addSlide();totalSlides++;
       s.addText(sh.name+(ci>0?' (continued)':''),{x:0.5,y:0.3,w:12.3,h:0.65,fontSize:24,bold:true,color:'242424'});
-      var tbl=[head.map(function(h){return {text:String(h),options:{bold:true,fill:{color:'D92D20'},color:'FFFFFF'}};})];
-      chunk.forEach(function(r){tbl.push(r.map(function(c){return String(c);}));});
+      var included=[0],includedSet={0:1};
+      chunk.forEach(function(_,li){included.push(li+1);includedSet[li+1]=1;});
+      function buildRow(gr){
+        var out=[];
+        for(var c=0;c<ncols;c++){if(!coveredCell(sh,gr,c,includedSet))out.push(pptCell(sh,gr,c,included));}
+        return out;
+      }
+      var tbl=[buildRow(0)];
+      chunk.forEach(function(_,li){tbl.push(buildRow(li+1));});
       s.addTable(tbl,{x:0.5,y:1.15,w:12.3,colW:colW,fontSize:ncols>6?10:12,border:{pt:0.5,color:'D9DEE6'},valign:'middle'});
     });
   });
@@ -1067,22 +1478,65 @@ async function coreWordToPdf(buf){
   var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
   var W=595.28,H=841.89,M=48,maxW=W-2*M,y=58;
   function need(h){if(y+h>H-50){doc.addPage();y=58;}}
-  function write(text,size,bold,indent,before,after){
+  function fontFor(b,i){return b&&i?'bolditalic':b?'bold':i?'italic':'normal';}
+  /* Render a block's own runs (the file's bold/italic survive), word-wrapped
+     across mixed styles. baseBold is for headings, whose weight is structural. */
+  function writeRuns(runs,size,baseBold,indent,before,after){
     if(before)y+=before;
-    doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
-    var lines=doc.splitTextToSize(text,maxW-(indent||0));
-    lines.forEach(function(ln){need(size*1.4);doc.text(ln,M+(indent||0),y);y+=size*1.4;});
+    var words=[];
+    runs.forEach(function(rn){
+      String(rn.text).split(/(\s+)/).forEach(function(p){
+        if(p)words.push({w:p,b:!!(baseBold||rn.bold),i:!!rn.italic,ws:/^\s+$/.test(p)});
+      });
+    });
+    var tokens=words.filter(function(w){return !w.ws;});
+    if(!tokens.length){y+=(after==null?7:after);return;}
+    var limit=maxW-(indent||0);
+    function wWidth(wd){doc.setFont('helvetica',fontFor(wd.b,wd.i));doc.setFontSize(size);return doc.getTextWidth(wd.w);}
+    var spW=doc.getTextWidth(' ');
+    var lines=[],cur=[],curW=0;
+    tokens.forEach(function(wd){
+      var ww=wWidth(wd);
+      if(cur.length&&curW+spW+ww>limit){lines.push(cur);cur=[];curW=0;}
+      if(cur.length)curW+=spW;
+      cur.push(wd);curW+=ww;
+    });
+    if(cur.length)lines.push(cur);
+    doc.setTextColor(36,36,36);
+    lines.forEach(function(line){
+      need(size*1.4);
+      var x=M+(indent||0);
+      line.forEach(function(wd,wi){
+        if(wi>0)x+=spW;
+        doc.setFont('helvetica',fontFor(wd.b,wd.i));doc.setFontSize(size);
+        doc.text(wd.w,x,y);
+        x+=wWidth(wd);
+      });
+      y+=size*1.4;
+    });
     y+=(after==null?7:after);
   }
-  var tables=0,paras=0;
+  function write(text,size,bold,indent,before,after){writeRuns([{text:text,bold:false,italic:false}],size,bold,indent,before,after);}
+  var tables=0,paras=0,images=0;
   if(!blocks.length)write('No readable text was found in this document.',11,false,0,0,0);
   blocks.forEach(function(b){
-    if(b.type==='heading')write(b.text,b.level===1?17:b.level===2?14:12.5,true,0,8,7);
-    else if(b.type==='para'){write(b.text,11,false,0,0,7);paras++;}
-    else if(b.type==='bullet'){write('•  '+b.text,11,false,14,0,4);paras++;}
+    if(b.type==='heading')writeRuns(b.runs,b.level===1?17:b.level===2?14:12.5,true,0,8,7);
+    else if(b.type==='para'){writeRuns(b.runs,11,false,0,0,7);paras++;}
+    else if(b.type==='bullet'){writeRuns([{text:'•  ',bold:false,italic:false}].concat(b.runs),11,false,14,0,4);paras++;}
     else if(b.type==='table'){need(40);y=jsPdfTable(doc,b.rows,y,M)+16;tables++;}
+    else if(b.type==='image'){
+      try{
+        var props=doc.getImageProperties(b.src);
+        var dw=Math.min(maxW,props.width),dh=props.height*dw/props.width;
+        if(dh>H-120){dh=H-120;dw=props.width*dh/props.height;}
+        need(dh+18);
+        var fmt=b.src.indexOf('data:image/jpeg')===0||b.src.indexOf('data:image/jpg')===0?'JPEG':(b.src.indexOf('data:image/gif')===0?'GIF':'PNG');
+        doc.addImage(b.src,fmt,M,y-6,dw,dh);
+        y+=dh+12;images++;
+      }catch(e){/* an image that cannot be embedded is skipped, text is unaffected */}
+    }
   });
-  return {blob:doc.output('blob'),note:paras+' paragraphs'+(tables?' · '+tables+' table'+(tables>1?'s':''):'')};
+  return {blob:doc.output('blob'),note:paras+' paragraphs'+(tables?' · '+tables+' table'+(tables>1?'s':''):'')+(images?' · '+images+' image'+(images>1?'s':''):'')};
 }
 async function coreWordToExcel(buf){
   var blocks=await docxBlocks(buf);
@@ -1101,46 +1555,149 @@ async function coreWordToPpt(buf){
   var blocks=await docxBlocks(buf);
   var pptx=new PptxGenJS();
   pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
-  var slidesData=[];var cur=null;
+  var slidesData=[];var cur=null,pendingTitle=null;
   function start(title){cur={title:title,items:[]};slidesData.push(cur);}
   blocks.forEach(function(b){
     if(b.type==='heading'&&b.level===1){start(b.text);}
+    else if(b.type==='image'){
+      /* an image gets its own slide under the current section title */
+      var imgSlide={title:cur?cur.title:(pendingTitle||'Document'),items:[],image:b.src};
+      slidesData.push(imgSlide);
+      pendingTitle=imgSlide.title;
+      cur=null;
+    }
     else{
-      if(!cur)start('Document');
+      if(!cur)start(pendingTitle||'Document');
       if(cur.items.length>=12)start(cur.title+' (continued)');
-      if(b.type==='table')b.rows.forEach(function(r){cur.items.push(r.join('  |  '));});
-      else if(b.text)cur.items.push(b.text);
+      if(b.type==='table')b.rows.forEach(function(r){cur.items.push([{text:r.join('  |  '),bold:false,italic:false}]);});
+      else if(b.text)cur.items.push(b.runs&&b.runs.length?b.runs:[{text:b.text,bold:false,italic:false}]);
     }
   });
   if(!slidesData.length)start('Document');
   slidesData.forEach(function(sd){
     var s=pptx.addSlide();
     s.addText(sd.title,{x:0.6,y:0.4,w:12.1,h:0.9,fontSize:28,bold:true,color:'242424'});
-    if(sd.items.length)s.addText(sd.items.map(function(t){return {text:t,options:{bullet:true,breakLine:true,fontSize:15}};}),{x:0.7,y:1.5,w:11.9,h:5.4,valign:'top',color:'333333'});
+    if(sd.image){
+      s.addImage({data:sd.image,x:0.65,y:1.45,w:12,h:5.5,sizing:{type:'contain',w:12,h:5.5}});
+    }
+    else if(sd.items.length){
+      var flat=[];
+      sd.items.forEach(function(item,ii){
+        item.forEach(function(rn,ri){
+          var o={text:rn.text,options:{fontSize:15}};
+          if(rn.bold)o.options.bold=true;
+          if(rn.italic)o.options.italic=true;
+          if(ri===0)o.options.bullet=true;
+          if(ri===item.length-1&&ii<sd.items.length-1)o.options.breakLine=true;
+          flat.push(o);
+        });
+      });
+      s.addText(flat,{x:0.7,y:1.5,w:11.9,h:5.4,valign:'top',color:'333333'});
+    }
     else s.addText('No further text on this slide.',{x:0.7,y:1.5,w:11.9,h:0.6,fontSize:15,color:'595959'});
   });
   return {pptx:pptx,note:slidesData.length+' slide'+(slidesData.length>1?'s':'')};
 }
 async function corePptxToPdf(buf){
-  var slides=await pptxSlides(buf);
+  var slides=await pptxParse(buf);
   if(!slides.length)throw new Error('EMPTY');
-  var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
-  var W=841.89,H=595.28,M=44,maxW=W-2*M;
+  var doc=null;
+  function fontFor(b,i){return b&&i?'bolditalic':b?'bold':i?'italic':'normal';}
   slides.forEach(function(sl,idx){
-    if(idx>0)doc.addPage('a4','landscape');
-    var y=54;
-    function need(h){if(y+h>H-44){/* one PDF page per slide by design; overflow is clipped honestly */}}
-    function write(text,size,bold,after){
-      doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
-      var lines=doc.splitTextToSize(text,maxW);
-      lines.forEach(function(ln){if(y<H-40){doc.text(ln,M,y);y+=size*1.4;}});
-      y+=(after==null?6:after);
+    var W=sl.wPt,H=sl.hPt;
+    var orient=W>=H?'landscape':'portrait';
+    if(!doc)doc=new window.jspdf.jsPDF({orientation:orient,unit:'pt',format:[W,H]});
+    else doc.addPage([W,H],orient);
+    /* the slide's own background (or plain white when the file sets none) */
+    var bgHex=sl.bg||'FFFFFF';
+    var bc=hexRgb(bgHex);
+    doc.setFillColor(bc[0],bc[1],bc[2]);
+    doc.rect(0,0,W,H,'F');
+    var defText=textOnHex(bgHex);
+    var cursorY=46;
+    function drawTextEl(el){
+      var flow=el.x==null;
+      var fx=flow?46:el.x,fw=flow?(W-92):el.w,fy=flow?cursorY:el.y,fh=flow?0:el.h;
+      var innerW=Math.max(40,fw-el.ins.l-el.ins.r);
+      var lines=[];
+      el.paras.forEach(function(pa,pai){
+        var tokens=[];
+        if(pa.bullet)tokens.push({w:'•',b:false,i:false,size:pa.size||18,color:null});
+        pa.runs.forEach(function(rn){
+          if(rn.brk){tokens.push({brk:true});return;}
+          String(rn.text).split(/(\s+)/).forEach(function(p){
+            if(p)tokens.push({w:p,b:rn.bold,i:rn.italic,size:rn.size||pa.size||18,color:rn.color,ws:/^\s+$/.test(p)});
+          });
+        });
+        tokens=tokens.filter(function(t){return t.brk||!t.ws;});
+        if(!tokens.length)return;
+        function tw(t){doc.setFont('helvetica',fontFor(t.b,t.i));doc.setFontSize(t.size);return doc.getTextWidth(t.w);}
+        var cur=[],curW=0;
+        function pushLine(){
+          if(!cur.length)return;
+          var mx=12;cur.forEach(function(t){if(t.size>mx)mx=t.size;});
+          lines.push({tokens:cur,width:curW,maxSize:mx,align:pa.align,gapBefore:pai>0&&lines.length?(pa.size||18)*0.3:0});
+          cur=[];curW=0;
+        }
+        tokens.forEach(function(t){
+          if(t.brk){pushLine();return;}
+          var ww=tw(t);
+          var spW=cur.length?tw({w:' ',b:t.b,i:t.i,size:t.size}):0;
+          if(cur.length&&curW+spW+ww>innerW)pushLine();
+          if(cur.length)curW+=tw({w:' ',b:t.b,i:t.i,size:t.size});
+          cur.push(t);curW+=ww;
+        });
+        pushLine();
+      });
+      if(!lines.length)return;
+      var totalH=0;
+      lines.forEach(function(L){totalH+=L.gapBefore+L.maxSize*1.22;});
+      var top;
+      if(flow)top=fy;
+      else if(el.anchor==='ctr')top=fy+Math.max(el.ins.t,(fh-totalH)/2);
+      else if(el.anchor==='b')top=fy+fh-el.ins.b-totalH;
+      else top=fy+el.ins.t;
+      lines.forEach(function(L){
+        top+=L.gapBefore;
+        var x0=fx+el.ins.l;
+        if(L.align==='ctr')x0+=(innerW-L.width)/2;
+        else if(L.align==='r')x0+=(innerW-L.width);
+        var x=x0,baseline=top+L.maxSize*0.95;
+        L.tokens.forEach(function(t,ti){
+          doc.setFont('helvetica',fontFor(t.b,t.i));doc.setFontSize(t.size);
+          var tc=t.color?hexRgb(t.color):defText;
+          doc.setTextColor(tc[0],tc[1],tc[2]);
+          if(ti>0)x+=doc.getTextWidth(' ');
+          doc.text(t.w,x,baseline);
+          x+=doc.getTextWidth(t.w);
+        });
+        top+=L.maxSize*1.22;
+      });
+      if(flow)cursorY=top+16;
     }
-    if(!sl.lines.length&&!sl.tables.length){write('Slide '+(idx+1),16,true,8);write('(No text on this slide.)',11.5,false,0);}
-    else{
-      sl.lines.forEach(function(ln,i){write(ln,i===0?16:11.5,i===0,i===0?10:5);});
-      sl.tables.forEach(function(tb){if(y<H-90)y=jsPdfTable(doc,tb,y,M)+14;});
+    function drawTableEl(el){
+      var x=el.x==null?46:el.x,y0=el.y==null?cursorY:el.y;
+      var tw=el.w||el.colPt.reduce(function(a,b){return a+b;},0)||(W-92);
+      var fs=el.fontSize?Math.min(14,Math.max(8,el.fontSize)):11;
+      autoTableGrid(doc,{rows:el.rows,fills:el.fills,merges:el.merges},y0,{left:x,right:Math.max(8,W-x-tw)},{colPt:el.colPt.length?el.colPt:null,fontSize:fs});
+      if(el.y==null)cursorY=doc.lastAutoTable.finalY+16;
     }
+    if(!sl.elements.length){
+      doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(defText[0],defText[1],defText[2]);
+      doc.text('Slide '+(idx+1),46,58);
+      doc.setFont('helvetica','normal');doc.setFontSize(11.5);
+      doc.text('(No text on this slide.)',46,80);
+    }
+    sl.elements.forEach(function(el){
+      if(el.kind==='text')drawTextEl(el);
+      else if(el.kind==='table')drawTableEl(el);
+      else if(el.kind==='pic'){
+        var pw=el.w,ph=el.h;
+        if(pw&&!ph&&el.px&&el.py)ph=pw*el.py/el.px;
+        if(ph&&!pw&&el.px&&el.py)pw=ph*el.px/el.py;
+        if(pw&&ph){try{doc.addImage(el.dataUrl,el.format,el.x,el.y,pw,ph);}catch(e){/* unembeddable image skipped */}}
+      }
+    });
   });
   return {blob:doc.output('blob'),note:slides.length+' slide'+(slides.length>1?'s':'')+' → '+slides.length+' pages'};
 }
@@ -1150,10 +1707,24 @@ async function corePptxToWord(buf){
   var D=window.docx;var children=[];
   slides.forEach(function(sl,idx){
     if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
-    children.push(docxHeading('Slide '+(idx+1),1));
-    if(!sl.lines.length&&!sl.tables.length)children.push(docxPara('(No text on this slide.)'));
-    sl.lines.forEach(function(ln,i){children.push(docxPara(ln,i===0));});
-    sl.tables.forEach(function(tb){children.push(docxTable(tb));});
+    /* a slide's own large title (28pt+) becomes the heading; otherwise the
+       historic 'Slide N' heading is used */
+    var titleIdx=-1,best=0;
+    (sl.lineInfo||[]).forEach(function(li,i){if(li&&li.size&&li.size>best){best=li.size;titleIdx=i;}});
+    var hasTitle=titleIdx>=0&&best>=28;
+    children.push(docxHeading(hasTitle?sl.lines[titleIdx]:('Slide '+(idx+1)),1));
+    if(!sl.lines.length&&!sl.tables.length&&!(sl.images&&sl.images.length))children.push(docxPara('(No text on this slide.)'));
+    sl.lines.forEach(function(ln,i){
+      if(hasTitle&&i===titleIdx)return;
+      children.push(docxPara(ln,i===0&&!hasTitle));
+    });
+    sl.tables.forEach(function(tb,ti){
+      var td=sl.tableData&&sl.tableData[ti];
+      children.push(td?docxTable(tb,{fills:td.fills,merges:td.merges}):docxTable(tb));
+    });
+    (sl.images||[]).forEach(function(im){
+      try{children.push(docxImagePara(im));}catch(e){/* unembeddable image skipped */}
+    });
   });
   var blob=await docxBlob(children);
   return {blob:blob,note:slides.length+' slide'+(slides.length>1?'s':'')};

@@ -184,8 +184,8 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--line);margi
     </div>
     <nav class="mainnav">
       <button onclick="goHome()">All Tools</button>
-      <button onclick="jumpCat('pdf')">PDF Tools</button>
       <button onclick="jumpCat('office')">Office Tools</button>
+      <button onclick="jumpCat('pdf')">PDF Tools</button>
       <button onclick="jumpCat('image')">Image Tools</button>
       <button onclick="jumpCat('calc')">Calculators</button>
       <button onclick="jumpCat('text')">Text Tools</button>
@@ -372,8 +372,8 @@ slide:'<rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v2"/><pat
 function iconSvg(k,size){return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||'')+'</svg>';}
 
 var CATS=[
-{id:'pdf',title:'PDF Tools',sub:'Everyday PDF jobs, done on your own device.'},
 {id:'office',title:'Office Tools',sub:'Convert Word, Excel, PowerPoint and PDF files — on your device.'},
+{id:'pdf',title:'PDF Tools',sub:'Everyday PDF jobs, done on your own device.'},
 {id:'image',title:'Image Tools',sub:'Shrink, resize and convert photos in seconds.'},
 {id:'calc',title:'Calculators',sub:'Quick answers with the working shown.'},
 {id:'text',title:'Text Tools',sub:'Count, convert, create — text handled instantly.'}
@@ -1312,6 +1312,17 @@ document.getElementById('tFaqs').innerHTML=t.faqs.map(function(f){return '<div c
 var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==id;}).slice(0,4);
 document.getElementById('tRelated').innerHTML=rel.map(function(x){return '<button onclick="openTool(\''+x.id+'\')">'+x.name+'</button>';}).join('');
 showView('view-tool');if(INIT[id])INIT[id]();}
+</script>
+<script>
+/* Deep links: open a tool directly when its own page or URL names it.
+   Generated per-tool pages set window.KITZIVO_TOOL; a /<tool-id>/ path or a
+   ?tool=<id> link works too. With no valid id, the site behaves as before. */
+(function(){var id=null;
+if(window.KITZIVO_TOOL)id=window.KITZIVO_TOOL;
+if(!id){var seg=location.pathname.replace(/^\/+|\/+$/g,'');if(seg&&seg.indexOf('/')===-1)id=seg;}
+if(!id){var m=/[?&]tool=([a-z0-9-]+)/i.exec(location.search||'');if(m)id=m[1];}
+if(id&&toolById(id))openTool(id);
+})();
 </script>
 </body>
 </html>

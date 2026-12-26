@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta name="description" content="Extract the pages you need from a PDF into a new file. Free on KitZivo — no sign-up, no uploads; it runs in your browser and your files never leave your device."/>
+<meta name="theme-color" content="#D92D20"/>
+<meta property="og:title" content="Split PDF — Free Online Tool | KitZivo"/>
+<meta property="og:description" content="Extract the pages you need from a PDF into a new file. Free on KitZivo — no sign-up, no uploads; it runs in your browser and your files never leave your device."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://kitzivo.com/split-pdf/"/>
+<link rel="canonical" href="https://kitzivo.com/split-pdf/">
+<link rel="icon" href="data:,"/>
+<title>Split PDF — Free Online Tool | KitZivo</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"KitZivo","description":"KitZivo offers free online PDF, Office, image, calculator and text tools that run in your browser. No sign-up, and your files never leave your device.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://kitzivo.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","name":"KitZivo","description":"KitZivo provides free online tools for everyday tasks. Its logo is a white wrench on a red rounded square."},{"@type":"WebPage","name":"Split PDF","description":"Extract the pages you need from a PDF into a new file. Free on KitZivo — no sign-up, no uploads; it runs in your browser and your files never leave your device.","url":"https://kitzivo.com/split-pdf/","isPartOf":{"@type":"WebSite","name":"KitZivo","url":"https://kitzivo.com/"}}]}
+</script>
+<!-- Tool libraries (pdf-lib, PDF.js, heic2any, qrcode) load lazily, only when a tool that needs them is used — the homepage stays instant. -->
+<style>
+:root{--red:#D92D20;--red-d:#B42318;--ink:#242424;--grey:#595959;--line:#E7E9EE;--bg:#fff;--soft:#F9FAFB;--green:#12B76A;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+a{color:var(--red);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:50}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:none;padding:4px}
+.logo-mark{width:42px;height:42px;background:var(--red);border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.wordmark{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+.wordmark b{color:var(--red);font-weight:800}
+.hnote{font-size:13px;color:var(--grey);text-align:right}
+.hnote strong{color:var(--ink)}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap;padding:0 0 10px}
+nav.mainnav button{background:none;border:none;font-size:14px;color:var(--grey);cursor:pointer;padding:8px 10px;border-radius:8px;min-height:36px}
+nav.mainnav button:hover{color:var(--red);background:var(--soft)}
+.hero{text-align:center;padding:52px 0 8px}
+.hero h1{font-size:clamp(30px,5.5vw,48px);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-1px}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--grey);font-size:clamp(15px,2.4vw,18px);max-width:640px;margin:0 auto}
+.searchbox{display:flex;gap:10px;max-width:640px;margin:28px auto 0}
+.searchbox input{flex:1;border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 18px;font-size:16px;min-width:0}
+.searchbox input:focus{outline:none;border-color:var(--red)}
+.btn{background:var(--red);color:#fff;border:none;border-radius:var(--radius);padding:12px 26px;font-size:16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--red-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{background:var(--soft)}
+.btn-green{background:var(--green)}
+.trust{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin:26px 0 6px;font-size:14.5px;font-weight:600}
+.trust span{display:flex;align-items:center;gap:7px}
+.check{width:20px;height:20px;border-radius:50%;background:#E7F8F0;color:#067647;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+section{padding:30px 0 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}
+.sec-sub{color:var(--grey);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+@media(max-width:640px){.toolbox{padding:18px 14px}.hero{padding:38px 0 4px}section{padding:24px 0 4px}h2{font-size:22px}.about-box{padding:20px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.hnote{display:none}}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;background:#fff;cursor:pointer;text-align:left;width:100%;height:100%;font-family:inherit;display:flex;flex-direction:column}
+.card:hover{border-color:var(--red)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:#FEF3F2;display:flex;align-items:center;justify-content:center;margin-bottom:12px;flex:none}
+.card h3{margin:0 0 4px;font-size:16px;line-height:1.3;color:var(--ink)}
+.card p{margin:0;font-size:13.5px;line-height:1.45;color:var(--grey)}
+.fav-star{position:absolute;top:10px;right:10px;width:36px;height:36px;min-height:36px;border:none;background:transparent;font-size:20px;line-height:1;color:#595959;cursor:pointer;border-radius:8px;padding:0}
+.fav-star.on{color:#F5A623}
+.fav-star:hover{background:var(--soft)}
+.pop-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+#progressBar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:200;transition:width .25s ease,opacity .3s;opacity:0}
+#progressBar.on{opacity:1}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:16px}
+.thumb{border:2px solid var(--line);border-radius:10px;padding:6px;background:#fff;cursor:pointer;text-align:center}
+.thumb canvas{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+.thumb span{display:block;font-size:12.5px;color:var(--grey);margin-top:5px;font-weight:600}
+.thumb.sel{border-color:var(--red);background:#FEF3F2}
+.thumb .rot{display:block;transition:transform .2s}
+.filelist .frow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.filelist .fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filelist .fsize{color:var(--grey);font-size:13px;flex:none}
+.mini-btn{min-height:36px;min-width:36px;width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:15px;line-height:1;padding:0;flex:none}
+.mini-btn:hover{border-color:var(--red);color:var(--red)}
+.drop.drag{border-color:var(--red);background:#FEF3F2}
+#dropOverlay{position:fixed;inset:10px;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.94);border:3px dashed var(--red);border-radius:16px;color:#1D2939;font-size:24px;font-weight:700;text-align:center;padding:24px;pointer-events:none}
+#dropOverlay.show{display:flex}
+.strength-track{height:10px;background:#EEF0F3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.strength-fill{height:100%;width:0;border-radius:99px;transition:width .25s}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.preset-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px;font-weight:600;min-height:40px}
+.preset-row button:hover{border-color:var(--red);color:var(--red)}
+.crop-wrap{position:relative;display:inline-block;max-width:100%;margin-top:14px;line-height:0;touch-action:none}
+.crop-wrap img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.crop-box{position:absolute;border:2px solid var(--red);box-shadow:0 0 0 9999px rgba(20,20,20,.38);cursor:move;border-radius:2px}
+.crop-handle{position:absolute;width:22px;height:22px;background:#fff;border:2px solid var(--red);border-radius:50%;right:-11px;bottom:-11px;cursor:nwse-resize}
+.sizebar-track{height:8px;background:#E7E9EE;border-radius:99px;overflow:hidden;margin:10px auto 2px;max-width:420px}
+.sizebar-fill{height:100%;background:var(--green)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){.pop-row{grid-template-columns:repeat(2,1fr)}}
+.about-box{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--soft)}
+.about-box p{color:#3f4750;margin:0 0 12px}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.guides{grid-template-columns:1fr}}
+.gcard{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;cursor:pointer;text-align:left;width:100%;font-family:inherit}
+.gcard:hover{border-color:var(--red)}
+.gcard h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+.gcard p{margin:0;color:var(--grey);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:30px 0 40px}
+.f-links{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.f-links button{background:none;border:none;color:var(--grey);cursor:pointer;font-size:14.5px;padding:8px 10px;min-height:36px;text-decoration:underline}
+.f-links button:hover{color:var(--red)}
+footer p{color:var(--grey);font-size:14px;margin:4px 0}
+/* tool view */
+.backlink{background:none;border:none;color:var(--grey);cursor:pointer;font-size:15px;padding:10px 0;min-height:44px}
+.tool-head h1,.tool-head h2,.tool-head .t-name{font-size:clamp(28px,4.5vw,38px);margin:6px 0 8px;letter-spacing:-.6px;font-weight:700}
+.tool-head p{color:var(--grey);font-size:16.5px;margin:0;max-width:680px}
+.toolbox{border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:24px 0;background:#fff}
+.drop{border:2px dashed #D5D8E0;border-radius:var(--radius);padding:34px 18px;text-align:center;background:var(--soft);cursor:pointer}
+.drop:hover{border-color:var(--red)}
+.drop strong{font-size:17px;display:block;margin-bottom:4px}
+.drop span{color:var(--grey);font-size:14px}
+.filelist{margin:14px 0;font-size:14.5px}
+.filelist div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+label.flabel{display:block;font-weight:600;font-size:14.5px;margin:16px 0 6px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-size:16px;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:150px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.action{margin-top:22px;text-align:center}
+.action .btn{width:100%;max-width:420px;padding:15px;font-size:17px}
+.privacy-line{text-align:center;color:var(--grey);font-size:13.5px;margin-top:14px}
+.result{margin-top:20px;border:1px solid #BDEBD3;background:#F2FCF7;border-radius:var(--radius);padding:20px;text-align:center;display:none}
+.result.show{display:block}
+.result .win{font-size:19px;font-weight:700;margin-bottom:6px}
+.result p{color:var(--grey);margin:0 0 14px;font-size:14.5px}
+.err{display:none;margin-top:16px;border:1px solid #F5C6C0;background:#FEF3F2;border-radius:10px;padding:13px 16px;color:#8a2318;font-size:14.5px}
+.err.show{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--soft)}
+.stat b{display:block;font-size:24px}
+.stat span{color:var(--grey);font-size:13px}
+.big-out{font-size:30px;font-weight:800;text-align:center;margin:16px 0 4px}
+.big-out small{display:block;font-size:14px;color:var(--grey);font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step b{color:var(--red);display:block;margin-bottom:5px}
+.step p{margin:0;color:#3f4750;font-size:14.5px}
+.faq{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.faq h3{margin:0 0 6px;font-size:16px}
+.faq p{margin:0;color:#3f4750;font-size:15px}
+.rel-row{display:flex;gap:10px;flex-wrap:wrap}
+.rel-row button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink)}
+.rel-row button:hover{border-color:var(--red);color:var(--red)}
+/* pages */
+.page h1,.page h2.page-title{font-size:clamp(28px,4.5vw,38px);letter-spacing:-.6px;margin:10px 0 14px}
+.page h2{font-size:20px;margin:26px 0 8px}
+.page p,.page li{color:#3f4750;font-size:15.5px}
+.page ul,.page ol{padding-left:22px}
+.page li{margin-bottom:6px}
+.hidden{display:none!important}
+#cookieBar{position:fixed;left:14px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+#cookieBar p{margin:0 0 12px;font-size:14px;color:#3f4750}
+#cookieBar a{text-decoration:underline}
+.noresult{text-align:center;color:var(--grey);padding:30px 0;display:none}
+img.preview{max-width:100%;border-radius:10px;border:1px solid var(--line);margin-top:14px}
+.pwd-out{font-family:ui-monospace,Menlo,monospace;font-size:19px;word-break:break-all;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:16px;background:var(--soft)}
+</style>
+<style>
+.tool-doc{padding:30px 20px 4px}
+.tool-doc h1{font-size:clamp(26px,4.5vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.6px}
+.tool-doc>p{color:var(--grey);max-width:760px;margin:0}
+.tool-doc h2{margin:26px 0 8px}
+.tool-doc ol{padding-left:22px;color:var(--grey);margin:0;max-width:760px}
+.tool-doc ol li{margin:6px 0}
+.tool-doc h3{font-size:16.5px;margin:16px 0 4px}
+.tool-doc h3+p{color:var(--grey);margin:0;max-width:760px}
+.tool-doc .rel{margin:24px 0 0;color:var(--grey)}
+.tool-doc .rel a{font-weight:600;white-space:nowrap}
+</style>
+<script>window.KITZIVO_TOOL='split-pdf';</script>
+</head>
+<body>
+<div id="progressBar" aria-hidden="true"></div>
+<div id="dropOverlay" aria-hidden="true">Drop your file here</div>
+<header>
+  <div class="wrap">
+    <div class="hbar">
+      <button class="logo" onclick="goHome()" aria-label="KitZivo home">
+        <span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+        <span class="wordmark">Kit<b>Z</b>ivo</span>
+      </button>
+      <div class="hnote"><strong>32 free tools</strong><br/>No sign-up, ever</div>
+    </div>
+    <nav class="mainnav">
+      <button onclick="goHome()">All Tools</button>
+      <button onclick="jumpCat('office')">Office Tools</button>
+      <button onclick="jumpCat('pdf')">PDF Tools</button>
+      <button onclick="jumpCat('image')">Image Tools</button>
+      <button onclick="jumpCat('calc')">Calculators</button>
+      <button onclick="jumpCat('text')">Text Tools</button>
+      <button onclick="showPage('guides')">Guides</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <div id="view-home">
+    <div class="hero">
+      <h1>Free Online Tools for<br/>Everyday <span>Tasks</span></h1>
+      <p>Merge PDFs, compress images, calculate and convert — right in your browser. No files uploaded, ever.</p>
+      <div class="searchbox">
+        <input id="searchInput" type="text" placeholder="What do you want to do? Try &quot;merge pdf&quot;  ( / )" aria-label="Search tools"/>
+        <button class="btn" onclick="doSearch()">Search</button>
+      </div>
+      <p style="color:var(--grey);font-size:13px;margin:10px 0 0">Tip: press <strong>/</strong> anywhere to jump to search. Tap ☆ on any tool to pin it as a favourite.</p>
+      <div class="trust">
+        <span><i class="check">✓</i> 100% Free</span>
+        <span><i class="check">✓</i> No sign-up</span>
+        <span><i class="check">✓</i> Files processed in your browser</span>
+      </div>
+    </div>
+
+    <section id="recentSection" class="hidden">
+      <div class="sec-head"><h2>Recently Used</h2></div>
+      <p class="sec-sub">Your latest tools on this device — quick to open again.</p>
+      <div class="pop-row" id="recentRow"></div>
+    </section>
+
+    <section id="favSection" class="hidden">
+      <div class="sec-head"><h2>Your Favourites</h2></div>
+      <p class="sec-sub">Tools you starred, kept at the top for you.</p>
+      <div class="pop-row" id="favRow"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Popular Tools</h2></div>
+      <p class="sec-sub">The tools people reach for most often.</p>
+      <div class="pop-row" id="popularRow"></div>
+    </section>
+
+    <div id="catSections"></div>
+
+    <!-- Adsterra Banner 300x250 -->
+    <div class="ad-slot" style="text-align:center;margin:26px auto 6px;">
+      <script>
+      atOptions = {
+      'key' : 'fa5a2ca25f5d9e7c383ff622827bca12',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+      };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/fa5a2ca25f5d9e7c383ff622827bca12"></script>
+    </div>
+    <div class="noresult" id="noResult">No tool matches that search. Try &quot;pdf&quot;, &quot;image&quot;, &quot;age&quot; or &quot;password&quot;.</div>
+
+    <section>
+      <h2>What is KitZivo?</h2>
+      <div class="about-box">
+        <p>KitZivo is a small collection of everyday file and text tools that run entirely inside your web browser. Most online tool sites ask you to upload your document to their server, wait in a queue, and sometimes pay before you can download the result. KitZivo takes a different approach: when you pick a file here, your browser does the work on your own device. The file is never sent to us — in fact, this website has no server that could receive it.</p>
+        <p>That design has three practical benefits. First, it is private: a bank statement, a contract or a family photo stays on your phone or computer from start to finish. Second, it is fast: there is no upload or download queue, so small jobs finish in seconds. Third, it lets us keep the tools free without daily task limits, because your device does the processing instead of an expensive server.</p>
+        <p>The trade-off is honest: very large files are limited by your device's memory, and a few advanced conversions that genuinely need a server are simply not offered here rather than done badly. Every tool page states its real limits. If a tool fails on your file, nothing is lost — your original file is never changed.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Helpful Guides</h2>
+      <p class="sec-sub">Short, practical walkthroughs written for KitZivo tools.</p>
+      <div class="guides">
+        <button class="gcard" onclick="showPage('guide-compress')"><h3>How to Compress a PDF Without Uploading It</h3><p>Why browser-based compression keeps your documents private, and how to get the best size reduction.</p></button>
+        <button class="gcard" onclick="showPage('guide-merge')"><h3>How to Merge PDF Files on Your Phone</h3><p>Combine contracts, forms and scans into one tidy PDF using only your phone's browser.</p></button>
+        <button class="gcard" onclick="showPage('guide-image')"><h3>How to Reduce Image Size Online</h3><p>Quality settings, formats and dimensions explained — so your photos upload faster and still look good.</p></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- TOOL VIEW -->
+  <div id="view-tool" class="hidden">
+    <button class="backlink" onclick="goHome()">← All tools</button>
+    <div class="tool-head"><div class="t-name" id="tName"></div><p id="tDesc"></p></div>
+    <div class="toolbox" id="tBody"></div>
+    <p class="privacy-line" id="toolPrivacy">Your files are processed in your browser. KitZivo does not upload your files to its servers. Processing speed and supported file sizes depend on your device, browser and file.</p>
+
+    <!-- Adsterra Banner 300x250 (tool page) -->
+    <div class="ad-slot" style="text-align:center;margin:26px auto 6px;">
+      <script>
+      atOptions = {
+      'key' : 'fa5a2ca25f5d9e7c383ff622827bca12',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+      };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/fa5a2ca25f5d9e7c383ff622827bca12"></script>
+    </div>
+    <section><h2>How to use it</h2><div class="steps" id="tSteps"></div></section>
+    <section><h2>Common questions</h2><div id="tFaqs"></div></section>
+    <section><h2>Related tools</h2><div class="rel-row" id="tRelated" style="margin-top:12px"></div></section>
+  </div>
+
+  <!-- STATIC PAGE VIEW -->
+  <div id="view-page" class="hidden">
+    <button class="backlink" onclick="goHome()">← Back to tools</button>
+    <div class="page" id="pageBody"></div>
+  </div>
+</main>
+
+<article class="wrap tool-doc">
+<h1>Split PDF</h1>
+<p>Extract the pages you need from a PDF into a new file.</p>
+<h2>How to use Split PDF</h2>
+<ol>
+<li>Choose your PDF file — page thumbnails appear below.</li>
+<li>Tap the pages you want, or type a range like 1-3, 5. Both stay in sync.</li>
+<li>Tap Extract Pages and download the new PDF.</li>
+</ol>
+<h2>Common questions</h2>
+<h3>How do I write page ranges?</h3>
+<p>Use commas and dashes, like 1-3, 5, 8-10. Pages outside the document are ignored safely.</p>
+<h3>Does splitting change my original file?</h3>
+<p>No. Your original PDF is untouched; you download a brand-new file with only the chosen pages.</p>
+<p class="rel"><strong>Related tools:</strong> <a href="/merge-pdf/">Merge PDF</a> · <a href="/compress-pdf/">Compress PDF</a> · <a href="/jpg-to-pdf/">JPG to PDF</a> · <a href="/pdf-to-jpg/">PDF to JPG</a></p>
+</article>
+
+<!-- Adsterra Native Banner -->
+<div class="ad-slot" style="max-width:1120px;margin:10px auto 26px;padding:0 16px;">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/93fcf37277c1b8ab03784510acdb6226"></script>
+  <div id="container-93fcf37277c1b8ab03784510acdb6226"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="wordmark" style="font-size:22px">Kit<b>Z</b>ivo</div>
+    <p>KitZivo — Free tools. No account required. Files are processed in your browser whenever supported.</p>
+    <div class="f-links">
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('contact')">Contact</button>
+      <button onclick="showPage('privacy')">Privacy Policy</button>
+      <button onclick="showPage('terms')">Terms of Use</button>
+      <button onclick="showPage('cookies')">Cookie Policy</button>
+      <button onclick="showPage('guides')">Guides</button>
+    </div>
+    <p>© 2026 KitZivo. Tools are provided free of charge; please keep a copy of your original files.</p>
+  </div>
+</footer>
+
+<div id="cookieBar" class="hidden" role="dialog" aria-label="Cookie notice">
+  <p><strong>Cookies on KitZivo.</strong> The tools themselves work without cookies. We show ads on this site, and advertising partners may use cookies to show and measure those ads. You can accept, or read our <a href="#" onclick="showPage('cookies');return false;">Cookie Policy</a> first. You can also block cookies any time in your browser settings.</p>
+  <button class="btn" onclick="acceptCookies()">Accept</button>
+  <button class="btn btn-ghost" onclick="declineCookies()">Continue without accepting</button>
+</div>
+<script>
+/* Lazy library loading — nothing heavy loads until a tool needs it */
+var _libPromises={};
+function loadLib(key,url,ready){if(_libPromises[key])return _libPromises[key];_libPromises[key]=new Promise(function(res,rej){if(ready()){res();return;}var s=document.createElement('script');s.src=url;s.onload=function(){res();};s.onerror=function(){delete _libPromises[key];rej(new Error('load failed'));};document.head.appendChild(s);});return _libPromises[key];}
+function ensurePdfLib(){return loadLib('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',function(){return !!window.PDFLib;});}
+function ensurePdfJs(){return loadLib('pdfjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',function(){return !!window.pdfjsLib;}).then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';});}
+function ensureHeic(){return loadLib('heic','https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js',function(){return !!window.heic2any;});}
+function ensureQr(){return loadLib('qr','https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',function(){return !!window.QRCode;});}
+function ensureZip(){return loadLib('zip','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',function(){return !!window.JSZip;});}
+function prog(pct,label){var b=document.getElementById('progressBar');if(!b)return;if(pct==null){b.classList.remove('on');b.style.width='0';return;}b.classList.add('on');b.style.width=Math.max(4,Math.min(100,pct))+'%';if(pct>=100)setTimeout(function(){prog(null);},450);}
+function lsGet(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function getFavs(){return lsGet('kz_favs',[]);}
+function isFav(id){return getFavs().indexOf(id)>-1;}
+function toggleFav(id,ev){if(ev){ev.stopPropagation();ev.preventDefault();}var f=getFavs();var i=f.indexOf(id);if(i>-1)f.splice(i,1);else f.push(id);lsSet('kz_favs',f);renderHome();applySearch();}
+function pushRecent(id){var r=lsGet('kz_recent',[]);r=r.filter(function(x){return x!==id;});r.unshift(id);r=r.slice(0,4);lsSet('kz_recent',r);}
+var ICONS={
+merge:'<path d="M8 3v4a2 2 0 0 1-2 2H3"/><path d="M21 15h-4a2 2 0 0 1-2-2V9"/><path d="M3 15h4a2 2 0 0 1 2 2v4"/><path d="M21 9h-4a2 2 0 0 1-2-2V3"/>',
+split:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>',
+compress:'<path d="m21 21-4.3-4.3"/><path d="M15 10h-4"/><path d="M11 6v8"/><circle cx="11" cy="11" r="7"/>',
+img2pdf:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+pdf2img:'<path d="M14 2v6h6"/><path d="M10.4 12.6 6 17l-2.5-.5L4 14l4.4-4.4"/><path d="M20 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v3"/>',
+rotate:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+photo:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+resize:'<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+convert:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+heic:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>',
+percent:'<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+cake:'<path d="M4 21h16"/><path d="M5 21v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/>',
+bmi:'<path d="M12 3v3"/><path d="M5 21a2 2 0 0 1-2-2v-6a7 7 0 0 1 14 0v6a2 2 0 0 1-2 2z" transform="translate(2 0)"/><path d="M12 10v4"/>',
+loan:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+tag:'<path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 12.6A2 2 0 0 1 2 11.2V4a2 2 0 0 1 2-2h7.2a2 2 0 0 1 1.4.4z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+words:'<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
+caseI:'<path d="M5 20 12 4l7 16"/><path d="M7.5 14h9"/>',
+qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
+key:'<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 21 2"/><path d="M16 7l3 3"/>',
+sheet:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/>',
+slide:'<rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v2"/><path d="m8 21 4-3 4 3"/><path d="m7 12 3-3 3 2 4-4"/>'
+};
+function iconSvg(k,size){return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||'')+'</svg>';}
+
+var CATS=[
+{id:'office',title:'Office Tools',sub:'Convert Word, Excel, PowerPoint and PDF files — on your device.'},
+{id:'pdf',title:'PDF Tools',sub:'Everyday PDF jobs, done on your own device.'},
+{id:'image',title:'Image Tools',sub:'Shrink, resize and convert photos in seconds.'},
+{id:'calc',title:'Calculators',sub:'Quick answers with the working shown.'},
+{id:'text',title:'Text Tools',sub:'Count, convert, create — text handled instantly.'}
+];
+var TOOLS=[
+{id:'merge-pdf',cat:'pdf',icon:'merge',name:'Merge PDF',card:'Combine several PDFs into one file, in your chosen order.',desc:'Combine multiple PDF files into one, in the order you choose.',steps:['Add two or more PDF files using the picker above.','Check the list order — files merge top to bottom.','Tap Merge PDF and download your combined file.'],faqs:[['Is there a page or file limit?','There is no fixed KitZivo limit, but very large files depend on your device memory. If a merge fails, try fewer files at a time.'],['Are my PDFs uploaded anywhere?','No. The merge runs in your browser using code loaded with this page; your files are never sent to a server.']]},
+{id:'split-pdf',cat:'pdf',icon:'split',name:'Split PDF',card:'Extract a page range into a new, smaller PDF.',desc:'Extract the pages you need from a PDF into a new file.',steps:['Choose your PDF file — page thumbnails appear below.','Tap the pages you want, or type a range like 1-3, 5. Both stay in sync.','Tap Extract Pages and download the new PDF.'],faqs:[['How do I write page ranges?','Use commas and dashes, like 1-3, 5, 8-10. Pages outside the document are ignored safely.'],['Does splitting change my original file?','No. Your original PDF is untouched; you download a brand-new file with only the chosen pages.']]},
+{id:'compress-pdf',cat:'pdf',icon:'compress',name:'Compress PDF',card:'Rebuild pages as optimised images to shrink file size.',desc:'Reduce a PDF file size by re-rendering pages at lighter quality.',steps:['Choose the PDF you want to make smaller.','Pick a level: High quality, Balanced, or Smaller file — each label says what it is best for.','Tap Compress PDF, compare the before → after sizes, then download.'],faqs:[['How much smaller will my PDF get?','It depends on the content. Scanned and photo-heavy PDFs shrink the most; text-only PDFs may shrink very little.'],['Will the text stay selectable?','No. Pages are rebuilt as images, so text becomes part of the picture. Keep your original if you need selectable text.']]},
+{id:'jpg-to-pdf',cat:'pdf',icon:'img2pdf',name:'JPG to PDF',card:'Turn photos and scans into one clean PDF document.',desc:'Turn JPG and PNG images into a single, tidy PDF document.',steps:['Add one or more JPG or PNG images.','Images are placed one per page, in list order.','Tap Create PDF and download your document.'],faqs:[['Which image formats are supported?','JPG and PNG. Each image becomes one full page, sized to the image itself.'],['Can I reorder the images?','Remove and re-add files in the order you want; the list order becomes the page order.']]},
+{id:'pdf-to-jpg',cat:'pdf',icon:'pdf2img',name:'PDF to JPG',card:'Save each PDF page as a clear JPG image.',desc:'Convert every PDF page into its own downloadable JPG image.',steps:['Choose your PDF file.','Tap Convert Pages and wait while pages render.','Download all pages as one ZIP, or save pages one by one.'],faqs:[['What quality are the images?','Pages render at a clear reading resolution suitable for sharing and printing at normal sizes.'],['What if my PDF has many pages?','Use the ZIP download to get every page in one file. Very long documents take longer and use more device memory.']]},
+{id:'rotate-pdf',cat:'pdf',icon:'rotate',name:'Rotate PDF',card:'Fix sideways pages — rotate all pages, or tap single pages.',desc:'Rotate every page of a PDF, or tap individual page thumbnails to turn just those pages.',steps:['Choose the PDF with sideways pages — thumbnails appear below.','Tap any page to rotate just that page 90°, or pick a bulk angle for all pages.','Tap Rotate PDF and download the corrected file.'],faqs:[['Does rotation apply to all pages?','Only if you pick a bulk angle. Tapping a thumbnail rotates just that one page, so mixed documents can be fixed in one pass.'],['Does rotating reduce quality?','No. Rotation only changes page orientation data; the page content itself is not re-encoded.']]},
+{id:'compress-image',cat:'image',icon:'compress',name:'Compress Image',card:'Shrink JPG and PNG photos with a quality slider.',desc:'Make an image file smaller while keeping it looking sharp.',steps:['Choose a JPG, PNG or WebP image.','Move the quality slider — 70 is a good starting point.','Tap Compress Image, compare sizes, then download.'],faqs:[['What does the quality slider do?','Lower quality means a smaller file with slightly softer detail. The preview and sizes update after each compression.'],['Which format is the result?','JPG for the smallest size on photos. If your image has transparent areas (common in PNGs), the result stays PNG — or WebP for a WebP original — so the transparency is kept rather than flattened onto white.']]},
+{id:'resize-image',cat:'image',icon:'resize',name:'Resize Image',card:'Set exact pixel width and height for any image.',desc:'Change an image width and height to exact pixel dimensions.',steps:['Choose your image and see its current size.','Type the new width or height you need.','Tap Resize Image and download the result.'],faqs:[['Will my image look stretched?','Keep "Keep proportions" ticked and the other dimension adjusts automatically, so nothing stretches.'],['What size should I use?','For profile pictures 800×800 works well; for web banners, match the space the image will fill.']]},
+{id:'crop-image',cat:'image',icon:'crop',name:'Crop Image',card:'Cut an image to a square, 4:3, 16:9 or custom shape.',desc:'Trim an image to a preset shape or your own crop area.',steps:['Choose your image — it appears with a red crop box.','Drag the box to move it and drag its round corner to resize it, or type percentages.','Tap Crop Image and download the trimmed result.'],faqs:[['What do the percentages mean?','They measure from the top-left corner: left and top say where the crop starts, width and height how much is kept. The drag box and the numbers always stay in sync.'],['Is the cropped-out area recoverable?','Only in your original file, which is never changed. The download contains just the cropped area.']]},
+{id:'convert-image',cat:'image',icon:'convert',name:'Convert Image',card:'Switch images between JPG, PNG and WebP formats.',desc:'Convert an image between JPG, PNG and WebP formats instantly.',steps:['Choose the image you want to convert.','Select the output format you need.','Tap Convert Image and download the new file.'],faqs:[['JPG, PNG or WebP — which should I pick?','JPG for photos and smallest size, PNG when you need transparency, WebP for modern websites needing both.'],['Does conversion change quality?','PNG and WebP keep full quality here. JPG uses high quality (92) so photos stay sharp.']]},
+{id:'heic-to-jpg',cat:'image',icon:'heic',name:'HEIC to JPG',card:'Convert iPhone HEIC photos into widely supported JPG.',desc:'Convert iPhone HEIC photos into JPG files anyone can open.',steps:['Choose one .heic photo from your device.','Tap Convert to JPG and wait a few seconds.','Download the JPG version of your photo.'],faqs:[['Why will my HEIC photo not open elsewhere?','HEIC is an Apple format many Windows and web tools still cannot read. JPG opens practically everywhere.'],['What if conversion fails?','Older browsers may not support the converter. Try Chrome or Safari updated to the latest version, one photo at a time.']]},
+{id:'percentage-calc',cat:'calc',icon:'percent',name:'Percentage Calculator',card:'Find percentages, increases and decreases in one tap.',desc:'Work out percentages, increases and decreases with clear results.',steps:['Type the percentage and the number.','Or use the change calculator below it.','Results appear instantly as you type.'],faqs:[['How is a percentage increase calculated?','The change is divided by the original value, then multiplied by 100. The working is shown with your result.'],['Can I use decimals?','Yes, values like 12.5% work fine in every field.']]},
+{id:'age-calc',cat:'calc',icon:'cake',name:'Age Calculator',card:'Exact age in years, months and days from a birth date.',desc:'Find an exact age in years, months and days from any date.',steps:['Enter the date of birth.','Leave the second date as today, or change it.','See the exact age, plus total days lived.'],faqs:[['Can I calculate age on a future date?','Yes — set the second date to any day, such as a school admission or retirement date.'],['How are months counted?','Whole calendar months between the two dates, with remaining days counted exactly, including leap years.']]},
+{id:'bmi-calc',cat:'calc',icon:'bmi',name:'BMI Calculator',card:'Estimate your body mass index from height and weight.',desc:'Estimate body mass index from height and weight in seconds.',steps:['Enter your weight in kilograms.','Enter your height in centimetres.','See your BMI estimate and its standard category.'],faqs:[['Is this BMI result medical advice?','No. It is a general estimate for adults only. Muscle, age and health conditions change what a healthy weight means — ask a clinician for personal advice.'],['What formula is used?','BMI = weight (kg) divided by height (m) squared, the standard World Health Organization formula.']]},
+{id:'loan-calc',cat:'calc',icon:'loan',name:'Loan EMI Calculator',card:'Monthly payment, total interest and total cost of a loan.',desc:'Estimate a loan monthly payment, total interest and full cost.',steps:['Enter the loan amount.','Add the yearly interest rate and term in months.','See the monthly payment estimate instantly.'],faqs:[['Is this EMI a final quote?','No, it is an estimate using the standard reducing-balance formula. Your bank fees and exact terms decide the real payment.'],['What does EMI stand for?','Equated Monthly Instalment — the fixed amount paid each month until the loan is cleared.']]},
+{id:'discount-calc',cat:'calc',icon:'tag',name:'Discount Calculator',card:'Sale price and the amount you save, worked out instantly.',desc:'Find the sale price and your saving from any discount percentage.',steps:['Enter the original price.','Enter the discount percentage.','See what you pay and what you save.'],faqs:[['How do I add a second discount?','Run the first discount, then use the sale price as the original price for the second one.'],['Can it handle tax as well?','This tool covers discount only. Add your local tax to the final price separately if it applies.']]},
+{id:'word-counter',cat:'text',icon:'words',name:'Word Counter',card:'Words, characters, sentences and reading time — live.',desc:'Count words, characters, sentences and reading time as you type.',steps:['Paste or type your text in the box.','Watch every count update live.','Use the counts for essays, posts and applications.'],faqs:[['How is reading time estimated?','At an average adult reading speed of about 200 words per minute, rounded up to whole minutes.'],['Is my text saved anywhere?','No. Counting happens in your browser as you type; nothing is sent or stored.']]},
+{id:'case-converter',cat:'text',icon:'caseI',name:'Case Converter',card:'Switch text between UPPER, lower, Title and Sentence case.',desc:'Change text between uppercase, lowercase, title and sentence case.',steps:['Paste or type your text.','Tap the case style you want.','Copy the converted text with one tap.'],faqs:[['What is Title Case?','The first letter of every word is capitalised, like a headline. Sentence case capitalises only the first letter of each sentence.'],['Does it keep my line breaks?','Yes, paragraphs and line breaks stay exactly where they were.']]},
+{id:'qr-generator',cat:'text',icon:'qr',name:'QR Code Generator',card:'Turn any link or text into a scannable QR code.',desc:'Turn any text or link into a QR code you can download.',steps:['Type or paste your text or website link.','Tap Generate QR Code.','Download the PNG and share or print it.'],faqs:[['What can a QR code hold?','Any short text — most people use a website link, Wi-Fi details or contact information. Keep it under about 300 characters for reliable scanning.'],['Does the QR code expire?','No. It simply encodes your text, so it works forever as long as the link or text stays valid.']]},
+{id:'password-generator',cat:'text',icon:'key',name:'Password Generator',card:'Strong random passwords made on your device.',desc:'Create strong random passwords with the length and symbols you choose.',steps:['Set the password length with the slider.','Tick the character types you want included.','Tap Generate and copy your new password.'],faqs:[['How random are these passwords?','They use your browser cryptographic random source (crypto.getRandomValues), the same standard used by security software.'],['Is my password sent or stored?','No. It is generated on your device and exists only on this screen until you copy it somewhere safe.']]},
+{id:'excel-to-pdf',cat:'office',icon:'sheet',name:'Excel to PDF',card:'Turn spreadsheets into a clean PDF, one table per sheet.',desc:'Convert an Excel workbook into a PDF, with every sheet laid out as a tidy table.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to PDF — each sheet becomes a table in the PDF, wide sheets turn landscape.','Download the PDF and check it before sharing.'],faqs:[['Will formulas appear in the PDF?','The PDF shows the calculated values, exactly as they appear in Excel — not the formulas behind them.'],['Are charts, images and cell colours included?','No. Only cell values are converted, as clean tables with the first row highlighted. Charts and styling stay in your original file.'],['Is my spreadsheet uploaded anywhere?','No. The conversion runs in your browser using code loaded with this page; your file never leaves your device.']]},
+{id:'excel-to-word',cat:'office',icon:'doc',name:'Excel to Word',card:'Put spreadsheet tables into an editable Word document.',desc:'Convert Excel sheets into real Word tables you can keep editing.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to Word — each sheet becomes a heading plus a table.','Download the .docx file and open it in Word or any compatible app.'],faqs:[['Can I edit the result in Word?','Yes. The tables are real Word tables, so you can type, reformat and add rows as normal.'],['What happens to formulas and formatting?','Formulas become their calculated values, and Excel colours and borders are replaced by one simple, clean table style.']]},
+{id:'excel-to-powerpoint',cat:'office',icon:'slide',name:'Excel to PowerPoint',card:'Turn each sheet into slides holding its table.',desc:'Convert Excel sheets into presentation slides, about 14 rows per slide.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to PowerPoint — every sheet becomes one or more slides.','Download the .pptx file and present or edit it as normal.'],faqs:[['What if a sheet has many rows?','Long sheets are split across several slides, about 14 rows each, and the header row repeats on every slide.'],['Are Excel charts converted?','No. Only the cell values travel, as slide tables. Charts, images and colours are not carried over.']]},
+{id:'word-to-pdf',cat:'office',icon:'doc',name:'Word to PDF',card:'Make a clean PDF from a Word document in your browser.',desc:'Convert a Word document into a tidy, readable PDF with a simplified layout.',steps:['Choose your Word file (.docx).','Tap Convert to PDF — headings, text, lists and tables are laid out in order.','Download the PDF and check it reads as you expect.'],faqs:[['Will the PDF look exactly like my Word document?','No. It is a clean, simplified layout: your words, headings, lists and tables are kept, but exact fonts, styling, images and page breaks are not reproduced.'],['Can I convert an old .doc file?','Not directly. Open it in Word or a free office app, save it as .docx, then convert it here.']]},
+{id:'word-to-excel',cat:'office',icon:'sheet',name:'Word to Excel',card:'Pull the tables out of a Word document into Excel sheets.',desc:'Extract every table from a Word document into its own Excel sheet.',steps:['Choose your Word file (.docx).','Tap Convert to Excel — each table found becomes a sheet.','Download the .xlsx file and check the sheets.'],faqs:[['What if my document has no tables?','Then there is nothing to tabulate, so the document text is placed in a single column on one sheet instead.'],['Do merged cells survive?','Merged or nested tables may come out simplified. Check the result and merge cells again in Excel if you need to.']]},
+{id:'word-to-powerpoint',cat:'office',icon:'slide',name:'Word to PowerPoint',card:'Build slides from a Word document headings and text.',desc:'Turn a Word document into slides — each main heading starts a new slide.',steps:['Choose your Word file (.docx).','Tap Convert to PowerPoint — headings become slide titles, text becomes bullets.','Download the .pptx file and polish the design in PowerPoint.'],faqs:[['How are slides decided?','Every Heading 1 starts a new slide. The paragraphs and list items under it become that slide\u2019s bullet points, up to 12 per slide.'],['Are images and tables included?','Images are not carried over. Table rows are added as plain text lines so the information is not lost.']]},
+{id:'powerpoint-to-pdf',cat:'office',icon:'doc',name:'PowerPoint to PDF',card:'Save a presentation as a text-based PDF, one page per slide.',desc:'Convert PowerPoint slides into a PDF with one page per slide holding its text.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to PDF — every slide becomes one PDF page.','Download the PDF and check the text is complete.'],faqs:[['Will the PDF show my slide designs?','No. This is a text-based PDF: slide wording and tables are included, but backgrounds, images, charts and animations are not. For an exact visual copy, export from PowerPoint itself.'],['Can I convert an old .ppt file?','Not directly. Save it as .pptx in PowerPoint or a free office app first, then convert it here.']]},
+{id:'powerpoint-to-word',cat:'office',icon:'doc',name:'PowerPoint to Word',card:'Turn slide text and tables into an editable Word document.',desc:'Convert a presentation into a Word document, slide by slide.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to Word — each slide becomes a heading, its text and any tables.','Download the .docx file and edit it as normal.'],faqs:[['What is included from each slide?','The slide title, its text lines and any tables, in slide order. Images, designs and speaker notes are not included.'],['Is the document easy to edit afterwards?','Yes — it is an ordinary Word document with headings and real tables.']]},
+{id:'powerpoint-to-excel',cat:'office',icon:'sheet',name:'PowerPoint to Excel',card:'Extract slide tables and text into Excel, one sheet per slide.',desc:'Convert a presentation into an Excel workbook with a sheet for every slide.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to Excel — slide tables become proper rows and columns.','Download the .xlsx file and check the sheets.'],faqs:[['What happens to slides without tables?','Their text lines are placed in a single column on that slide\u2019s sheet, so nothing is lost.'],['Are charts converted to data?','No. Chart values are not extracted — only visible text and real tables are converted.']]},
+{id:'pdf-to-word',cat:'office',icon:'doc',name:'PDF to Word',card:'Convert PDF text into an editable Word document.',desc:'Turn the text of a PDF into a Word document you can edit, page by page.',steps:['Choose your PDF file.','Tap Convert to Word — the text is extracted in reading order.','Download the .docx file and tidy it up in Word.'],faqs:[['Will the Word file match the PDF layout?','No. Only the text is carried over, in reading order. Columns, images, fonts and exact positioning are not preserved.'],['Why is my result empty or nearly empty?','A PDF made from scanned photos has no text layer — it is pictures of words, which this tool cannot read. Run it through an OCR app first if you need that text.']]},
+{id:'pdf-to-excel',cat:'office',icon:'sheet',name:'PDF to Excel',card:'Turn PDF tables into Excel sheets, one sheet per page.',desc:'Rebuild the tables in a PDF as Excel sheets, one sheet for each page.',steps:['Choose your PDF file.','Tap Convert to Excel — columns are rebuilt from the position of the text.','Download the .xlsx file and check the columns line up.'],faqs:[['How accurate is the table rebuild?','Tidy, table-style PDFs with clear columns convert well. Merged cells, wrapped text and multi-column page layouts can split imperfectly — check and adjust in Excel.'],['Does it work on scanned PDFs?','No. Scanned pages are images with no text to extract. Each such page is marked in the result so you know it was skipped.']]},
+{id:'pdf-to-powerpoint',cat:'office',icon:'slide',name:'PDF to PowerPoint',card:'Make one slide per PDF page with the page text.',desc:'Convert a PDF into slides — one slide for every page, holding its text.',steps:['Choose your PDF file.','Tap Convert to PowerPoint — each page becomes a slide.','Download the .pptx file and add your own design.'],faqs:[['Do the slides look like the PDF pages?','No. Slides hold the page text as plain text, without the original images, colours or layout. It is a starting point for a new presentation, not a visual copy.'],['How many pages can I convert?','Up to 100 pages. Longer PDFs should be split first with the Split PDF tool.']]}
+
+];
+var POPULAR=['merge-pdf','compress-pdf','jpg-to-pdf','word-counter'];
+function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
+function catOf(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return null;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function cardHTML(t){var fav=isFav(t.id);return '<div class="card" role="button" tabindex="0" data-tool="'+t.id+'" onclick="openTool(\''+t.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openTool(\''+t.id+'\')}"><button class="fav-star'+(fav?' on':'')+'" aria-label="'+(fav?'Remove ':'Add ')+esc(t.name)+' '+(fav?'from':'to')+' favourites" onclick="toggleFav(\''+t.id+'\',event)">'+(fav?'★':'☆')+'</button><span class="ic">'+iconSvg(t.icon)+'</span><h3>'+t.name+'</h3><p>'+t.card+'</p></div>';}
+function renderHome(){
+  document.getElementById('popularRow').innerHTML=POPULAR.map(function(id){return cardHTML(toolById(id));}).join('');
+  var rec=lsGet('kz_recent',[]).map(toolById).filter(Boolean);
+  var rs=document.getElementById('recentSection');if(rec.length){rs.classList.remove('hidden');document.getElementById('recentRow').innerHTML=rec.map(cardHTML).join('');}else{rs.classList.add('hidden');}
+  var favs=getFavs().map(toolById).filter(Boolean);
+  var fs=document.getElementById('favSection');if(favs.length){fs.classList.remove('hidden');document.getElementById('favRow').innerHTML=favs.map(cardHTML).join('');}else{fs.classList.add('hidden');}
+  document.getElementById('catSections').innerHTML=CATS.map(function(c){
+    var items=TOOLS.filter(function(t){return t.cat===c.id;});
+    items.sort(function(a,b){return (isFav(b.id)?1:0)-(isFav(a.id)?1:0);});
+    return '<section id="cat-'+c.id+'"><h2>'+c.title+'</h2><p class="sec-sub">'+c.sub+'</p><div class="grid">'+items.map(cardHTML).join('')+'</div></section>';
+  }).join('');
+}
+function showView(v){['view-home','view-tool','view-page'].forEach(function(x){document.getElementById(x).classList.toggle('hidden',x!==v);});window.scrollTo(0,0);}
+function goHome(){showView('view-home');applySearch();}
+function jumpCat(c){goHome();setTimeout(function(){var el=document.getElementById('cat-'+c);if(el)el.scrollIntoView({behavior:'smooth'});},60);}
+function applySearch(){
+  var q=(document.getElementById('searchInput').value||'').trim().toLowerCase();var any=false;
+  document.querySelectorAll('#catSections .card, #popularRow .card, #recentRow .card, #favRow .card').forEach(function(card){
+    var t=toolById(card.getAttribute('data-tool'));if(!t)return;var hit=!q||(t.name+' '+t.card+' '+t.cat).toLowerCase().indexOf(q)>-1;
+    card.style.display=hit?'':'none';if(hit)any=true;
+  });
+  CATS.forEach(function(c){var sec=document.getElementById('cat-'+c.id);if(!sec)return;var vis=false;sec.querySelectorAll('.card').forEach(function(x){if(x.style.display!=='none')vis=true;});sec.style.display=vis?'':'none';});
+  [['recentSection','recentRow'],['favSection','favRow']].forEach(function(pair){var sec=document.getElementById(pair[0]);if(!sec||sec.classList.contains('hidden'))return;var vis=false;document.querySelectorAll('#'+pair[1]+' .card').forEach(function(x){if(x.style.display!=='none')vis=true;});sec.style.display=(!q||vis)?'':'none';});
+  var popSec=document.getElementById('popularRow').closest('section');var pvis=false;document.querySelectorAll('#popularRow .card').forEach(function(x){if(x.style.display!=='none')pvis=true;});popSec.style.display=(!q||pvis)?'':'none';
+  document.getElementById('noResult').style.display=any?'none':'block';
+}
+document.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();var s=document.getElementById('searchInput');if(s){s.focus();s.scrollIntoView({behavior:'smooth',block:'center'});}}});
+function doSearch(){applySearch();var first=document.querySelector('#catSections .card:not([style*="none"])');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});}
+document.getElementById('searchInput').addEventListener('input',applySearch);
+document.getElementById('searchInput').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch();});
+
+/* ---------- static pages ---------- */
+var PAGES={
+about:{title:'About KitZivo',html:'<p>KitZivo is a free online tools website built around one simple idea: most everyday file jobs do not need your file to travel to a stranger server. Merging a contract, shrinking a photo for a job application, checking the words in an essay — these are small tasks, and modern browsers are powerful enough to do them right on your phone or computer.</p><h2>Who KitZivo is for</h2><p>Students preparing assignments, office workers handling forms and scans, small business owners sending documents to clients, and anyone who has ever been told a file is "too large to send". If a job can honestly be done in a browser, KitZivo aims to offer it free, without an account.</p><h2>How the browser-based processing works</h2><p>When you choose a file on KitZivo, the page code — already loaded on your device — reads and processes that file locally. PDF work uses the open-source pdf-lib and PDF.js libraries; Office conversions use the open-source SheetJS, Mammoth, docx, PptxGenJS and jsPDF libraries; image work uses your browser built-in canvas technology. There is no upload step, no queue, and no copy of your file on any server. Closing the tab removes everything from memory.</p><h2>What KitZivo is not</h2><p>KitZivo is not a replacement for professional desktop software. Very large files are limited by your device memory, and some heavy conversions are not offered at all rather than done poorly. Every tool page states its real limits honestly.</p><h2>Contact</h2><p>Questions and suggestions are welcome at <strong>alextoolnestfree@gmail.com</strong>.</p>'},
+contact:{title:'Contact KitZivo',html:'<p>The fastest way to reach the KitZivo project is by email:</p><p style="font-size:19px"><strong>alextoolnestfree@gmail.com</strong></p><h2>What to write about</h2><ul><li>A tool that failed on your file — please mention the tool name, your device and browser, and the file type (never send the file itself).</li><li>A tool you wish KitZivo had.</li><li>Anything unclear or wrong in a guide or tool description.</li></ul><h2>Please note</h2><p>KitZivo cannot recover files. Because files are processed only on your own device and never uploaded, we never see them and hold no copies. Always keep your original file safe. Replies are usually sent within a few working days.</p>'},
+privacy:{title:'Privacy Policy',html:'<p><em>Last updated: 26 December 2026.</em></p><h2>Your files</h2><p>KitZivo tools process files entirely inside your web browser. Your files are <strong>never uploaded</strong> to KitZivo servers — the site is served as static pages and has no facility to receive or store your files. Processing speed and supported file sizes depend on your device, browser and file. When you close the tab, the file data held in memory is released by your browser.</p><h2>Information we collect</h2><p>KitZivo does not require accounts and does not ask for your name, address or payment details. If you email us, we receive your email address and message, used only to reply.</p><h2>Cookies</h2><p>The tools themselves work without cookies. A small preference may be stored on your device to remember your cookie choice. If advertising is enabled, advertising partners (such as Google AdSense) may use cookies to serve and measure personalised or non-personalised ads. See the Cookie Policy for detail and opt-out routes.</p><h2>Analytics</h2><p>If privacy-respecting analytics are used, they measure page visits in aggregate (for example, which tools are popular) and never the contents of your files or text. Text you type into tools — including passwords you generate — is never transmitted.</p><h2>Advertising cookies and how to opt out</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user prior visits to this and other websites. You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com), or opt out of many third-party vendors cookies at aboutads.info. You can also block or delete cookies in your browser settings at any time; the tools will keep working.</p><h2>Children</h2><p>KitZivo is a general-purpose tools site and is not directed at children under 13.</p><h2>Changes and contact</h2><p>If this policy changes, the updated version will be posted on this page with a new date. Privacy questions: <strong>alextoolnestfree@gmail.com</strong>.</p>'},
+terms:{title:'Terms of Use',html:'<p><em>Last updated: 26 December 2026.</em></p><h2>Using KitZivo</h2><p>KitZivo provides free browser-based tools for personal and business everyday tasks. By using the site you agree to these terms. No account is required.</p><h2>Your responsibility</h2><ul><li>Only process files you own or are permitted to handle.</li><li>Keep a copy of your original files. KitZivo outputs are provided "as is"; always check a converted or compressed result before relying on it for something important.</li><li>Calculator results are estimates for general information, not professional, medical or financial advice.</li></ul><h2>Acceptable use</h2><p>Do not use KitZivo to infringe copyright or other rights, to create unlawful material, or to attempt to disrupt the site. Generated passwords are for your own accounts and lawful use.</p><h2>Availability and liability</h2><p>The site is provided free and may change or be unavailable at times. To the extent permitted by law, KitZivo is not liable for losses arising from use of the tools or reliance on their output. Nothing in these terms limits liability that cannot be limited by law.</p><h2>Contact</h2><p>Questions about these terms: <strong>alextoolnestfree@gmail.com</strong>.</p>'},
+cookies:{title:'Cookie Policy',html:'<p><em>Last updated: 26 December 2026.</em></p><h2>What cookies are</h2><p>Cookies are small text files a website asks your browser to store. They are widely used to remember choices and to measure visits and advertising.</p><h2>Cookies KitZivo itself uses</h2><p>The tools on KitZivo work without cookies. Your cookie-consent choice on this site may be remembered during your visit so the notice does not keep reappearing.</p><h2>Advertising cookies</h2><p>If advertising is enabled on KitZivo, partners such as Google AdSense may set cookies to show ads, limit how often you see the same ad, and measure ad performance. Depending on your region and choices, ads may be personalised (based on interests) or non-personalised.</p><h2>How to control cookies</h2><ul><li>Opt out of Google personalised ads at adssettings.google.com.</li><li>Opt out of many ad vendors at aboutads.info/choices.</li><li>Block or clear cookies in your browser settings — KitZivo tools will still work.</li></ul><h2>Contact</h2><p>Cookie questions: <strong>alextoolnestfree@gmail.com</strong>.</p>'},
+guides:{title:'KitZivo Guides',html:'<p>Short, original guides that go with the tools on this site.</p><h2><a href="#" onclick="showPage(\'guide-compress\');return false;">How to Compress a PDF Without Uploading It</a></h2><p>Why browser-based compression keeps documents private, and how to choose the right quality level.</p><h2><a href="#" onclick="showPage(\'guide-merge\');return false;">How to Merge PDF Files on Your Phone</a></h2><p>Combine contracts, forms and scans into one PDF using only your phone browser.</p><h2><a href="#" onclick="showPage(\'guide-image\');return false;">How to Reduce Image Size Online</a></h2><p>Quality, format and dimensions explained, so photos upload faster and still look good.</p>'},
+'guide-compress':{title:'How to Compress a PDF Without Uploading It',html:'<p>Email limits, job portals and messaging apps all reject oversized PDFs. The usual fix — an upload-based compressor — means sending a document that may contain bank details, ID scans or contracts to a server you do not control. Browser-based compression avoids that entirely: the work happens on your device, and the file never travels.</p><h2>Steps</h2><ol><li>Open the <a href="#" onclick="openTool(\'compress-pdf\');return false;">Compress PDF</a> tool on KitZivo.</li><li>Choose your PDF. Note its current size.</li><li>Start with the Balanced quality level. It re-renders pages at a lighter resolution that still reads clearly on screens.</li><li>Compare the before and after sizes shown, then download. Open the result and zoom into one detailed page to check it reads well.</li></ol><h2>Tips for a better result</h2><ul><li>Scanned PDFs shrink the most — a 15 MB scan often drops below 3 MB.</li><li>Text-only PDFs barely shrink with any compressor, because text is already tiny. That is normal, not a failure.</li><li>Remember the trade-off: KitZivo rebuilt pages are images, so text is no longer selectable. Keep the original for records.</li><li>If the result is still too large, run the Strong level once — avoid compressing an already compressed file repeatedly, as quality drops each time.</li></ul>'},
+'guide-merge':{title:'How to Merge PDF Files on Your Phone',html:'<p>A landlord wants your ID, contract and bank statement as "one PDF". On a phone, that used to mean a desktop app or a paid service. With a browser-based merger, your phone does the whole job and the documents never leave it.</p><h2>Steps</h2><ol><li>Open the <a href="#" onclick="openTool(\'merge-pdf\');return false;">Merge PDF</a> tool.</li><li>Tap the picker and select your PDFs from Files, Downloads or your scanner app. You can add them in batches.</li><li>Read the list top to bottom — that is the page order of the final document. Cover or first document should be first.</li><li>Tap Merge PDF, then download and open the result to confirm the order before you send it.</li></ol><h2>Tips</h2><ul><li>Name files with numbers first (01-id.pdf, 02-contract.pdf) so they sort in the order you want.</li><li>If one document is sideways, fix it first with <a href="#" onclick="openTool(\'rotate-pdf\');return false;">Rotate PDF</a>, then merge.</li><li>Very large scans can strain a phone memory. Merge in two halves, then merge the two halves.</li><li>After merging, the combined file is often a good candidate for <a href="#" onclick="openTool(\'compress-pdf\');return false;">Compress PDF</a> before emailing.</li></ul>'},
+'guide-image':{title:'How to Reduce Image Size Online',html:'<p>Modern phone photos are beautiful — and often 4 to 8 MB each. Forms, marketplaces and school portals usually want far less. Reducing image size is a balance of three levers: quality, format and dimensions. Understanding them takes one minute and saves endless trial and error.</p><h2>The three levers</h2><ul><li><strong>Quality:</strong> JPG quality around 70–80 keeps photos looking sharp on screens while cutting size by half or more. This is what the <a href="#" onclick="openTool(\'compress-image\');return false;">Compress Image</a> slider controls.</li><li><strong>Format:</strong> JPG is smallest for photos. PNG is for graphics and transparency. WebP gives JPG-like size with PNG-like features on modern sites — switch with <a href="#" onclick="openTool(\'convert-image\');return false;">Convert Image</a>.</li><li><strong>Dimensions:</strong> A 4000-pixel-wide photo shown in a 800-pixel slot is wasted size. <a href="#" onclick="openTool(\'resize-image\');return false;">Resize Image</a> to the size it will actually be displayed at.</li></ul><h2>A reliable routine</h2><ol><li>Resize first, if you know the display size (for example 1200 px wide for a blog).</li><li>Then compress at quality 75 and check the result size.</li><li>View the download at full size once. If faces or text look soft, redo at quality 85.</li></ol><p>Your original photo is never changed by any KitZivo tool, so you can experiment freely.</p>'}
+};
+function showPage(key){var p=PAGES[key];if(!p)return;document.getElementById('pageBody').innerHTML='<h2 class="page-title">'+p.title+'</h2>'+p.html;showView('view-page');}
+var cookieChoice=lsGet('kz_cookie',null);
+function acceptCookies(){cookieChoice='accepted';lsSet('kz_cookie','accepted');document.getElementById('cookieBar').classList.add('hidden');}
+function declineCookies(){cookieChoice='declined';lsSet('kz_cookie','declined');document.getElementById('cookieBar').classList.add('hidden');}
+setTimeout(function(){if(!cookieChoice)document.getElementById('cookieBar').classList.remove('hidden');},1200);
+renderHome();
+</script>
+<script>
+/* ================= TOOL ENGINE ================= */
+function fmtSize(b){if(b==null||isNaN(b))return '—';if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
+function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+function tErr(msg){var e=document.getElementById('tErr');e.textContent=msg;e.classList.add('show');}
+function clearErr(){var e=document.getElementById('tErr');e.classList.remove('show');}
+var NEXT={'merge-pdf':'compress-pdf','split-pdf':'merge-pdf','compress-pdf':'pdf-to-jpg','jpg-to-pdf':'compress-pdf','pdf-to-jpg':'compress-image','rotate-pdf':'merge-pdf','compress-image':'resize-image','resize-image':'compress-image','crop-image':'compress-image','convert-image':'compress-image','heic-to-jpg':'compress-image','word-counter':'case-converter','case-converter':'word-counter','qr-generator':'password-generator','password-generator':'qr-generator','excel-to-pdf':'pdf-to-excel','pdf-to-excel':'excel-to-pdf','word-to-pdf':'pdf-to-word','pdf-to-word':'word-to-pdf','excel-to-word':'word-to-excel','word-to-excel':'excel-to-word','excel-to-powerpoint':'powerpoint-to-excel','powerpoint-to-excel':'excel-to-powerpoint','word-to-powerpoint':'powerpoint-to-word','powerpoint-to-word':'word-to-powerpoint','powerpoint-to-pdf':'pdf-to-powerpoint','pdf-to-powerpoint':'powerpoint-to-pdf'};
+var CURRENT_TOOL=null;
+function addNextStep(container){if(!CURRENT_TOOL)return;var nid=NEXT[CURRENT_TOOL];if(!nid)return;var nt=toolById(nid);if(!nt)return;var wrap=document.createElement('div');wrap.style.marginTop='16px';var lbl=document.createElement('div');lbl.style.cssText='color:var(--grey);font-size:13.5px;margin-bottom:8px';lbl.textContent='Next step';var nb=document.createElement('button');nb.className='btn btn-ghost';nb.textContent=nt.name+' →';nb.onclick=function(){openTool(nid);};wrap.appendChild(lbl);wrap.appendChild(nb);container.appendChild(wrap);}
+function tRes(win,sub,blob,name,btnLabel){
+  var r=document.getElementById('tRes');r.classList.add('show');r.setAttribute('aria-live','polite');
+  var bar='';var m=/([\d.]+)\s*(KB|MB|B)\s*→\s*([\d.]+)\s*(KB|MB|B)/.exec(sub||'');if(m&&blob){function toB(v,u){return parseFloat(v)*(u==='MB'?1048576:u==='KB'?1024:1);}var o=toB(m[1],m[2]);if(o>0)bar='<div class="sizebar-track" aria-hidden="true"><div class="sizebar-fill" style="width:'+Math.max(3,Math.min(100,Math.round(blob.size/o*100)))+'%"></div></div>';}
+  r.innerHTML='<div class="win">'+win+'</div>'+(sub?'<p>'+sub+'</p>':'')+bar+'<div id="tResBtns"></div>';
+  if(blob){var b=document.createElement('button');b.className='btn btn-green';b.textContent=btnLabel||'Download';b.onclick=function(){saveBlob(blob,name||'kitzivo-output');};document.getElementById('tResBtns').appendChild(b);}
+  addNextStep(r);
+}
+function winText(o,n){if(o&&n&&o>0){var p=Math.round((1-n/o)*100);return fmtSize(o)+' → '+fmtSize(n)+(p>0?' · '+p+'% smaller':p<0?' · slightly larger':' · same size');}return '';}
+function dropHTML(accept,multiple,label){
+  return '<div class="drop" id="tDrop"><strong>'+(label||'Choose a file')+'</strong><span>Tap here or drop a file — it stays on your device</span></div>'
+  +'<input type="file" id="tFile" class="hidden" accept="'+accept+'" '+(multiple?'multiple':'')+'/>'
+  +'<div class="filelist" id="tList"></div>';
+}
+function bindDrop(onFiles){
+  window.KZ_DROP=onFiles;
+  var drop=document.getElementById('tDrop'),inp=document.getElementById('tFile');
+  drop.setAttribute('tabindex','0');drop.setAttribute('role','button');drop.setAttribute('aria-label','Choose or drop files');
+  drop.addEventListener('click',function(){inp.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
+  drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('drag');});
+  drop.addEventListener('dragleave',function(){drop.classList.remove('drag');});
+  drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('drag');if(e.dataTransfer.files.length)onFiles(e.dataTransfer.files);});
+  inp.addEventListener('change',function(){if(inp.files.length)onFiles(inp.files);inp.value='';});
+}
+function parseRange(range,total){var keep=[];(range||'').split(',').forEach(function(part){part=part.trim().replace(/\s+/g,'');if(!part)return;var m=part.match(/^(\d+)-(\d+)$/);if(m){var a=parseInt(m[1]),b=parseInt(m[2]);var lo=Math.min(a,b),hi=Math.max(a,b);for(var p=lo;p<=hi;p++)if(p>=1&&p<=total)keep.push(p-1);}else{var n=parseInt(part);if(!isNaN(n)&&n>=1&&n<=total)keep.push(n-1);}});return keep.filter(function(v,i){return keep.indexOf(v)===i;}).sort(function(a,b){return a-b;});}
+async function renderThumbs(pdfDoc,container,onTap,state){container.innerHTML='';for(var i=1;i<=pdfDoc.numPages;i++){var page=await pdfDoc.getPage(i);var vp=page.getViewport({scale:0.32});var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;(function(n,c){var d=document.createElement('div');d.className='thumb';d.setAttribute('role','button');d.setAttribute('tabindex','0');var wrap=document.createElement('div');wrap.className='rot';wrap.appendChild(c);var lab=document.createElement('span');lab.textContent='Page '+n;d.appendChild(wrap);d.appendChild(lab);d.addEventListener('click',function(){onTap(n,d,wrap);});d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap(n,d,wrap);}});container.appendChild(d);if(state)state[n]={el:d,wrap:wrap};})(i,cv);prog(Math.round(i/pdfDoc.numPages*90));}prog(100);}
+function listFiles(files,onRemove,onMove){var el=document.getElementById('tList');if(!el)return;el.innerHTML='';files.forEach(function(f,i){var d=document.createElement('div');d.className='frow';var n=document.createElement('span');n.className='fname';n.textContent=f.name;n.title=f.name;var s=document.createElement('span');s.className='fsize';s.textContent=fmtSize(f.size);d.appendChild(n);d.appendChild(s);
+if(onMove){var up=document.createElement('button');up.className='mini-btn';up.textContent='↑';up.setAttribute('aria-label','Move '+f.name+' up');up.disabled=(i===0);up.onclick=function(){onMove(i,-1);};var dn=document.createElement('button');dn.className='mini-btn';dn.textContent='↓';dn.setAttribute('aria-label','Move '+f.name+' down');dn.disabled=(i===files.length-1);dn.onclick=function(){onMove(i,1);};d.appendChild(up);d.appendChild(dn);}
+if(onRemove){var rm=document.createElement('button');rm.className='mini-btn';rm.textContent='✕';rm.setAttribute('aria-label','Remove '+f.name);rm.onclick=function(){onRemove(i);};d.appendChild(rm);}
+el.appendChild(d);});}
+function loadImgFile(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file);var im=new Image();im.onload=function(){res({img:im,url:url});};im.onerror=rej;im.src=url;});}
+function canvasBlob(canvas,type,q){return new Promise(function(res){canvas.toBlob(res,type,q);});}
+var FILE_NOTE='<p class="privacy-line" style="text-align:left;margin-top:18px">Your files are processed in your browser. KitZivo does not upload your files to its servers. Processing speed and supported file sizes depend on your device, browser and file.</p>';
+
+var TPL={};
+var INIT={};
+
+/* ---------- PDF: Merge ---------- */
+TPL['merge-pdf']=dropHTML('application/pdf',true,'Choose PDF files')+'<p style="color:var(--grey);font-size:14px;margin:10px 0 0">Files merge top to bottom. Use ↑ ↓ to reorder, ✕ to remove. You can add files in batches.</p><div class="action"><button class="btn" id="tGo">Merge PDF</button></div>'+FILE_NOTE;
+INIT['merge-pdf']=function(){var files=[];function draw(){listFiles(files,function(i){files.splice(i,1);draw();},function(i,dir){var j=i+dir;if(j<0||j>=files.length)return;var t=files[i];files[i]=files[j];files[j]=t;draw();});}
+bindDrop(function(f){files=files.concat(Array.prototype.slice.call(f));draw();clearErr();});
+document.getElementById('tGo').onclick=async function(){clearErr();if(files.length<2){tErr('Please choose at least two PDF files to merge.');return;}
+if(files.some(function(f){return f.size>60*1048576;})){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}
+this.disabled=true;this.textContent='Merging…';prog(10);
+try{await ensurePdfLib();var out=await PDFLib.PDFDocument.create();for(var i=0;i<files.length;i++){var buf=await files[i].arrayBuffer();var doc=await PDFLib.PDFDocument.load(buf);var pages=await out.copyPages(doc,doc.getPageIndices());pages.forEach(function(p){out.addPage(p);});prog(10+Math.round((i+1)/files.length*80));}
+var bytes=await out.save();prog(100);var total=files.reduce(function(s,f){return s+f.size;},0);tRes('Merged '+files.length+' PDFs into one file',winText(total,bytes.length),new Blob([bytes],{type:'application/pdf'}),'merged.pdf','Download Merged PDF');}
+catch(e){prog(null);tErr('One of those files could not be read as a PDF. Please check the files and try again.');}
+this.disabled=false;this.textContent='Merge PDF';};};
+
+/* ---------- PDF: Split ---------- */
+TPL['split-pdf']=dropHTML('application/pdf',false,'Choose a PDF file')
++'<label class="flabel" for="tRange">Pages to extract (e.g. 1-3, 5)</label><input type="text" id="tRange" placeholder="1-3, 5"/>'
++'<p style="color:var(--grey);font-size:14px;margin:8px 0 0">Or tap page thumbnails below to select pages — tapping updates the box above, and typing updates the highlights.</p><div class="thumbs" id="tThumbs"></div>'
++'<div class="action"><button class="btn" id="tGo">Extract Pages</button></div>'+FILE_NOTE;
+INIT['split-pdf']=function(){var file=null,totalPages=0,thumbState={};var rangeEl=document.getElementById('tRange');
+function syncFromThumbs(){var sel=Object.keys(thumbState).filter(function(k){return thumbState[k].el.classList.contains('sel');}).map(Number).sort(function(a,b){return a-b;});rangeEl.value=sel.join(', ');}
+function syncFromRange(){if(!totalPages)return;var keep=parseRange(rangeEl.value,totalPages);Object.keys(thumbState).forEach(function(k){thumbState[k].el.classList.toggle('sel',keep.indexOf(Number(k)-1)>-1);});}
+rangeEl.addEventListener('input',syncFromRange);
+bindDrop(async function(f){file=f[0];listFiles([file],function(){file=null;totalPages=0;thumbState={};document.getElementById('tThumbs').innerHTML='';rangeEl.value='';});clearErr();if(file.size>60*1048576){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}prog(15);
+try{await ensurePdfJs();var buf=await file.arrayBuffer();var pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;totalPages=pdf.numPages;thumbState={};await renderThumbs(pdf,document.getElementById('tThumbs'),function(n,el){el.classList.toggle('sel');syncFromThumbs();},thumbState);}catch(e){prog(null);tErr('Page previews could not load for this PDF — you can still type page numbers above.');}});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!file){tErr('Please choose a PDF file first.');return;}
+if(file.size>60*1048576){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}
+var range=rangeEl.value.trim();if(!range){tErr('Tap pages below or type the pages to keep, for example 1-3, 5.');return;}
+this.disabled=true;this.textContent='Extracting…';prog(20);
+try{await ensurePdfLib();var buf=await file.arrayBuffer();var doc=await PDFLib.PDFDocument.load(buf);var total=doc.getPageCount();var keep=parseRange(range,total);
+if(!keep.length){prog(null);tErr('None of those pages exist in this '+total+'-page PDF.');this.disabled=false;this.textContent='Extract Pages';return;}
+var out=await PDFLib.PDFDocument.create();var pages=await out.copyPages(doc,keep);pages.forEach(function(p){out.addPage(p);});var bytes=await out.save();prog(100);
+tRes('Extracted '+keep.length+' of '+total+' pages',winText(file.size,bytes.length),new Blob([bytes],{type:'application/pdf'}),'extracted-pages.pdf','Download PDF');}
+catch(e){prog(null);tErr('That file could not be read as a PDF. Please try another file.');}
+this.disabled=false;this.textContent='Extract Pages';};};
+
+/* ---------- PDF: Compress ---------- */
+TPL['compress-pdf']=dropHTML('application/pdf',false,'Choose a PDF file')
++'<label class="flabel" for="tLevel">Compression level</label><select id="tLevel"><option value="light">High quality — text stays crisp, file shrinks a little. Best for printing.</option><option value="balanced" selected>Balanced — clear on screen, much smaller. Best for email and uploads.</option><option value="strong">Smaller file — softest detail, smallest size. Best when a strict size limit matters.</option></select>'
++'<div class="action"><button class="btn" id="tGo">Compress PDF</button></div>'
++'<p class="privacy-line" style="text-align:left">Honest note: pages are rebuilt as images, so text will no longer be selectable in the compressed file. Best results on files up to about 30 MB and 60 pages, depending on your device.</p>'+FILE_NOTE;
+INIT['compress-pdf']=function(){var file=null;bindDrop(function(f){file=f[0];listFiles([file],function(){file=null;});clearErr();});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!file){tErr('Please choose a PDF file first.');return;}
+if(file.size>60*1048576){tErr('This file is over 60 MB — too large for reliable in-browser compression on most devices. Try splitting it first.');return;}
+var lvl=document.getElementById('tLevel').value;var scale=lvl==='light'?1.8:lvl==='strong'?0.9:1.3;var q=lvl==='light'?0.82:lvl==='strong'?0.5:0.66;
+this.disabled=true;this.textContent='Compressing… this can take a moment';prog(8);
+try{await ensurePdfLib();await ensurePdfJs();var buf=await file.arrayBuffer();var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+if(pdf.numPages>100){prog(null);tErr('This PDF has over 100 pages — too many for in-browser compression on most devices.');this.disabled=false;this.textContent='Compress PDF';return;}
+var out=await PDFLib.PDFDocument.create();
+for(var i=1;i<=pdf.numPages;i++){var page=await pdf.getPage(i);var vp=page.getViewport({scale:scale});var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+var blob=await canvasBlob(cv,'image/jpeg',q);var jpg=await out.embedJpg(await blob.arrayBuffer());var pg=out.addPage([vp.width,vp.height]);pg.drawImage(jpg,{x:0,y:0,width:vp.width,height:vp.height});prog(8+Math.round(i/pdf.numPages*86));this.textContent='Compressing… page '+i+' of '+pdf.numPages;}
+var bytes=await out.save();prog(100);var sub=winText(file.size,bytes.length);if(bytes.length>=file.size)sub+=' — this PDF was already tightly compressed, so it could not get smaller at this level. Try “Smaller file”.';tRes('Compressed '+pdf.numPages+' pages',sub,new Blob([bytes],{type:'application/pdf'}),'compressed.pdf','Download Compressed PDF');}
+catch(e){prog(null);tErr('Compression failed on this file. It may be protected or too large for your device memory — try the Smaller file level or split it first.');}
+this.disabled=false;this.textContent='Compress PDF';};};
+
+/* ---------- PDF: JPG to PDF ---------- */
+TPL['jpg-to-pdf']=dropHTML('image/jpeg,image/png',true,'Choose JPG or PNG images')+'<p style="color:var(--grey);font-size:14px;margin:10px 0 0">One image per page, top to bottom. Use ↑ ↓ to reorder, ✕ to remove.</p><div class="action"><button class="btn" id="tGo">Create PDF</button></div>'+FILE_NOTE;
+INIT['jpg-to-pdf']=function(){var files=[];function draw(){listFiles(files,function(i){files.splice(i,1);draw();},function(i,dir){var j=i+dir;if(j<0||j>=files.length)return;var t=files[i];files[i]=files[j];files[j]=t;draw();});}bindDrop(function(f){files=files.concat(Array.prototype.slice.call(f));draw();clearErr();});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!files.length){tErr('Please choose at least one JPG or PNG image.');return;}
+if(files.some(function(f){return f.size>50*1048576;})){tErr('That image is too large (over 50 MB). Please choose a smaller image.');return;}
+this.disabled=true;this.textContent='Creating…';
+try{await ensurePdfLib();var out=await PDFLib.PDFDocument.create();for(var i=0;i<files.length;i++){var buf=await files[i].arrayBuffer();var emb;if(files[i].type==='image/png'||/\.png$/i.test(files[i].name))emb=await out.embedPng(buf);else emb=await out.embedJpg(buf);var pg=out.addPage([emb.width,emb.height]);pg.drawImage(emb,{x:0,y:0,width:emb.width,height:emb.height});}
+var bytes=await out.save();var totalIn=files.reduce(function(s,f){return s+f.size;},0);tRes(files.length+' image'+(files.length>1?'s':'')+' → one PDF',winText(totalIn,bytes.length),new Blob([bytes],{type:'application/pdf'}),'images.pdf','Download PDF');}
+catch(e){tErr('One image could not be read. Please use JPG or PNG files only.');}
+this.disabled=false;this.textContent='Create PDF';};};
+
+/* ---------- PDF: PDF to JPG ---------- */
+TPL['pdf-to-jpg']=dropHTML('application/pdf',false,'Choose a PDF file')+'<div class="action"><button class="btn" id="tGo">Convert Pages</button></div>'+FILE_NOTE;
+INIT['pdf-to-jpg']=function(){var file=null;bindDrop(function(f){file=f[0];listFiles([file],function(){file=null;});clearErr();});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!file){tErr('Please choose a PDF file first.');return;}
+if(file.size>60*1048576){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}
+this.disabled=true;this.textContent='Rendering pages…';prog(10);
+try{await ensurePdfJs();var buf=await file.arrayBuffer();var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+if(pdf.numPages>100){prog(null);tErr('That PDF has over 100 pages. Please choose a PDF with 100 pages or fewer.');this.disabled=false;this.textContent='Convert Pages';return;}
+var blobs=[];
+for(var i=1;i<=pdf.numPages;i++){var page=await pdf.getPage(i);var vp=page.getViewport({scale:2});var cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+var b=await canvasBlob(cv,'image/jpeg',0.9);blobs.push(b);prog(10+Math.round(i/pdf.numPages*80));}
+var jpgTotal=blobs.reduce(function(s,b){return s+b.size;},0);
+var r=document.getElementById('tRes');r.classList.add('show');r.innerHTML='<div class="win">'+pdf.numPages+' page'+(pdf.numPages>1?'s':'')+' converted</div><p id="tResSizes"></p><p>Download all pages as one ZIP, or save pages one by one.</p><div id="tResBtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"></div>';
+var btns=document.getElementById('tResBtns');
+var zipBtn=document.createElement('button');zipBtn.className='btn';zipBtn.textContent='Download all pages (ZIP)';btns.appendChild(zipBtn);
+blobs.forEach(function(blob,idx){var btn=document.createElement('button');btn.className='btn btn-green';btn.textContent='Page '+(idx+1)+' JPG';btn.onclick=function(){saveBlob(blob,'page-'+(idx+1)+'.jpg');};btns.appendChild(btn);});
+var szEl=document.getElementById('tResSizes');if(szEl)szEl.textContent=winText(file.size,jpgTotal);
+zipBtn.onclick=async function(){zipBtn.disabled=true;zipBtn.textContent='Preparing ZIP…';prog(92);try{await ensureZip();var zip=new JSZip();blobs.forEach(function(bl,idx){zip.file('page-'+(idx+1)+'.jpg',bl);});var zb=await zip.generateAsync({type:'blob'});prog(100);saveBlob(zb,'pdf-pages.zip');if(szEl)szEl.textContent=winText(file.size,jpgTotal)+' · ZIP: '+fmtSize(zb.size);}catch(e){prog(null);tErr('The ZIP could not be created in your browser — use the individual page buttons instead.');}zipBtn.disabled=false;zipBtn.textContent='Download all pages (ZIP)';};
+prog(100);addNextStep(r);
+}catch(e){prog(null);var rr=document.getElementById('tRes');if(rr){rr.classList.remove('show');rr.innerHTML='';}tErr('That file could not be rendered. It may be protected or damaged.');}
+this.disabled=false;this.textContent='Convert Pages';};};
+
+/* ---------- PDF: Rotate ---------- */
+TPL['rotate-pdf']=dropHTML('application/pdf',false,'Choose a PDF file')
++'<label class="flabel" for="tAngle">Rotate every page</label><select id="tAngle"><option value="0">No bulk rotation — only pages I tap below</option><option value="90">90° clockwise</option><option value="180">180° (upside down fix)</option><option value="270">270° clockwise (90° anti-clockwise)</option></select>'
++'<p style="color:var(--grey);font-size:14px;margin:8px 0 0">Tap any page thumbnail to rotate just that page 90° clockwise. Tap again to turn it further. The preview turns with it.</p><div class="thumbs" id="tThumbs"></div>'
++'<div class="action"><button class="btn" id="tGo">Rotate PDF</button></div>'+FILE_NOTE;
+INIT['rotate-pdf']=function(){var file=null,extra={},thumbState={};
+bindDrop(async function(f){file=f[0];listFiles([file],function(){file=null;extra={};thumbState={};document.getElementById('tThumbs').innerHTML='';});clearErr();extra={};if(file.size>60*1048576){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}prog(15);
+try{await ensurePdfJs();var buf=await file.arrayBuffer();var pdf=await pdfjsLib.getDocument({data:buf.slice(0)}).promise;thumbState={};await renderThumbs(pdf,document.getElementById('tThumbs'),function(n,el,wrap){extra[n]=((extra[n]||0)+90)%360;wrap.style.transform='rotate('+extra[n]+'deg)';el.classList.toggle('sel',extra[n]!==0);},thumbState);}catch(e){prog(null);tErr('Page previews could not load — bulk rotation above still works.');}});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!file){tErr('Please choose a PDF file first.');return;}
+if(file.size>60*1048576){tErr('That PDF is too large (over 60 MB). Please choose a smaller file.');return;}
+var bulk=parseInt(document.getElementById('tAngle').value);var hasTap=Object.keys(extra).some(function(k){return extra[k];});if(!bulk&&!hasTap){tErr('Tap at least one page, or choose a bulk rotation above.');return;}
+this.disabled=true;this.textContent='Rotating…';prog(25);
+try{await ensurePdfLib();var buf=await file.arrayBuffer();var doc=await PDFLib.PDFDocument.load(buf);doc.getPages().forEach(function(p,idx){var add=bulk+(extra[idx+1]||0);if(add){var cur=p.getRotation().angle;p.setRotation(PDFLib.degrees((cur+add)%360));}});
+var bytes=await doc.save();prog(100);var rotSub='Bulk: '+(bulk?bulk+'°':'none')+' · Individual pages: '+(hasTap?Object.keys(extra).filter(function(k){return extra[k];}).length+' page(s) turned':'');var wt=winText(file.size,bytes.length);if(wt)rotSub+=' · '+wt;tRes('Rotation applied',rotSub,new Blob([bytes],{type:'application/pdf'}),'rotated.pdf','Download Rotated PDF');}
+catch(e){prog(null);tErr('That file could not be read as a PDF. Please try another file.');}
+this.disabled=false;this.textContent='Rotate PDF';};};
+
+/* ---------- Image: Compress ---------- */
+TPL['compress-image']=dropHTML('image/jpeg,image/png,image/webp',false,'Choose an image')
++'<label class="flabel" for="tQ">Quality: <span id="tQv">70</span></label><input type="range" id="tQ" min="10" max="95" value="70"/>'
++'<div id="tLive" style="font-weight:600;margin-top:8px" aria-live="polite"></div><div id="tPrev"></div><div class="action"><button class="btn" id="tGo">Compress Image</button></div>'+FILE_NOTE;
+INIT['compress-image']=function(){var file=null,img=null,timer=null,hasAlpha=false;var q=document.getElementById('tQ');
+function outType(){if(!hasAlpha)return 'image/jpeg';if(file&&file.type==='image/webp')return 'image/webp';return 'image/png';}
+function outExt(t){return t==='image/png'?'png':(t==='image/webp'?'webp':'jpg');}
+function detectAlpha(){hasAlpha=false;if(!img)return;try{var s=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight));var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.naturalWidth*s));cv.height=Math.max(1,Math.round(img.naturalHeight*s));var cx=cv.getContext('2d');cx.drawImage(img,0,0,cv.width,cv.height);var d=cx.getImageData(0,0,cv.width,cv.height).data;for(var i=3;i<d.length;i+=4){if(d[i]<255){hasAlpha=true;return;}}}catch(e){hasAlpha=false;}}
+async function renderLive(){if(!img)return null;var type=outType();var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;var ctx=cv.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}ctx.drawImage(img,0,0);return await canvasBlob(cv,type,parseInt(q.value)/100);}
+async function live(){if(!img)return;var b=await renderLive();if(b)document.getElementById('tLive').textContent='Live estimate at quality '+q.value+': '+winText(file.size,b.size);}
+bindDrop(async function(f){clearErr();if(f[0]&&f[0].size>50*1048576){tErr('That image is too large (over 50 MB). Please choose a smaller image.');return;}file=f[0];listFiles([file],function(){file=null;img=null;hasAlpha=false;document.getElementById('tPrev').innerHTML='';document.getElementById('tLive').textContent='';});clearErr();try{var L=await loadImgFile(file);img=L.img;detectAlpha();document.getElementById('tPrev').innerHTML='<img class="preview" src="'+L.url+'" alt="Your image preview"/>';live();}catch(e){tErr('That file is not a readable image.');}});
+q.addEventListener('input',function(){document.getElementById('tQv').textContent=q.value;clearTimeout(timer);timer=setTimeout(live,180);});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!img){tErr('Please choose an image first.');return;}prog(40);var blob=await renderLive();prog(100);tRes('Compressed image ready',winText(file.size,blob.size),blob,'compressed.'+outExt(outType()),'Download Image');};};
+
+/* ---------- Image: Resize ---------- */
+TPL['resize-image']=dropHTML('image/*',false,'Choose an image')
++'<div id="tPrev"></div><div id="tCur" style="font-weight:600;margin-top:10px"></div><div class="preset-row" id="tPresets"><button data-p="25">25%</button><button data-p="50">50%</button><button data-p="75">75%</button><button data-p="100">Original</button></div><div class="row2"><div><label class="flabel" for="tW">New width (px)</label><input type="number" id="tW" min="1"/></div><div><label class="flabel" for="tH">New height (px)</label><input type="number" id="tH" min="1"/></div></div>'
++'<label class="chk"><input type="checkbox" id="tKeep" checked/> Lock aspect ratio (keep proportions)</label>'
++'<div class="action"><button class="btn" id="tGo">Resize Image</button></div>'+FILE_NOTE;
+INIT['resize-image']=function(){var file=null,img=null,ow=0,oh=0;bindDrop(async function(f){clearErr();if(f[0]&&f[0].size>50*1048576){tErr('That image is too large (over 50 MB). Please choose a smaller image.');return;}file=f[0];listFiles([file],function(){file=null;img=null;ow=oh=0;document.getElementById('tPrev').innerHTML='';document.getElementById('tCur').textContent='';});clearErr();try{var L=await loadImgFile(file);img=L.img;ow=img.naturalWidth;oh=img.naturalHeight;document.getElementById('tPrev').innerHTML='<img class="preview" src="'+L.url+'" alt="Your image preview"/>';document.getElementById('tCur').textContent='Current size: '+ow+' × '+oh+' px';document.getElementById('tW').value=ow;document.getElementById('tH').value=oh;}catch(e){tErr('That file is not a readable image.');}});
+document.querySelectorAll('#tPresets button').forEach(function(b){b.addEventListener('click',function(){if(!ow)return;var p=parseInt(b.getAttribute('data-p'));document.getElementById('tW').value=Math.max(1,Math.round(ow*p/100));document.getElementById('tH').value=Math.max(1,Math.round(oh*p/100));});});
+var W=document.getElementById('tW'),H=document.getElementById('tH'),K=document.getElementById('tKeep');
+W.addEventListener('input',function(){if(K.checked&&ow&&W.value)H.value=Math.round(W.value*oh/ow);});
+H.addEventListener('input',function(){if(K.checked&&oh&&H.value)W.value=Math.round(H.value*ow/oh);});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!img){tErr('Please choose an image first.');return;}
+var w=parseInt(W.value),h=parseInt(H.value);if(!w||!h||w<1||h<1){tErr('Enter a valid width and height in pixels.');return;}
+if(w>12000||h>12000){tErr('That size is too large — width and height must be 12,000 px or less. Please enter smaller dimensions.');return;}
+var type=file.type==='image/png'?'image/png':'image/jpeg';var cv=document.createElement('canvas');cv.width=w;cv.height=h;var ctx=cv.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}ctx.drawImage(img,0,0,w,h);
+var blob=await canvasBlob(cv,type,0.92);var rSub=ow+' × '+oh+' px → '+w+' × '+h+' px';var rWt=winText(file.size,blob.size);if(rWt)rSub+=' · '+rWt;tRes('Resized to '+w+' × '+h+' px',rSub,blob,'resized.'+(type==='image/png'?'png':'jpg'),'Download Image');};};
+
+/* ---------- Image: Crop ---------- */
+TPL['crop-image']=dropHTML('image/*',false,'Choose an image')
++'<div id="cropStage"></div><p style="color:var(--grey);font-size:14px;margin:10px 0 0">Drag the red box to move it. Drag its round corner to resize it. The numbers below stay in sync if you prefer typing.</p>'
++'<label class="flabel" for="tPreset">Shape preset</label><select id="tPreset"><option value="">Custom (drag box or use numbers below)</option><option value="square">Square 1:1 (centre)</option><option value="43">4:3 (centre)</option><option value="169">16:9 (centre)</option><option value="top">Top half</option></select>'
++'<div class="row2"><div><label class="flabel">Left %</label><input type="number" id="cL" value="10" min="0" max="99"/></div><div><label class="flabel">Top %</label><input type="number" id="cT" value="10" min="0" max="99"/></div><div><label class="flabel">Width %</label><input type="number" id="cW" value="80" min="1" max="100"/></div><div><label class="flabel">Height %</label><input type="number" id="cH" value="80" min="1" max="100"/></div></div>'
++'<div class="action"><button class="btn" id="tGo">Crop Image</button></div>'+FILE_NOTE;
+INIT['crop-image']=function(){var file=null,img=null,box=null,wrap=null;
+function paintBox(){if(!box)return;var L=parseFloat(document.getElementById('cL').value)||0,T=parseFloat(document.getElementById('cT').value)||0,W=parseFloat(document.getElementById('cW').value)||10,H=parseFloat(document.getElementById('cH').value)||10;box.style.left=L+'%';box.style.top=T+'%';box.style.width=W+'%';box.style.height=H+'%';}
+function setV(l,t,w,h){document.getElementById('cL').value=Math.round(l);document.getElementById('cT').value=Math.round(t);document.getElementById('cW').value=Math.round(w);document.getElementById('cH').value=Math.round(h);paintBox();}
+['cL','cT','cW','cH'].forEach(function(id){document.addEventListener('input',function(e){if(e.target&&e.target.id===id)paintBox();});});
+bindDrop(async function(f){clearErr();if(f[0]&&f[0].size>50*1048576){tErr('That image is too large (over 50 MB). Please choose a smaller image.');return;}file=f[0];listFiles([file],function(){file=null;img=null;document.getElementById('cropStage').innerHTML='';box=null;wrap=null;});clearErr();try{var L=await loadImgFile(file);img=L.img;var st=document.getElementById('cropStage');st.innerHTML='';wrap=document.createElement('div');wrap.className='crop-wrap';var im=document.createElement('img');im.src=L.url;im.alt='Image to crop — drag the red box';box=document.createElement('div');box.className='crop-box';var hd=document.createElement('div');hd.className='crop-handle';box.appendChild(hd);wrap.appendChild(im);wrap.appendChild(box);st.appendChild(wrap);paintBox();
+function pct(e){var r=wrap.getBoundingClientRect();var cx=(e.touches?e.touches[0].clientX:e.clientX),cy=(e.touches?e.touches[0].clientY:e.clientY);return{x:(cx-r.left)/r.width*100,y:(cy-r.top)/r.height*100};}
+function drag(mode,e){e.preventDefault();var start=pct(e);var oL=parseFloat(document.getElementById('cL').value)||0,oT=parseFloat(document.getElementById('cT').value)||0,oW=parseFloat(document.getElementById('cW').value)||10,oH=parseFloat(document.getElementById('cH').value)||10;
+function mv(ev){var p=pct(ev);var dx=p.x-start.x,dy=p.y-start.y;if(mode==='move'){setV(Math.max(0,Math.min(100-oW,oL+dx)),Math.max(0,Math.min(100-oH,oT+dy)),oW,oH);}else{setV(oL,oT,Math.max(5,Math.min(100-oL,oW+dx)),Math.max(5,Math.min(100-oT,oH+dy)));}}
+function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',up);}
+document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',up);}
+box.addEventListener('mousedown',function(e){if(e.target!==hd)drag('move',e);});box.addEventListener('touchstart',function(e){if(e.target!==hd)drag('move',e);},{passive:false});hd.addEventListener('mousedown',function(e){e.stopPropagation();drag('size',e);});hd.addEventListener('touchstart',function(e){e.stopPropagation();drag('size',e);},{passive:false});
+}catch(e){tErr('That file is not a readable image.');}});
+document.getElementById('tPreset').addEventListener('change',function(){var v=this.value;if(!img){return;}
+var W=img.naturalWidth,H=img.naturalHeight;
+if(v==='square'){var s=Math.min(W,H);setV(Math.round((W-s)/2/W*100),Math.round((H-s)/2/H*100),Math.round(s/W*100),Math.round(s/H*100));}
+else if(v==='43'){var h2=W*3/4;if(h2<=H)setV(0,Math.round((H-h2)/2/H*100),100,Math.round(h2/H*100));else{var w2=H*4/3;setV(Math.round((W-w2)/2/W*100),0,Math.round(w2/W*100),100);}}
+else if(v==='169'){var h3=W*9/16;if(h3<=H)setV(0,Math.round((H-h3)/2/H*100),100,Math.round(h3/H*100));else{var w3=H*16/9;setV(Math.round((W-w3)/2/W*100),0,Math.round(w3/W*100),100);}}
+else if(v==='top'){setV(0,0,100,50);}});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!img){tErr('Please choose an image first.');return;}
+var L=parseFloat(document.getElementById('cL').value)||0,T=parseFloat(document.getElementById('cT').value)||0,Wp=parseFloat(document.getElementById('cW').value)||0,Hp=parseFloat(document.getElementById('cH').value)||0;
+if(Wp<1||Hp<1||L+Wp>100||T+Hp>100){tErr('The crop area must fit inside the image: left + width and top + height cannot pass 100%.');return;}
+var sx=img.naturalWidth*L/100,sy=img.naturalHeight*T/100,sw=img.naturalWidth*Wp/100,sh=img.naturalHeight*Hp/100;
+var type=file.type==='image/png'?'image/png':'image/jpeg';var cv=document.createElement('canvas');cv.width=Math.round(sw);cv.height=Math.round(sh);var ctx=cv.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}ctx.drawImage(img,sx,sy,sw,sh,0,0,cv.width,cv.height);
+var blob=await canvasBlob(cv,type,0.92);var cSub=img.naturalWidth+' × '+img.naturalHeight+' px → '+cv.width+' × '+cv.height+' px';var cWt=winText(file.size,blob.size);if(cWt)cSub+=' · '+cWt;tRes('Cropped to '+cv.width+' × '+cv.height+' px',cSub,blob,'cropped.'+(type==='image/png'?'png':'jpg'),'Download Image');};};
+
+/* ---------- Image: Convert ---------- */
+TPL['convert-image']=dropHTML('image/*',false,'Choose an image')
++'<div id="tPrev"></div><label class="flabel" for="tFmt">Convert to</label><select id="tFmt"><option value="image/jpeg">JPG — best for photos</option><option value="image/png">PNG — keeps transparency</option><option value="image/webp">WebP — modern and small</option></select>'
++'<div class="action"><button class="btn" id="tGo">Convert Image</button></div>'+FILE_NOTE;
+INIT['convert-image']=function(){var file=null,img=null;bindDrop(async function(f){clearErr();if(f[0]&&f[0].size>50*1048576){tErr('That image is too large (over 50 MB). Please choose a smaller image.');return;}file=f[0];listFiles([file],function(){file=null;img=null;document.getElementById('tPrev').innerHTML='';});clearErr();try{var L=await loadImgFile(file);img=L.img;document.getElementById('tPrev').innerHTML='<img class="preview" src="'+L.url+'" alt="Your image preview"/>';}catch(e){tErr('That file is not a readable image.');}});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!img){tErr('Please choose an image first.');return;}
+var type=document.getElementById('tFmt').value;var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;var ctx=cv.getContext('2d');if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);}ctx.drawImage(img,0,0);
+var blob=await canvasBlob(cv,type,0.92);if(!blob){tErr('Your browser could not create that format. Try JPG or PNG.');return;}
+var ext=type==='image/png'?'png':type==='image/webp'?'webp':'jpg';tRes('Converted to '+ext.toUpperCase(),winText(file.size,blob.size),blob,'converted.'+ext,'Download Image');};};
+
+/* ---------- Image: HEIC ---------- */
+TPL['heic-to-jpg']=dropHTML('.heic,.heif',false,'Choose a HEIC photo')+'<div class="action"><button class="btn" id="tGo">Convert to JPG</button></div>'+FILE_NOTE;
+INIT['heic-to-jpg']=function(){var file=null;bindDrop(function(f){clearErr();if(f[0]&&f[0].size>50*1048576){tErr('That photo is too large (over 50 MB). Please choose a smaller photo.');return;}file=f[0];listFiles([file],function(){file=null;});clearErr();});
+document.getElementById('tGo').onclick=async function(){clearErr();if(!file){tErr('Please choose a HEIC photo first.');return;}if(file.size>50*1048576){tErr('That photo is too large (over 50 MB). Please choose a smaller photo.');return;}
+this.disabled=true;this.textContent='Converting…';prog(30);
+try{await ensureHeic();if(typeof heic2any==='undefined')throw new Error('lib');var out=await heic2any({blob:file,toType:'image/jpeg',quality:0.9});var blob=Array.isArray(out)?out[0]:out;
+prog(100);tRes('HEIC converted to JPG',winText(file.size,blob.size),blob,file.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Download JPG');}
+catch(e){prog(null);tErr('This HEIC file could not be converted in your browser. Try the latest Chrome or Safari, and one photo at a time. Your original file is unchanged.');}
+this.disabled=false;this.textContent='Convert to JPG';};};
+
+/* ---------- Calculators ---------- */
+function calcShell(inner){return inner+'<div class="result" id="tRes" style="display:block;background:#fff;border-color:var(--line)"></div>';}
+TPL['percentage-calc']='<label class="flabel">What is <input type="number" id="pA" placeholder="20" style="width:110px;display:inline-block"/> % of <input type="number" id="pB" placeholder="150" style="width:110px;display:inline-block"/> ?</label><div class="big-out" id="pOut">—</div>'
++'<label class="flabel" style="margin-top:26px">Percentage change: from <input type="number" id="pC" placeholder="80" style="width:110px;display:inline-block"/> to <input type="number" id="pD" placeholder="100" style="width:110px;display:inline-block"/></label><div class="big-out" id="pOut2">—</div>'
++'<label class="flabel" style="margin-top:26px"><input type="number" id="pE" placeholder="45" style="width:110px;display:inline-block"/> is what % of <input type="number" id="pF" placeholder="180" style="width:110px;display:inline-block"/> ?</label><div class="big-out" id="pOut3">—</div>';
+INIT['percentage-calc']=function(){function upd(){var a=parseFloat(document.getElementById('pA').value),b=parseFloat(document.getElementById('pB').value);
+document.getElementById('pOut').innerHTML=(!isNaN(a)&&!isNaN(b))?(a/100*b).toLocaleString(undefined,{maximumFractionDigits:4})+'<small>'+a+'% of '+b+'</small>':'—';
+var c=parseFloat(document.getElementById('pC').value),d=parseFloat(document.getElementById('pD').value);
+if(!isNaN(c)&&!isNaN(d)&&c===0){document.getElementById('pOut2').innerHTML='<div class="err show">The starting value cannot be zero — percentage change is undefined.</div>';}
+else{document.getElementById('pOut2').innerHTML=(!isNaN(c)&&!isNaN(d))?(((d-c)/c*100).toFixed(2))+'%<small>'+(d>=c?'increase':'decrease')+' from '+c+' to '+d+'</small>':'—';}
+var e=parseFloat(document.getElementById('pE').value),f=parseFloat(document.getElementById('pF').value);
+if(!isNaN(e)&&!isNaN(f)&&f===0){document.getElementById('pOut3').innerHTML='<div class="err show">The second value cannot be zero — this percentage is undefined.</div>';}
+else if(!isNaN(e)&&!isNaN(f)){var pct=e/f*100;document.getElementById('pOut3').innerHTML=parseFloat(pct.toFixed(2)).toLocaleString(undefined,{maximumFractionDigits:2})+'%<small>'+e+' is '+parseFloat(pct.toFixed(2)).toLocaleString(undefined,{maximumFractionDigits:2})+'% of '+f+'</small>';}
+else{document.getElementById('pOut3').innerHTML='—';}}
+['pA','pB','pC','pD','pE','pF'].forEach(function(id){document.getElementById(id).addEventListener('input',upd);});};
+
+TPL['age-calc']='<label class="flabel" for="aDob">Date of birth</label><input type="date" id="aDob"/><label class="flabel" for="aAt">Age at date</label><input type="date" id="aAt"/><div id="aOut"></div>';
+INIT['age-calc']=function(){var at=document.getElementById('aAt');var now=new Date();at.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+function upd(){var dv=document.getElementById('aDob').value,av=at.value;var out=document.getElementById('aOut');if(!dv||!av){out.innerHTML='<div class="err show">Please enter both dates.</div>';return;}
+var d=new Date(dv+'T00:00:00'),a=new Date(av+'T00:00:00');if(a<d){out.innerHTML='<div class="err show">The second date is before the date of birth.</div>';return;}
+var y=a.getFullYear()-d.getFullYear(),m=a.getMonth()-d.getMonth(),dd=a.getDate()-d.getDate();if(dd<0){m--;dd+=new Date(a.getFullYear(),a.getMonth(),0).getDate();}if(m<0){y--;m+=12;}
+var days=Math.floor((a-d)/86400000);out.innerHTML='<div class="big-out">'+y+' years, '+m+' months, '+dd+' days</div><div class="stat-grid"><div class="stat"><b>'+y+'</b><span>Years</span></div><div class="stat"><b>'+(y*12+m)+'</b><span>Total months</span></div><div class="stat"><b>'+days.toLocaleString()+'</b><span>Total days</span></div><div class="stat"><b>'+Math.floor(days/7).toLocaleString()+'</b><span>Total weeks</span></div></div>';}
+document.getElementById('aDob').addEventListener('change',upd);at.addEventListener('change',upd);};
+
+TPL['bmi-calc']='<div class="row2"><div><label class="flabel" for="bW">Weight (kg)</label><input type="number" id="bW" placeholder="70" step="0.1"/></div><div><label class="flabel" for="bH">Height (cm)</label><input type="number" id="bH" placeholder="170" step="0.1"/></div></div><div id="bOut"></div><p class="privacy-line" style="text-align:left">This BMI is an estimate for adults, for general information only — not medical advice.</p>';
+INIT['bmi-calc']=function(){function upd(){var w=parseFloat(document.getElementById('bW').value),h=parseFloat(document.getElementById('bH').value);var out=document.getElementById('bOut');if(isNaN(w)&&isNaN(h)){out.innerHTML='';return;}if((!isNaN(w)&&(w<2||w>500))||(!isNaN(h)&&(h<50||h>300))){out.innerHTML='<div class="err show">Please check your numbers — weight 2–500 kg and height 50–300 cm.</div>';return;}if(isNaN(w)||isNaN(h)){out.innerHTML='';return;}if(w<2||w>500||h<50||h>300){out.innerHTML='<div class="err show">Please check your numbers — weight 2–500 kg and height 50–300 cm.</div>';return;}
+var bmi=w/Math.pow(h/100,2);var cat=bmi<18.5?'Underweight':bmi<25?'Healthy range':bmi<30?'Overweight':'Obese range';
+out.innerHTML='<div class="big-out">'+bmi.toFixed(1)+'<small>'+cat+' · estimate only, not medical advice</small></div>';}
+document.getElementById('bW').addEventListener('input',upd);document.getElementById('bH').addEventListener('input',upd);};
+
+TPL['loan-calc']='<label class="flabel" for="lA">Loan amount</label><input type="number" id="lA" placeholder="100000"/><label class="flabel" for="lR">Yearly interest rate (%)</label><input type="number" id="lR" placeholder="8" step="0.01"/><label class="flabel" for="lM">Term (months)</label><input type="number" id="lM" placeholder="60"/><div id="lOut"></div><p class="privacy-line" style="text-align:left">This EMI is an estimate using the standard reducing-balance formula — not a lender quote or financial advice.</p>';
+INIT['loan-calc']=function(){function money(n){return n.toLocaleString(undefined,{maximumFractionDigits:2});}
+function upd(){var P=parseFloat(document.getElementById('lA').value),R=parseFloat(document.getElementById('lR').value),N=parseInt(document.getElementById('lM').value);var out=document.getElementById('lOut');if(isNaN(P)&&isNaN(R)&&isNaN(N)){out.innerHTML='';return;}if((!isNaN(P)&&P<=0)||(!isNaN(R)&&(R<0||R>100))||(!isNaN(N)&&(N<1||N>600))){out.innerHTML='<div class="err show">Please check your numbers — amount above 0, rate 0–100%, term 1–600 months.</div>';return;}if(isNaN(P)||isNaN(R)||isNaN(N)){out.innerHTML='';return;}if(P<=0||R<0||R>100||N<1||N>600){out.innerHTML='<div class="err show">Please check your numbers — amount above 0, rate 0–100%, term 1–600 months.</div>';return;}
+var r=R/1200,emi;if(r===0)emi=P/N;else{var f=Math.pow(1+r,N);emi=P*r*f/(f-1);}var total=emi*N,interest=total-P;
+out.innerHTML='<div class="big-out">'+money(emi)+'<small>Estimated monthly payment (EMI)</small></div><div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b style="font-size:19px">'+money(P)+'</b><span>Loan amount</span></div><div class="stat"><b style="font-size:19px">'+money(interest)+'</b><span>Total interest (est.)</span></div><div class="stat"><b style="font-size:19px">'+money(total)+'</b><span>Total cost (est.)</span></div></div>';}
+['lA','lR','lM'].forEach(function(id){document.getElementById(id).addEventListener('input',upd);});};
+
+TPL['discount-calc']='<div class="row2"><div><label class="flabel" for="dP">Original price</label><input type="number" id="dP" placeholder="200"/></div><div><label class="flabel" for="dD">Discount (%)</label><input type="number" id="dD" placeholder="25"/></div></div><div id="dOut"></div>';
+INIT['discount-calc']=function(){function fmt(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function upd(){var p=parseFloat(document.getElementById('dP').value),d=parseFloat(document.getElementById('dD').value);var out=document.getElementById('dOut');if(isNaN(p)||isNaN(d)){out.innerHTML='<div class="err show">Enter the original price and discount percentage.</div>';return;}if(p<0||d<0||d>100){out.innerHTML='<div class="err show">Discount must be between 0% and 100%, and price cannot be negative.</div>';return;}
+var save=p*d/100,final=p-save;out.innerHTML='<div class="big-out">'+fmt(final)+'<small>Price you pay after '+d+'% off</small></div><div class="stat-grid" style="grid-template-columns:1fr 1fr"><div class="stat"><b style="font-size:20px">'+fmt(save)+'</b><span>You save</span></div><div class="stat"><b style="font-size:20px">'+fmt(p)+'</b><span>Original price</span></div></div>';}
+document.getElementById('dP').addEventListener('input',upd);document.getElementById('dD').addEventListener('input',upd);};
+
+/* ---------- Text tools ---------- */
+TPL['word-counter']='<textarea id="wText" placeholder="Type or paste your text here…"></textarea><div class="stat-grid"><div class="stat"><b id="wWords">0</b><span>Words</span></div><div class="stat"><b id="wChars">0</b><span>Characters</span></div><div class="stat"><b id="wSent">0</b><span>Sentences</span></div><div class="stat"><b id="wRead">0 min</b><span>Reading time</span></div></div><div class="stat-grid"><div class="stat"><b id="wNoSpace">0</b><span>Characters (no spaces)</span></div><div class="stat"><b id="wPara">0</b><span>Paragraphs</span></div><div class="stat"><b id="wUnique">0</b><span>Unique words</span></div><div class="stat"><b id="wSpeak">0 min</b><span>Speaking time</span></div></div>';
+INIT['word-counter']=function(){var ta=document.getElementById('wText');function upd(){var t=ta.value;
+var toks=t.trim()?t.trim().split(/\s+/):[];var words=toks.length;var sent=t.split(/[.!?]+/).filter(function(s){return s.trim().length;}).length;
+var uniq={};toks.forEach(function(w){var k=w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'');if(k)uniq[k]=1;});
+document.getElementById('wWords').textContent=words;document.getElementById('wChars').textContent=t.length;
+document.getElementById('wNoSpace').textContent=t.replace(/\s/g,'').length;document.getElementById('wSent').textContent=sent;
+document.getElementById('wUnique').textContent=Object.keys(uniq).length;
+document.getElementById('wPara').textContent=t.trim()?t.split(/\n\s*\n/).filter(function(s){return s.trim();}).length:0;
+document.getElementById('wRead').textContent=(words?Math.ceil(words/200):0)+' min';document.getElementById('wSpeak').textContent=(words?Math.ceil(words/150):0)+' min';}
+ta.addEventListener('input',upd);upd();};
+
+TPL['case-converter']='<textarea id="cText" placeholder="Type or paste your text here…"></textarea><div class="rel-row" style="margin-top:14px"><button data-case="upper">UPPERCASE</button><button data-case="lower">lowercase</button><button data-case="title">Title Case</button><button data-case="sentence">Sentence case</button><button data-case="alt">aLtErNaTiNg</button></div><div class="action"><button class="btn" id="cCopy">Copy Result</button></div>';
+INIT['case-converter']=function(){var ta=document.getElementById('cText');
+function titleCase(t){return t.toLowerCase().replace(/(^|[^\p{L}\p{N}_'’])(\p{L})/gu,function(m,sep,c){return sep+c.toUpperCase();});}
+function sentenceCase(t){return t.toLowerCase().replace(/(^\s*\p{L}|[.!?]\s*\p{L})/gu,function(c){return c.toUpperCase();});}
+ta.addEventListener('input',function(){if(ta.value.trim())clearErr();});
+document.querySelectorAll('[data-case]').forEach(function(btn){btn.addEventListener('click',function(){var t=ta.value;if(!t.trim()){tErr('Type or paste some text first.');return;}clearErr();var k=btn.getAttribute('data-case');
+if(k==='upper')t=t.toUpperCase();else if(k==='lower')t=t.toLowerCase();
+else if(k==='title')t=titleCase(t);
+else if(k==='alt'){var up=true;t=t.split('').map(function(c){if(/[a-zA-Z]/.test(c)){var r=up?c.toUpperCase():c.toLowerCase();up=!up;return r;}return c;}).join('');}
+else if(k==='sentence')t=sentenceCase(t);
+ta.value=t;});});
+document.getElementById('cCopy').onclick=function(){var txt=ta.value;if(!txt.trim()){tErr('Type or paste some text first.');return;}clearErr();ta.select();var b=this;function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy Result';},1600);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){if(document.execCommand&&document.execCommand('copy'))done();});}
+else if(document.execCommand&&document.execCommand('copy')){done();}};};
+
+TPL['qr-generator']='<label class="flabel" for="qText">Text or website link</label><input type="text" id="qText" placeholder="https://example.com"/><label class="flabel" for="qSize">PNG download size</label><select id="qSize"><option value="256">256 px — small, for screens</option><option value="512" selected>512 px — good all-round</option><option value="1024">1024 px — sharp for printing</option></select><div class="action"><button class="btn" id="tGo">Generate QR Code</button></div><div style="text-align:center;margin-top:18px"><canvas id="qCanvas" width="260" height="260" style="max-width:100%;border:1px solid var(--line);border-radius:10px" class="hidden"></canvas></div>';
+INIT['qr-generator']=function(){document.getElementById('tGo').onclick=async function(){clearErr();var t=document.getElementById('qText').value.trim();if(!t){tErr('Type a link or some text first.');return;}
+try{await ensureQr();}catch(e){}
+if(typeof QRCode==='undefined'){tErr('The QR library could not load. Check your connection and reload the page.');return;}
+var size=parseInt(document.getElementById('qSize').value)||512;var cv=document.getElementById('qCanvas');cv.classList.remove('hidden');
+QRCode.toCanvas(cv,t,{width:520,margin:2},function(err){if(err){tErr('That text is too long for a QR code. Keep it under about 300 characters.');return;}
+cv.style.width='260px';cv.style.height='260px';
+var big=document.createElement('canvas');QRCode.toCanvas(big,t,{width:size,margin:2},function(err2){if(err2){tErr('That text is too long for a QR code.');return;}big.toBlob(function(b){tRes('Your QR code is ready ('+size+' px PNG)','Scan it with any phone camera to test it.',b,'qrcode-'+size+'.png','Download PNG ('+size+' px)');},'image/png');});});};};
+
+TPL['password-generator']='<label class="flabel" for="pwLen">Length: <span id="pwLenV">16</span> characters</label><input type="range" id="pwLen" min="8" max="64" value="16"/>'
++'<label class="chk"><input type="checkbox" id="pwU" checked/> Uppercase (A–Z)</label><label class="chk"><input type="checkbox" id="pwL" checked/> Lowercase (a–z)</label><label class="chk"><input type="checkbox" id="pwN" checked/> Numbers (0–9)</label><label class="chk"><input type="checkbox" id="pwS" checked/> Symbols (!@#$…)</label>'
++'<p class="privacy-line" style="text-align:left">Note: ambiguous characters (I, O, l, o, 0, 1) are excluded, so passwords are easier to read back without mix-ups.</p>'
++'<div class="pwd-out" id="pwOut">Tap Generate</div><div class="strength-track" aria-hidden="true"><div class="strength-fill" id="pwBar"></div></div><p class="privacy-line" id="pwHint" aria-live="polite"></p><div class="action"><button class="btn" id="tGo">Generate Password</button> <button class="btn btn-ghost" id="pwCopy">Copy</button></div>';
+INIT['password-generator']=function(){var slider=document.getElementById('pwLen');slider.addEventListener('input',function(){document.getElementById('pwLenV').textContent=slider.value;gen();});['pwU','pwL','pwN','pwS'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){gen();});});
+function randBelow(max){var limit=Math.floor(4294967296/max)*max;var buf=new Uint32Array(1);do{crypto.getRandomValues(buf);}while(buf[0]>=limit);return buf[0]%max;}
+function gen(){clearErr();var groups=[];if(document.getElementById('pwU').checked)groups.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if(document.getElementById('pwL').checked)groups.push('abcdefghijkmnpqrstuvwxyz');if(document.getElementById('pwN').checked)groups.push('23456789');if(document.getElementById('pwS').checked)groups.push('!@#$%^&*()-_=+[]{}');
+if(!groups.length){tErr('Tick at least one character type.');return;}
+var pool=groups.join('');var len=parseInt(slider.value);var chars=[];
+groups.forEach(function(g){chars.push(g.charAt(randBelow(g.length)));});
+while(chars.length<len)chars.push(pool.charAt(randBelow(pool.length)));
+for(var i=chars.length-1;i>0;i--){var j=randBelow(i+1);var tmp=chars[i];chars[i]=chars[j];chars[j]=tmp;}
+var pw=chars.join('');
+document.getElementById('pwOut').textContent=pw;var bits=Math.round(len*Math.log2(pool.length));var label=bits<50?'Fair':bits<80?'Strong':'Very strong';var bar=document.getElementById('pwBar');bar.style.width=Math.min(100,Math.round(bits/128*100))+'%';bar.style.background=bits<50?'#F79009':bits<80?'#12B76A':'#027A48';
+document.getElementById('pwHint').textContent='Strength: '+label+' — about '+bits+' bits of entropy. '+(bits<50?'Tip: make it longer or tick more character types. ':'')+'Store it in a password manager — it is not saved here.';}
+document.getElementById('tGo').onclick=gen;
+document.getElementById('pwCopy').onclick=function(){var t=document.getElementById('pwOut').textContent;if(navigator.clipboard&&t&&t!=='Tap Generate')navigator.clipboard.writeText(t);this.textContent='Copied ✓';var b=this;setTimeout(function(){b.textContent='Copy';},1600);};
+gen();};
+
+/* ================= OFFICE TOOLS ================= */
+/* Lazy loaders for the Office libraries (same hosts the CSP already allows) */
+function ensureXlsx(){return loadLib('xlsx','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',function(){return !!window.XLSX;});}
+function ensureMammoth(){return loadLib('mammoth','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',function(){return !!window.mammoth;});}
+function ensureDocx(){return loadLib('docx','https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js',function(){return !!window.docx;});}
+function ensurePptx(){return loadLib('pptxgen','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',function(){return !!window.PptxGenJS;});}
+function ensureJsPdf(){return loadLib('jspdf','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',function(){return !!(window.jspdf&&window.jspdf.jsPDF);}).then(function(){return loadLib('autotable','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',function(){return !!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable);});});}
+var XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+var DOCX_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+var PPTX_MIME='application/vnd.openxmlformats-officedocument.presentationml.presentation';
+function baseName(f){var n=(f&&f.name?f.name:'converted').replace(/\.[^.]+$/,'').replace(/[^\w\- ]+/g,'').trim();return n||'converted';}
+function trimRows(rows){
+  var r=rows.map(function(row){return (row||[]).map(function(c){return c==null?'':String(c);});});
+  while(r.length&&r[r.length-1].every(function(c){return !c.trim();}))r.pop();
+  var w=0;r.forEach(function(row){row.forEach(function(c,i){if(c.trim()&&i+1>w)w=i+1;});});
+  return r.map(function(row){var out=row.slice(0,w);while(out.length<w)out.push('');return out;});
+}
+function sheetName(name,used){
+  var n=String(name||'Sheet').replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'Sheet';
+  var base=n,i=2;
+  while(used[n]){n=base.slice(0,27)+' ('+(i++)+')';}
+  used[n]=1;return n;
+}
+function xlsxSheets(buf){
+  var wb=XLSX.read(buf,{type:'array'});
+  return wb.SheetNames.map(function(n){
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false});
+    return {name:n,rows:trimRows(rows)};
+  });
+}
+function xlsxBlob(sheetList){
+  var wb=XLSX.utils.book_new();var used={};
+  sheetList.forEach(function(sh){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sh.rows),sheetName(sh.name,used));});
+  var out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  return new Blob([out],{type:XLSX_MIME});
+}
+/* Word (.docx) -> block list: headings, paragraphs, bullets, tables */
+async function docxBlocks(buf){
+  var r=await mammoth.convertToHtml({arrayBuffer:buf});
+  var d=new DOMParser().parseFromString(r.value,'text/html');
+  function tableOf(tbl){var rows=[];Array.prototype.forEach.call(tbl.rows,function(tr){var cells=[];Array.prototype.forEach.call(tr.cells,function(td){cells.push(td.textContent.replace(/\s+/g,' ').trim());});rows.push(cells);});return trimRows(rows);}
+  var blocks=[];
+  Array.prototype.forEach.call(d.body.childNodes,function(el){
+    if(el.nodeType!==1)return;
+    var tag=el.tagName.toLowerCase();
+    if(/^h[1-6]$/.test(tag)){var t=el.textContent.trim();if(t)blocks.push({type:'heading',level:parseInt(tag.charAt(1),10),text:t});}
+    else if(tag==='p'){var p=el.textContent.trim();if(p)blocks.push({type:'para',text:p});}
+    else if(tag==='ul'||tag==='ol'){Array.prototype.forEach.call(el.children,function(li){var lt=li.textContent.trim();if(lt)blocks.push({type:'bullet',text:lt});});}
+    else if(tag==='table'){var tb=tableOf(el);if(tb.length)blocks.push({type:'table',rows:tb});}
+  });
+  return blocks;
+}
+/* PowerPoint (.pptx) -> per-slide text lines + tables, read from the slide XML */
+async function pptxSlides(buf){
+  var zip=await JSZip.loadAsync(buf);
+  var names=Object.keys(zip.files).filter(function(n){return /^ppt\/slides\/slide\d+\.xml$/.test(n);});
+  names.sort(function(a,b){return parseInt(a.match(/slide(\d+)\.xml/)[1],10)-parseInt(b.match(/slide(\d+)\.xml/)[1],10);});
+  var slides=[];
+  for(var i=0;i<names.length;i++){
+    var xml=await zip.files[names[i]].async('string');
+    var d=new DOMParser().parseFromString(xml,'text/xml');
+    var tables=[];
+    Array.prototype.forEach.call(d.getElementsByTagName('a:tbl'),function(tbl){
+      var rows=[];
+      Array.prototype.forEach.call(tbl.getElementsByTagName('a:tr'),function(tr){
+        var cells=[];
+        Array.prototype.forEach.call(tr.getElementsByTagName('a:tc'),function(tc){
+          cells.push(Array.prototype.map.call(tc.getElementsByTagName('a:t'),function(t){return t.textContent;}).join('').replace(/\s+/g,' ').trim());
+        });
+        rows.push(cells);
+      });
+      rows=trimRows(rows);if(rows.length)tables.push(rows);
+    });
+    var lines=[];
+    Array.prototype.forEach.call(d.getElementsByTagName('a:p'),function(p){
+      var node=p,inTbl=false;
+      while(node){if(node.tagName==='a:tbl'){inTbl=true;break;}node=node.parentNode;}
+      if(inTbl)return;
+      var t=Array.prototype.map.call(p.getElementsByTagName('a:t'),function(x){return x.textContent;}).join('').replace(/\s+/g,' ').trim();
+      if(t)lines.push(t);
+    });
+    slides.push({lines:lines,tables:tables});
+  }
+  return slides;
+}
+/* PDF -> per-page text lines grouped by vertical position (pdf.js) */
+function pdfPageLines(items){
+  var arr=[];
+  items.forEach(function(it){if(it.str&&it.str.trim())arr.push({x:it.transform[4],y:it.transform[5],str:it.str});});
+  arr.sort(function(a,b){return (b.y-a.y)||(a.x-b.x);});
+  var lines=[];
+  arr.forEach(function(it){
+    var L=lines[lines.length-1];
+    if(L&&Math.abs(L.y-it.y)<=3)L.items.push(it);
+    else lines.push({y:it.y,items:[it]});
+  });
+  var out=[];
+  lines.forEach(function(L){
+    L.items.sort(function(a,b){return a.x-b.x;});
+    var text=L.items.map(function(i){return i.str;}).join(' ').replace(/\s+/g,' ').trim();
+    if(text)out.push({y:L.y,items:L.items,text:text});
+  });
+  return out;
+}
+async function pdfTextPages(buf){
+  var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  if(pdf.numPages>100)throw new Error('TOO_MANY_PAGES');
+  var pages=[];
+  for(var n=1;n<=pdf.numPages;n++){
+    var page=await pdf.getPage(n);
+    var tc=await page.getTextContent();
+    pages.push({lines:pdfPageLines(tc.items)});
+  }
+  return pages;
+}
+function pdfPageRows(lines){
+  var starts=[];
+  lines.forEach(function(L){L.items.forEach(function(it){starts.push(it.x);});});
+  starts.sort(function(a,b){return a-b;});
+  var cols=[];
+  starts.forEach(function(x){if(!cols.length||x-cols[cols.length-1]>14)cols.push(x);});
+  if(!cols.length)return lines.map(function(L){return [L.text];});
+  return lines.map(function(L){
+    var row=[];for(var i=0;i<cols.length;i++)row.push('');
+    L.items.forEach(function(it){
+      var ci=0;
+      for(var i=0;i<cols.length;i++){if(it.x>=cols[i]-6)ci=i;}
+      row[ci]=row[ci]?row[ci]+' '+it.str:it.str;
+    });
+    return row.map(function(c){return c.replace(/\s+/g,' ').trim();});
+  });
+}
+/* .docx building helpers (docx library) */
+function docxBorders(){
+  var D=window.docx;var b={style:D.BorderStyle.SINGLE,size:4,color:'C9CED6'};
+  return {top:b,bottom:b,left:b,right:b,insideHorizontal:b,insideVertical:b};
+}
+function docxTable(rows){
+  var D=window.docx;var w=0;
+  rows.forEach(function(r){if(r.length>w)w=r.length;});
+  return new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},borders:docxBorders(),rows:rows.map(function(r,ri){
+    var cells=[];
+    for(var i=0;i<w;i++){
+      var txt=r[i]==null?'':String(r[i]);
+      cells.push(new D.TableCell({children:[new D.Paragraph({children:[new D.TextRun({text:txt,bold:ri===0})]})]}));
+    }
+    return new D.TableRow({children:cells});
+  })});
+}
+async function docxBlob(children){
+  var D=window.docx;
+  var doc=new D.Document({sections:[{children:children}]});
+  return await D.Packer.toBlob(doc);
+}
+function docxHeading(text,level){
+  var D=window.docx;
+  return new D.Paragraph({heading:level===2?D.HeadingLevel.HEADING_2:D.HeadingLevel.HEADING_1,children:[new D.TextRun({text:text})]});
+}
+function docxPara(text,bold){
+  var D=window.docx;
+  return new D.Paragraph({children:[new D.TextRun({text:text,bold:!!bold})]});
+}
+/* jsPDF helpers */
+function jsPdfTable(doc,rows,y,margin){
+  var head=rows.length?[rows[0]]:[];var body=rows.slice(1);
+  doc.autoTable({head:head,body:body,startY:y,margin:{left:margin,right:margin},styles:{fontSize:8,cellPadding:3,overflow:'linebreak'},headStyles:{fillColor:[217,45,32],textColor:255,fontStyle:'bold'}});
+  return doc.lastAutoTable.finalY;
+}
+/* ---------- conversion cores: ArrayBuffer in, {blob|pptx, note} out ---------- */
+async function coreExcelToPdf(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var doc=null,totalRows=0;
+  sheets.forEach(function(sh,idx){
+    var cols=sh.rows.length?sh.rows[0].length:0;
+    var orient=cols>5?'landscape':'portrait';
+    if(!doc)doc=new window.jspdf.jsPDF({orientation:orient,unit:'pt',format:'a4'});
+    else doc.addPage('a4',orient);
+    var pw=doc.internal.pageSize.getWidth(),margin=36;
+    doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(36,36,36);
+    doc.text(sh.name,margin,42);
+    totalRows+=sh.rows.length;
+    if(!sh.rows.length){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('(This sheet is empty.)',margin,66);return;}
+    jsPdfTable(doc,sh.rows,54,margin);
+  });
+  return {blob:doc.output('blob'),note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalRows+' rows'};
+}
+async function coreExcelToWord(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var D=window.docx;var children=[];var totalRows=0;
+  sheets.forEach(function(sh,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    children.push(docxHeading(sh.name,1));
+    totalRows+=sh.rows.length;
+    if(sh.rows.length)children.push(docxTable(sh.rows));
+    else children.push(docxPara('(This sheet is empty.)'));
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalRows+' rows'};
+}
+async function coreExcelToPpt(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  var totalSlides=0;
+  sheets.forEach(function(sh){
+    var rows=sh.rows;
+    if(!rows.length){
+      var s0=pptx.addSlide();totalSlides++;
+      s0.addText(sh.name,{x:0.5,y:0.35,w:12.3,h:0.7,fontSize:24,bold:true,color:'242424'});
+      s0.addText('This sheet is empty.',{x:0.5,y:1.3,w:12.3,h:0.6,fontSize:14,color:'595959'});
+      return;
+    }
+    var head=rows[0],body=rows.slice(1),per=14,chunks=[];
+    if(!body.length)chunks.push([]);
+    for(var i=0;i<body.length;i+=per)chunks.push(body.slice(i,i+per));
+    var ncols=head.length;
+    var colW=[];for(var c=0;c<ncols;c++)colW.push(12.3/ncols);
+    chunks.forEach(function(chunk,ci){
+      var s=pptx.addSlide();totalSlides++;
+      s.addText(sh.name+(ci>0?' (continued)':''),{x:0.5,y:0.3,w:12.3,h:0.65,fontSize:24,bold:true,color:'242424'});
+      var tbl=[head.map(function(h){return {text:String(h),options:{bold:true,fill:{color:'D92D20'},color:'FFFFFF'}};})];
+      chunk.forEach(function(r){tbl.push(r.map(function(c){return String(c);}));});
+      s.addTable(tbl,{x:0.5,y:1.15,w:12.3,colW:colW,fontSize:ncols>6?10:12,border:{pt:0.5,color:'D9DEE6'},valign:'middle'});
+    });
+  });
+  return {pptx:pptx,note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalSlides+' slides'};
+}
+async function coreWordToPdf(buf){
+  var blocks=await docxBlocks(buf);
+  var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+  var W=595.28,H=841.89,M=48,maxW=W-2*M,y=58;
+  function need(h){if(y+h>H-50){doc.addPage();y=58;}}
+  function write(text,size,bold,indent,before,after){
+    if(before)y+=before;
+    doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
+    var lines=doc.splitTextToSize(text,maxW-(indent||0));
+    lines.forEach(function(ln){need(size*1.4);doc.text(ln,M+(indent||0),y);y+=size*1.4;});
+    y+=(after==null?7:after);
+  }
+  var tables=0,paras=0;
+  if(!blocks.length)write('No readable text was found in this document.',11,false,0,0,0);
+  blocks.forEach(function(b){
+    if(b.type==='heading')write(b.text,b.level===1?17:b.level===2?14:12.5,true,0,8,7);
+    else if(b.type==='para'){write(b.text,11,false,0,0,7);paras++;}
+    else if(b.type==='bullet'){write('•  '+b.text,11,false,14,0,4);paras++;}
+    else if(b.type==='table'){need(40);y=jsPdfTable(doc,b.rows,y,M)+16;tables++;}
+  });
+  return {blob:doc.output('blob'),note:paras+' paragraphs'+(tables?' · '+tables+' table'+(tables>1?'s':''):'')};
+}
+async function coreWordToExcel(buf){
+  var blocks=await docxBlocks(buf);
+  var sheets=[];var texts=[];
+  blocks.forEach(function(b){
+    if(b.type==='table')sheets.push({name:'Table '+(sheets.length+1),rows:b.rows});
+    else if(b.text)texts.push([b.text]);
+  });
+  if(!sheets.length){
+    if(!texts.length)throw new Error('EMPTY');
+    return {blob:xlsxBlob([{name:'Text',rows:texts}]),note:'No tables found — '+texts.length+' text lines placed in one column'};
+  }
+  return {blob:xlsxBlob(sheets),note:sheets.length+' table'+(sheets.length>1?'s':'')+' → '+sheets.length+' sheet'+(sheets.length>1?'s':'')};
+}
+async function coreWordToPpt(buf){
+  var blocks=await docxBlocks(buf);
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  var slidesData=[];var cur=null;
+  function start(title){cur={title:title,items:[]};slidesData.push(cur);}
+  blocks.forEach(function(b){
+    if(b.type==='heading'&&b.level===1){start(b.text);}
+    else{
+      if(!cur)start('Document');
+      if(cur.items.length>=12)start(cur.title+' (continued)');
+      if(b.type==='table')b.rows.forEach(function(r){cur.items.push(r.join('  |  '));});
+      else if(b.text)cur.items.push(b.text);
+    }
+  });
+  if(!slidesData.length)start('Document');
+  slidesData.forEach(function(sd){
+    var s=pptx.addSlide();
+    s.addText(sd.title,{x:0.6,y:0.4,w:12.1,h:0.9,fontSize:28,bold:true,color:'242424'});
+    if(sd.items.length)s.addText(sd.items.map(function(t){return {text:t,options:{bullet:true,breakLine:true,fontSize:15}};}),{x:0.7,y:1.5,w:11.9,h:5.4,valign:'top',color:'333333'});
+    else s.addText('No further text on this slide.',{x:0.7,y:1.5,w:11.9,h:0.6,fontSize:15,color:'595959'});
+  });
+  return {pptx:pptx,note:slidesData.length+' slide'+(slidesData.length>1?'s':'')};
+}
+async function corePptxToPdf(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
+  var W=841.89,H=595.28,M=44,maxW=W-2*M;
+  slides.forEach(function(sl,idx){
+    if(idx>0)doc.addPage('a4','landscape');
+    var y=54;
+    function need(h){if(y+h>H-44){/* one PDF page per slide by design; overflow is clipped honestly */}}
+    function write(text,size,bold,after){
+      doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
+      var lines=doc.splitTextToSize(text,maxW);
+      lines.forEach(function(ln){if(y<H-40){doc.text(ln,M,y);y+=size*1.4;}});
+      y+=(after==null?6:after);
+    }
+    if(!sl.lines.length&&!sl.tables.length){write('Slide '+(idx+1),16,true,8);write('(No text on this slide.)',11.5,false,0);}
+    else{
+      sl.lines.forEach(function(ln,i){write(ln,i===0?16:11.5,i===0,i===0?10:5);});
+      sl.tables.forEach(function(tb){if(y<H-90)y=jsPdfTable(doc,tb,y,M)+14;});
+    }
+  });
+  return {blob:doc.output('blob'),note:slides.length+' slide'+(slides.length>1?'s':'')+' → '+slides.length+' pages'};
+}
+async function corePptxToWord(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var D=window.docx;var children=[];
+  slides.forEach(function(sl,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    children.push(docxHeading('Slide '+(idx+1),1));
+    if(!sl.lines.length&&!sl.tables.length)children.push(docxPara('(No text on this slide.)'));
+    sl.lines.forEach(function(ln,i){children.push(docxPara(ln,i===0));});
+    sl.tables.forEach(function(tb){children.push(docxTable(tb));});
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:slides.length+' slide'+(slides.length>1?'s':'')};
+}
+async function corePptxToExcel(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var sheets=slides.map(function(sl,idx){
+    var rows=[];
+    sl.tables.forEach(function(tb,ti){if(ti>0)rows.push([]);tb.forEach(function(r){rows.push(r);});});
+    if(!rows.length)rows=sl.lines.map(function(l){return [l];});
+    if(!rows.length)rows=[['(No text on this slide.)']];
+    return {name:'Slide '+(idx+1),rows:rows};
+  });
+  return {blob:xlsxBlob(sheets),note:slides.length+' slide'+(slides.length>1?'s':'')+' → '+sheets.length+' sheets'};
+}
+async function corePdfToWord(buf){
+  var pages=await pdfTextPages(buf);
+  var D=window.docx;var children=[];var totalLines=0;
+  pages.forEach(function(pg,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    if(!pg.lines.length)children.push(docxPara('(No text found on this page — it may be a scanned image.)'));
+    pg.lines.forEach(function(L){children.push(docxPara(L.text));totalLines++;});
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:pages.length+' page'+(pages.length>1?'s':'')+' · '+totalLines+' lines of text'};
+}
+async function corePdfToExcel(buf){
+  var pages=await pdfTextPages(buf);
+  var sheets=pages.map(function(pg,idx){
+    if(!pg.lines.length)return {name:'Page '+(idx+1),rows:[['(No text found on this page — it may be a scanned image.)']]};
+    return {name:'Page '+(idx+1),rows:pdfPageRows(pg.lines)};
+  });
+  return {blob:xlsxBlob(sheets),note:pages.length+' page'+(pages.length>1?'s':'')+' → '+sheets.length+' sheets'};
+}
+async function corePdfToPpt(buf){
+  var pages=await pdfTextPages(buf);
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  pages.forEach(function(pg,idx){
+    var s=pptx.addSlide();
+    s.addText('Page '+(idx+1),{x:0.6,y:0.35,w:12.1,h:0.7,fontSize:24,bold:true,color:'242424'});
+    if(!pg.lines.length)s.addText('No text found on this page — it may be a scanned image.',{x:0.7,y:1.3,w:11.9,h:0.6,fontSize:14,color:'595959'});
+    else{
+      var fs=pg.lines.length>36?11:13;
+      s.addText(pg.lines.map(function(L){return {text:L.text,options:{breakLine:true,fontSize:fs}};}),{x:0.7,y:1.25,w:11.9,h:5.8,valign:'top',color:'333333'});
+    }
+  });
+  return {pptx:pptx,note:pages.length+' page'+(pages.length>1?'s':'')+' → '+pages.length+' slides'};
+}
+/* ---------- shared UI wiring for the Office converters ---------- */
+function officeInit(opts){
+  var file=null;
+  bindDrop(function(f){file=f[0];listFiles([file],function(){file=null;});clearErr();});
+  document.getElementById('tGo').onclick=async function(){
+    clearErr();
+    if(!file){tErr('Please choose a file first.');return;}
+    if(file.size>opts.maxMB*1048576){tErr('That file is too large (over '+opts.maxMB+' MB) for in-browser conversion on most devices. Please choose a smaller file.');return;}
+    var ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(opts.exts.indexOf(ext)<0){tErr(opts.extMsg);return;}
+    var btn=this;btn.disabled=true;var old=btn.textContent;btn.textContent='Converting…';prog(12);
+    try{await opts.run(file);}
+    catch(e){
+      prog(null);
+      if(e&&e.message==='TOO_MANY_PAGES')tErr('That PDF has over 100 pages. Please choose a PDF with 100 pages or fewer.');
+      else if(e&&e.message==='EMPTY')tErr('No readable content was found in this file. It may be empty, protected or in an older format.');
+      else tErr(opts.failMsg);
+    }
+    btn.disabled=false;btn.textContent=old;
+  };
+}
+function officeRes(file,out,outName,btnLabel,verb){
+  prog(100);
+  var wt=winText(file.size,out.blob?out.blob.size:0);
+  var sub=out.note||'';
+  if(wt)sub+=(sub?' · ':'')+wt;
+  tRes(verb,sub,out.blob,outName,btnLabel);
+}
+async function officePptxRes(file,out,outName,btnLabel,verb){
+  var blob=await out.pptx.write({outputType:'blob'});
+  if(!(blob instanceof Blob))blob=new Blob([blob],{type:PPTX_MIME});
+  officeRes(file,{blob:blob,note:out.note},outName,btnLabel,verb);
+}
+var ACCEPT_XLSX='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xlsx,.xls';
+var ACCEPT_DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx';
+var ACCEPT_PPTX='application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx';
+var NOTE_STYLE='text-align:left;margin-top:14px';
+
+/* ---------- Office: Excel to PDF ---------- */
+TPL['excel-to-pdf']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['excel-to-pdf']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensureJsPdf();prog(40);
+  var out=await coreExcelToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','Excel file converted to PDF');
+}});};
+
+/* ---------- Office: Excel to Word ---------- */
+TPL['excel-to-word']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['excel-to-word']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensureDocx();prog(40);
+  var out=await coreExcelToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','Excel file converted to Word');
+}});};
+
+/* ---------- Office: Excel to PowerPoint ---------- */
+TPL['excel-to-powerpoint']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: each sheet becomes one or more slides holding its table (about 14 rows per slide). Charts, images and cell colours are not carried over.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['excel-to-powerpoint']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensurePptx();prog(40);
+  var out=await coreExcelToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','Excel file converted to PowerPoint');
+}});};
+
+/* ---------- Office: Word to PDF ---------- */
+TPL['word-to-pdf']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: the PDF uses a clean, simplified layout — headings, paragraphs, lists and tables are kept, but exact Word fonts, styling, images and page breaks are not reproduced.</p><div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['word-to-pdf']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensureJsPdf();prog(40);
+  var out=await coreWordToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','Word document converted to PDF');
+}});};
+
+/* ---------- Office: Word to Excel ---------- */
+TPL['word-to-excel']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: this tool looks for tables in your document — each table becomes its own Excel sheet. If the document has no tables, its text is placed in a single column instead.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['word-to-excel']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensureXlsx();prog(40);
+  var out=await coreWordToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','Word document converted to Excel');
+}});};
+
+/* ---------- Office: Word to PowerPoint ---------- */
+TPL['word-to-powerpoint']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: slides are built from your headings — each main heading starts a new slide and the text under it becomes bullet points. Images and tables become plain text lines.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['word-to-powerpoint']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensurePptx();prog(40);
+  var out=await coreWordToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','Word document converted to PowerPoint');
+}});};
+
+/* ---------- Office: PowerPoint to PDF ---------- */
+TPL['powerpoint-to-pdf']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: this creates a text-based PDF — one page per slide with the slide text and tables. Slide designs, backgrounds, images and charts are not included.</p><div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-pdf']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureJsPdf();prog(40);
+  var out=await corePptxToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','PowerPoint converted to PDF');
+}});};
+
+/* ---------- Office: PowerPoint to Word ---------- */
+TPL['powerpoint-to-word']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: the document holds each slide\u2019s text and tables, one slide after another. Slide designs, images and speaker notes are not included.</p><div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-word']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureDocx();prog(40);
+  var out=await corePptxToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','PowerPoint converted to Word');
+}});};
+
+/* ---------- Office: PowerPoint to Excel ---------- */
+TPL['powerpoint-to-excel']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: tables found on a slide become proper spreadsheet rows. Other slide text is placed in a single column on that slide\u2019s sheet.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-excel']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureXlsx();prog(40);
+  var out=await corePptxToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','PowerPoint converted to Excel');
+}});};
+
+/* ---------- Office: PDF to Word ---------- */
+TPL['pdf-to-word']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: only the text is carried over, page by page in reading order. Columns, images and the original layout are not preserved, and scanned-image PDFs contain no text to convert.</p><div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['pdf-to-word']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensureDocx();prog(40);
+  var out=await corePdfToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','PDF converted to Word');
+}});};
+
+/* ---------- Office: PDF to Excel ---------- */
+TPL['pdf-to-excel']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: columns are rebuilt from the position of the text on each page. Tidy, table-style PDFs work best; merged cells, multi-column layouts and scanned images will not convert cleanly.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['pdf-to-excel']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensureXlsx();prog(40);
+  var out=await corePdfToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','PDF converted to Excel');
+}});};
+
+/* ---------- Office: PDF to PowerPoint ---------- */
+TPL['pdf-to-powerpoint']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: each PDF page becomes one slide holding that page\u2019s text. Images, colours and the original page layout are not carried over.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['pdf-to-powerpoint']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensurePptx();prog(40);
+  var out=await corePdfToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','PDF converted to PowerPoint');
+}});};
+
+
+/* ---------- open tool ---------- */
+function openTool(id){var t=toolById(id);if(!t)return;CURRENT_TOOL=id;pushRecent(id);
+document.getElementById('toolPrivacy').style.display=(t.cat==='calc')?'none':'';
+document.getElementById('tName').textContent=t.name;document.getElementById('tDesc').textContent=t.desc;
+document.getElementById('tBody').innerHTML=(TPL[id]||'')+'<div class="err" id="tErr"></div><div class="result" id="tRes"></div>';
+document.getElementById('tSteps').innerHTML=t.steps.map(function(s,i){return '<div class="step"><b>Step '+(i+1)+'</b><p>'+s+'</p></div>';}).join('');
+document.getElementById('tFaqs').innerHTML=t.faqs.map(function(f){return '<div class="faq"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>';}).join('');
+var rel=TOOLS.filter(function(x){return x.cat===t.cat&&x.id!==id;}).slice(0,4);
+document.getElementById('tRelated').innerHTML=rel.map(function(x){return '<button onclick="openTool(\''+x.id+'\')">'+x.name+'</button>';}).join('');
+showView('view-tool');if(INIT[id])INIT[id]();}
+</script>
+<script>
+/* Deep links: open a tool directly when its own page or URL names it.
+   Generated per-tool pages set window.KITZIVO_TOOL; a /<tool-id>/ path or a
+   ?tool=<id> link works too. With no valid id, the site behaves as before. */
+(function(){var id=null;
+if(window.KITZIVO_TOOL)id=window.KITZIVO_TOOL;
+if(!id){var seg=location.pathname.replace(/^\/+|\/+$/g,'');if(seg&&seg.indexOf('/')===-1)id=seg;}
+if(!id){var m=/[?&]tool=([a-z0-9-]+)/i.exec(location.search||'');if(m)id=m[1];}
+if(id&&toolById(id))openTool(id);
+})();
+</script>
+<script>
+/* Page-wide drag & drop: while a file tool is open, a file dropped anywhere
+   on the page goes to that tool, and the browser never opens the file. */
+(function(){
+  var ov=document.getElementById('dropOverlay'),depth=0;
+  function hasFiles(e){return e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0;}
+  function active(){var d=document.getElementById('tDrop');return !!(window.KZ_DROP&&d&&d.offsetParent!==null);}
+  window.addEventListener('dragenter',function(e){if(!hasFiles(e))return;e.preventDefault();if(!active())return;depth++;ov.classList.add('show');});
+  window.addEventListener('dragover',function(e){if(hasFiles(e))e.preventDefault();});
+  window.addEventListener('dragleave',function(e){if(!hasFiles(e))return;depth--;if(depth<=0){depth=0;ov.classList.remove('show');}});
+  window.addEventListener('drop',function(e){if(!hasFiles(e))return;e.preventDefault();depth=0;ov.classList.remove('show');if(active()&&e.dataTransfer.files.length)window.KZ_DROP(e.dataTransfer.files);});
+})();
+</script>
+</body>
+</html>

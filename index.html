@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<meta name="description" content="KitZivo — free online PDF, image, calculator and text tools that run in your browser. No sign-up. Your files never leave your device."/>
+<meta name="description" content="KitZivo — free online PDF, Office, image, calculator and text tools that run in your browser. No sign-up. Your files never leave your device."/>
 <meta name="theme-color" content="#D92D20"/>
 <meta property="og:title" content="KitZivo — Free Online Tools"/>
-<meta property="og:description" content="20 free PDF, image, calculator and text tools that run in your browser. No sign-up, no uploads."/>
+<meta property="og:description" content="32 free PDF, Office, image, calculator and text tools that run in your browser. No sign-up, no uploads."/>
 <meta property="og:type" content="website"/>
 <link rel="canonical" href="https://kitzivo.com/">
 <link rel="icon" href="data:,"/>
-<title>KitZivo — Free Online PDF, Image & Calculator Tools</title>
+<title>KitZivo — Free Online PDF, Office, Image & Calculator Tools</title>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"KitZivo","description":"KitZivo offers free online PDF, image, calculator and text tools that run in your browser. No sign-up, and your files never leave your device.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://kitzivo.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","name":"KitZivo","description":"KitZivo provides free online tools for everyday tasks. Its logo is a white wrench on a red rounded square."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"KitZivo","description":"KitZivo offers free online PDF, Office, image, calculator and text tools that run in your browser. No sign-up, and your files never leave your device.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://kitzivo.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"Organization","name":"KitZivo","description":"KitZivo provides free online tools for everyday tasks. Its logo is a white wrench on a red rounded square."}]}
 </script>
 <!-- Tool libraries (pdf-lib, PDF.js, heic2any, qrcode) load lazily, only when a tool that needs them is used — the homepage stays instant. -->
 <style>
@@ -180,11 +180,12 @@ img.preview{max-width:100%;border-radius:10px;border:1px solid var(--line);margi
         <span class="logo-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
         <span class="wordmark">Kit<b>Z</b>ivo</span>
       </button>
-      <div class="hnote"><strong>20 free tools</strong><br/>No sign-up, ever</div>
+      <div class="hnote"><strong>32 free tools</strong><br/>No sign-up, ever</div>
     </div>
     <nav class="mainnav">
       <button onclick="goHome()">All Tools</button>
       <button onclick="jumpCat('pdf')">PDF Tools</button>
+      <button onclick="jumpCat('office')">Office Tools</button>
       <button onclick="jumpCat('image')">Image Tools</button>
       <button onclick="jumpCat('calc')">Calculators</button>
       <button onclick="jumpCat('text')">Text Tools</button>
@@ -363,12 +364,16 @@ tag:'<path d="M12.6 2.6 21.4 11.4a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0L2.6 1
 words:'<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
 caseI:'<path d="M5 20 12 4l7 16"/><path d="M7.5 14h9"/>',
 qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/>',
-key:'<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 21 2"/><path d="M16 7l3 3"/>'
+key:'<circle cx="8" cy="15" r="5"/><path d="M11.5 11.5 21 2"/><path d="M16 7l3 3"/>',
+sheet:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/>',
+slide:'<rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v2"/><path d="m8 21 4-3 4 3"/><path d="m7 12 3-3 3 2 4-4"/>'
 };
 function iconSvg(k,size){return '<svg width="'+(size||26)+'" height="'+(size||26)+'" viewBox="0 0 24 24" fill="none" stroke="#D92D20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||'')+'</svg>';}
 
 var CATS=[
 {id:'pdf',title:'PDF Tools',sub:'Everyday PDF jobs, done on your own device.'},
+{id:'office',title:'Office Tools',sub:'Convert Word, Excel, PowerPoint and PDF files — on your device.'},
 {id:'image',title:'Image Tools',sub:'Shrink, resize and convert photos in seconds.'},
 {id:'calc',title:'Calculators',sub:'Quick answers with the working shown.'},
 {id:'text',title:'Text Tools',sub:'Count, convert, create — text handled instantly.'}
@@ -393,7 +398,20 @@ var TOOLS=[
 {id:'word-counter',cat:'text',icon:'words',name:'Word Counter',card:'Words, characters, sentences and reading time — live.',desc:'Count words, characters, sentences and reading time as you type.',steps:['Paste or type your text in the box.','Watch every count update live.','Use the counts for essays, posts and applications.'],faqs:[['How is reading time estimated?','At an average adult reading speed of about 200 words per minute, rounded up to whole minutes.'],['Is my text saved anywhere?','No. Counting happens in your browser as you type; nothing is sent or stored.']]},
 {id:'case-converter',cat:'text',icon:'caseI',name:'Case Converter',card:'Switch text between UPPER, lower, Title and Sentence case.',desc:'Change text between uppercase, lowercase, title and sentence case.',steps:['Paste or type your text.','Tap the case style you want.','Copy the converted text with one tap.'],faqs:[['What is Title Case?','The first letter of every word is capitalised, like a headline. Sentence case capitalises only the first letter of each sentence.'],['Does it keep my line breaks?','Yes, paragraphs and line breaks stay exactly where they were.']]},
 {id:'qr-generator',cat:'text',icon:'qr',name:'QR Code Generator',card:'Turn any link or text into a scannable QR code.',desc:'Turn any text or link into a QR code you can download.',steps:['Type or paste your text or website link.','Tap Generate QR Code.','Download the PNG and share or print it.'],faqs:[['What can a QR code hold?','Any short text — most people use a website link, Wi-Fi details or contact information. Keep it under about 300 characters for reliable scanning.'],['Does the QR code expire?','No. It simply encodes your text, so it works forever as long as the link or text stays valid.']]},
-{id:'password-generator',cat:'text',icon:'key',name:'Password Generator',card:'Strong random passwords made on your device.',desc:'Create strong random passwords with the length and symbols you choose.',steps:['Set the password length with the slider.','Tick the character types you want included.','Tap Generate and copy your new password.'],faqs:[['How random are these passwords?','They use your browser cryptographic random source (crypto.getRandomValues), the same standard used by security software.'],['Is my password sent or stored?','No. It is generated on your device and exists only on this screen until you copy it somewhere safe.']]}
+{id:'password-generator',cat:'text',icon:'key',name:'Password Generator',card:'Strong random passwords made on your device.',desc:'Create strong random passwords with the length and symbols you choose.',steps:['Set the password length with the slider.','Tick the character types you want included.','Tap Generate and copy your new password.'],faqs:[['How random are these passwords?','They use your browser cryptographic random source (crypto.getRandomValues), the same standard used by security software.'],['Is my password sent or stored?','No. It is generated on your device and exists only on this screen until you copy it somewhere safe.']]},
+{id:'excel-to-pdf',cat:'office',icon:'sheet',name:'Excel to PDF',card:'Turn spreadsheets into a clean PDF, one table per sheet.',desc:'Convert an Excel workbook into a PDF, with every sheet laid out as a tidy table.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to PDF — each sheet becomes a table in the PDF, wide sheets turn landscape.','Download the PDF and check it before sharing.'],faqs:[['Will formulas appear in the PDF?','The PDF shows the calculated values, exactly as they appear in Excel — not the formulas behind them.'],['Are charts, images and cell colours included?','No. Only cell values are converted, as clean tables with the first row highlighted. Charts and styling stay in your original file.'],['Is my spreadsheet uploaded anywhere?','No. The conversion runs in your browser using code loaded with this page; your file never leaves your device.']]},
+{id:'excel-to-word',cat:'office',icon:'doc',name:'Excel to Word',card:'Put spreadsheet tables into an editable Word document.',desc:'Convert Excel sheets into real Word tables you can keep editing.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to Word — each sheet becomes a heading plus a table.','Download the .docx file and open it in Word or any compatible app.'],faqs:[['Can I edit the result in Word?','Yes. The tables are real Word tables, so you can type, reformat and add rows as normal.'],['What happens to formulas and formatting?','Formulas become their calculated values, and Excel colours and borders are replaced by one simple, clean table style.']]},
+{id:'excel-to-powerpoint',cat:'office',icon:'slide',name:'Excel to PowerPoint',card:'Turn each sheet into slides holding its table.',desc:'Convert Excel sheets into presentation slides, about 14 rows per slide.',steps:['Choose your Excel file (.xlsx or .xls).','Tap Convert to PowerPoint — every sheet becomes one or more slides.','Download the .pptx file and present or edit it as normal.'],faqs:[['What if a sheet has many rows?','Long sheets are split across several slides, about 14 rows each, and the header row repeats on every slide.'],['Are Excel charts converted?','No. Only the cell values travel, as slide tables. Charts, images and colours are not carried over.']]},
+{id:'word-to-pdf',cat:'office',icon:'doc',name:'Word to PDF',card:'Make a clean PDF from a Word document in your browser.',desc:'Convert a Word document into a tidy, readable PDF with a simplified layout.',steps:['Choose your Word file (.docx).','Tap Convert to PDF — headings, text, lists and tables are laid out in order.','Download the PDF and check it reads as you expect.'],faqs:[['Will the PDF look exactly like my Word document?','No. It is a clean, simplified layout: your words, headings, lists and tables are kept, but exact fonts, styling, images and page breaks are not reproduced.'],['Can I convert an old .doc file?','Not directly. Open it in Word or a free office app, save it as .docx, then convert it here.']]},
+{id:'word-to-excel',cat:'office',icon:'sheet',name:'Word to Excel',card:'Pull the tables out of a Word document into Excel sheets.',desc:'Extract every table from a Word document into its own Excel sheet.',steps:['Choose your Word file (.docx).','Tap Convert to Excel — each table found becomes a sheet.','Download the .xlsx file and check the sheets.'],faqs:[['What if my document has no tables?','Then there is nothing to tabulate, so the document text is placed in a single column on one sheet instead.'],['Do merged cells survive?','Merged or nested tables may come out simplified. Check the result and merge cells again in Excel if you need to.']]},
+{id:'word-to-powerpoint',cat:'office',icon:'slide',name:'Word to PowerPoint',card:'Build slides from a Word document headings and text.',desc:'Turn a Word document into slides — each main heading starts a new slide.',steps:['Choose your Word file (.docx).','Tap Convert to PowerPoint — headings become slide titles, text becomes bullets.','Download the .pptx file and polish the design in PowerPoint.'],faqs:[['How are slides decided?','Every Heading 1 starts a new slide. The paragraphs and list items under it become that slide\u2019s bullet points, up to 12 per slide.'],['Are images and tables included?','Images are not carried over. Table rows are added as plain text lines so the information is not lost.']]},
+{id:'powerpoint-to-pdf',cat:'office',icon:'doc',name:'PowerPoint to PDF',card:'Save a presentation as a text-based PDF, one page per slide.',desc:'Convert PowerPoint slides into a PDF with one page per slide holding its text.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to PDF — every slide becomes one PDF page.','Download the PDF and check the text is complete.'],faqs:[['Will the PDF show my slide designs?','No. This is a text-based PDF: slide wording and tables are included, but backgrounds, images, charts and animations are not. For an exact visual copy, export from PowerPoint itself.'],['Can I convert an old .ppt file?','Not directly. Save it as .pptx in PowerPoint or a free office app first, then convert it here.']]},
+{id:'powerpoint-to-word',cat:'office',icon:'doc',name:'PowerPoint to Word',card:'Turn slide text and tables into an editable Word document.',desc:'Convert a presentation into a Word document, slide by slide.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to Word — each slide becomes a heading, its text and any tables.','Download the .docx file and edit it as normal.'],faqs:[['What is included from each slide?','The slide title, its text lines and any tables, in slide order. Images, designs and speaker notes are not included.'],['Is the document easy to edit afterwards?','Yes — it is an ordinary Word document with headings and real tables.']]},
+{id:'powerpoint-to-excel',cat:'office',icon:'sheet',name:'PowerPoint to Excel',card:'Extract slide tables and text into Excel, one sheet per slide.',desc:'Convert a presentation into an Excel workbook with a sheet for every slide.',steps:['Choose your PowerPoint file (.pptx).','Tap Convert to Excel — slide tables become proper rows and columns.','Download the .xlsx file and check the sheets.'],faqs:[['What happens to slides without tables?','Their text lines are placed in a single column on that slide\u2019s sheet, so nothing is lost.'],['Are charts converted to data?','No. Chart values are not extracted — only visible text and real tables are converted.']]},
+{id:'pdf-to-word',cat:'office',icon:'doc',name:'PDF to Word',card:'Convert PDF text into an editable Word document.',desc:'Turn the text of a PDF into a Word document you can edit, page by page.',steps:['Choose your PDF file.','Tap Convert to Word — the text is extracted in reading order.','Download the .docx file and tidy it up in Word.'],faqs:[['Will the Word file match the PDF layout?','No. Only the text is carried over, in reading order. Columns, images, fonts and exact positioning are not preserved.'],['Why is my result empty or nearly empty?','A PDF made from scanned photos has no text layer — it is pictures of words, which this tool cannot read. Run it through an OCR app first if you need that text.']]},
+{id:'pdf-to-excel',cat:'office',icon:'sheet',name:'PDF to Excel',card:'Turn PDF tables into Excel sheets, one sheet per page.',desc:'Rebuild the tables in a PDF as Excel sheets, one sheet for each page.',steps:['Choose your PDF file.','Tap Convert to Excel — columns are rebuilt from the position of the text.','Download the .xlsx file and check the columns line up.'],faqs:[['How accurate is the table rebuild?','Tidy, table-style PDFs with clear columns convert well. Merged cells, wrapped text and multi-column page layouts can split imperfectly — check and adjust in Excel.'],['Does it work on scanned PDFs?','No. Scanned pages are images with no text to extract. Each such page is marked in the result so you know it was skipped.']]},
+{id:'pdf-to-powerpoint',cat:'office',icon:'slide',name:'PDF to PowerPoint',card:'Make one slide per PDF page with the page text.',desc:'Convert a PDF into slides — one slide for every page, holding its text.',steps:['Choose your PDF file.','Tap Convert to PowerPoint — each page becomes a slide.','Download the .pptx file and add your own design.'],faqs:[['Do the slides look like the PDF pages?','No. Slides hold the page text as plain text, without the original images, colours or layout. It is a starting point for a new presentation, not a visual copy.'],['How many pages can I convert?','Up to 100 pages. Longer PDFs should be split first with the Split PDF tool.']]}
+
 ];
 var POPULAR=['merge-pdf','compress-pdf','jpg-to-pdf','word-counter'];
 function toolById(id){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];return null;}
@@ -433,7 +451,7 @@ document.getElementById('searchInput').addEventListener('keydown',function(e){if
 
 /* ---------- static pages ---------- */
 var PAGES={
-about:{title:'About KitZivo',html:'<p>KitZivo is a free online tools website built around one simple idea: most everyday file jobs do not need your file to travel to a stranger server. Merging a contract, shrinking a photo for a job application, checking the words in an essay — these are small tasks, and modern browsers are powerful enough to do them right on your phone or computer.</p><h2>Who KitZivo is for</h2><p>Students preparing assignments, office workers handling forms and scans, small business owners sending documents to clients, and anyone who has ever been told a file is "too large to send". If a job can honestly be done in a browser, KitZivo aims to offer it free, without an account.</p><h2>How the browser-based processing works</h2><p>When you choose a file on KitZivo, the page code — already loaded on your device — reads and processes that file locally. PDF work uses the open-source pdf-lib and PDF.js libraries; image work uses your browser built-in canvas technology. There is no upload step, no queue, and no copy of your file on any server. Closing the tab removes everything from memory.</p><h2>What KitZivo is not</h2><p>KitZivo is not a replacement for professional desktop software. Very large files are limited by your device memory, and some heavy conversions are not offered at all rather than done poorly. Every tool page states its real limits honestly.</p><h2>Contact</h2><p>Questions and suggestions are welcome at <strong>alextoolnestfree@gmail.com</strong>.</p>'},
+about:{title:'About KitZivo',html:'<p>KitZivo is a free online tools website built around one simple idea: most everyday file jobs do not need your file to travel to a stranger server. Merging a contract, shrinking a photo for a job application, checking the words in an essay — these are small tasks, and modern browsers are powerful enough to do them right on your phone or computer.</p><h2>Who KitZivo is for</h2><p>Students preparing assignments, office workers handling forms and scans, small business owners sending documents to clients, and anyone who has ever been told a file is "too large to send". If a job can honestly be done in a browser, KitZivo aims to offer it free, without an account.</p><h2>How the browser-based processing works</h2><p>When you choose a file on KitZivo, the page code — already loaded on your device — reads and processes that file locally. PDF work uses the open-source pdf-lib and PDF.js libraries; Office conversions use the open-source SheetJS, Mammoth, docx, PptxGenJS and jsPDF libraries; image work uses your browser built-in canvas technology. There is no upload step, no queue, and no copy of your file on any server. Closing the tab removes everything from memory.</p><h2>What KitZivo is not</h2><p>KitZivo is not a replacement for professional desktop software. Very large files are limited by your device memory, and some heavy conversions are not offered at all rather than done poorly. Every tool page states its real limits honestly.</p><h2>Contact</h2><p>Questions and suggestions are welcome at <strong>alextoolnestfree@gmail.com</strong>.</p>'},
 contact:{title:'Contact KitZivo',html:'<p>The fastest way to reach the KitZivo project is by email:</p><p style="font-size:19px"><strong>alextoolnestfree@gmail.com</strong></p><h2>What to write about</h2><ul><li>A tool that failed on your file — please mention the tool name, your device and browser, and the file type (never send the file itself).</li><li>A tool you wish KitZivo had.</li><li>Anything unclear or wrong in a guide or tool description.</li></ul><h2>Please note</h2><p>KitZivo cannot recover files. Because files are processed only on your own device and never uploaded, we never see them and hold no copies. Always keep your original file safe. Replies are usually sent within a few working days.</p>'},
 privacy:{title:'Privacy Policy',html:'<p><em>Last updated: 26 December 2026.</em></p><h2>Your files</h2><p>KitZivo tools process files entirely inside your web browser. Your files are <strong>never uploaded</strong> to KitZivo servers — the site is served as static pages and has no facility to receive or store your files. Processing speed and supported file sizes depend on your device, browser and file. When you close the tab, the file data held in memory is released by your browser.</p><h2>Information we collect</h2><p>KitZivo does not require accounts and does not ask for your name, address or payment details. If you email us, we receive your email address and message, used only to reply.</p><h2>Cookies</h2><p>The tools themselves work without cookies. A small preference may be stored on your device to remember your cookie choice. If advertising is enabled, advertising partners (such as Google AdSense) may use cookies to serve and measure personalised or non-personalised ads. See the Cookie Policy for detail and opt-out routes.</p><h2>Analytics</h2><p>If privacy-respecting analytics are used, they measure page visits in aggregate (for example, which tools are popular) and never the contents of your files or text. Text you type into tools — including passwords you generate — is never transmitted.</p><h2>Advertising cookies and how to opt out</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user prior visits to this and other websites. You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com), or opt out of many third-party vendors cookies at aboutads.info. You can also block or delete cookies in your browser settings at any time; the tools will keep working.</p><h2>Children</h2><p>KitZivo is a general-purpose tools site and is not directed at children under 13.</p><h2>Changes and contact</h2><p>If this policy changes, the updated version will be posted on this page with a new date. Privacy questions: <strong>alextoolnestfree@gmail.com</strong>.</p>'},
 terms:{title:'Terms of Use',html:'<p><em>Last updated: 26 December 2026.</em></p><h2>Using KitZivo</h2><p>KitZivo provides free browser-based tools for personal and business everyday tasks. By using the site you agree to these terms. No account is required.</p><h2>Your responsibility</h2><ul><li>Only process files you own or are permitted to handle.</li><li>Keep a copy of your original files. KitZivo outputs are provided "as is"; always check a converted or compressed result before relying on it for something important.</li><li>Calculator results are estimates for general information, not professional, medical or financial advice.</li></ul><h2>Acceptable use</h2><p>Do not use KitZivo to infringe copyright or other rights, to create unlawful material, or to attempt to disrupt the site. Generated passwords are for your own accounts and lawful use.</p><h2>Availability and liability</h2><p>The site is provided free and may change or be unavailable at times. To the extent permitted by law, KitZivo is not liable for losses arising from use of the tools or reliance on their output. Nothing in these terms limits liability that cannot be limited by law.</p><h2>Contact</h2><p>Questions about these terms: <strong>alextoolnestfree@gmail.com</strong>.</p>'},
@@ -456,7 +474,7 @@ function fmtSize(b){if(b==null||isNaN(b))return '—';if(b<1024)return b+' B';if
 function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
 function tErr(msg){var e=document.getElementById('tErr');e.textContent=msg;e.classList.add('show');}
 function clearErr(){var e=document.getElementById('tErr');e.classList.remove('show');}
-var NEXT={'merge-pdf':'compress-pdf','split-pdf':'merge-pdf','compress-pdf':'pdf-to-jpg','jpg-to-pdf':'compress-pdf','pdf-to-jpg':'compress-image','rotate-pdf':'merge-pdf','compress-image':'resize-image','resize-image':'compress-image','crop-image':'compress-image','convert-image':'compress-image','heic-to-jpg':'compress-image','word-counter':'case-converter','case-converter':'word-counter','qr-generator':'password-generator','password-generator':'qr-generator'};
+var NEXT={'merge-pdf':'compress-pdf','split-pdf':'merge-pdf','compress-pdf':'pdf-to-jpg','jpg-to-pdf':'compress-pdf','pdf-to-jpg':'compress-image','rotate-pdf':'merge-pdf','compress-image':'resize-image','resize-image':'compress-image','crop-image':'compress-image','convert-image':'compress-image','heic-to-jpg':'compress-image','word-counter':'case-converter','case-converter':'word-counter','qr-generator':'password-generator','password-generator':'qr-generator','excel-to-pdf':'pdf-to-excel','pdf-to-excel':'excel-to-pdf','word-to-pdf':'pdf-to-word','pdf-to-word':'word-to-pdf','excel-to-word':'word-to-excel','word-to-excel':'excel-to-word','excel-to-powerpoint':'powerpoint-to-excel','powerpoint-to-excel':'excel-to-powerpoint','word-to-powerpoint':'powerpoint-to-word','powerpoint-to-word':'word-to-powerpoint','powerpoint-to-pdf':'pdf-to-powerpoint','pdf-to-powerpoint':'powerpoint-to-pdf'};
 var CURRENT_TOOL=null;
 function addNextStep(container){if(!CURRENT_TOOL)return;var nid=NEXT[CURRENT_TOOL];if(!nid)return;var nt=toolById(nid);if(!nt)return;var wrap=document.createElement('div');wrap.style.marginTop='16px';var lbl=document.createElement('div');lbl.style.cssText='color:var(--grey);font-size:13.5px;margin-bottom:8px';lbl.textContent='Next step';var nb=document.createElement('button');nb.className='btn btn-ghost';nb.textContent=nt.name+' →';nb.onclick=function(){openTool(nid);};wrap.appendChild(lbl);wrap.appendChild(nb);container.appendChild(wrap);}
 function tRes(win,sub,blob,name,btnLabel){
@@ -776,6 +794,513 @@ document.getElementById('pwHint').textContent='Strength: '+label+' — about '+b
 document.getElementById('tGo').onclick=gen;
 document.getElementById('pwCopy').onclick=function(){var t=document.getElementById('pwOut').textContent;if(navigator.clipboard&&t&&t!=='Tap Generate')navigator.clipboard.writeText(t);this.textContent='Copied ✓';var b=this;setTimeout(function(){b.textContent='Copy';},1600);};
 gen();};
+
+/* ================= OFFICE TOOLS ================= */
+/* Lazy loaders for the Office libraries (same hosts the CSP already allows) */
+function ensureXlsx(){return loadLib('xlsx','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',function(){return !!window.XLSX;});}
+function ensureMammoth(){return loadLib('mammoth','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',function(){return !!window.mammoth;});}
+function ensureDocx(){return loadLib('docx','https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js',function(){return !!window.docx;});}
+function ensurePptx(){return loadLib('pptxgen','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',function(){return !!window.PptxGenJS;});}
+function ensureJsPdf(){return loadLib('jspdf','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',function(){return !!(window.jspdf&&window.jspdf.jsPDF);}).then(function(){return loadLib('autotable','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',function(){return !!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable);});});}
+var XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+var DOCX_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+var PPTX_MIME='application/vnd.openxmlformats-officedocument.presentationml.presentation';
+function baseName(f){var n=(f&&f.name?f.name:'converted').replace(/\.[^.]+$/,'').replace(/[^\w\- ]+/g,'').trim();return n||'converted';}
+function trimRows(rows){
+  var r=rows.map(function(row){return (row||[]).map(function(c){return c==null?'':String(c);});});
+  while(r.length&&r[r.length-1].every(function(c){return !c.trim();}))r.pop();
+  var w=0;r.forEach(function(row){row.forEach(function(c,i){if(c.trim()&&i+1>w)w=i+1;});});
+  return r.map(function(row){var out=row.slice(0,w);while(out.length<w)out.push('');return out;});
+}
+function sheetName(name,used){
+  var n=String(name||'Sheet').replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31)||'Sheet';
+  var base=n,i=2;
+  while(used[n]){n=base.slice(0,27)+' ('+(i++)+')';}
+  used[n]=1;return n;
+}
+function xlsxSheets(buf){
+  var wb=XLSX.read(buf,{type:'array'});
+  return wb.SheetNames.map(function(n){
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:'',raw:false});
+    return {name:n,rows:trimRows(rows)};
+  });
+}
+function xlsxBlob(sheetList){
+  var wb=XLSX.utils.book_new();var used={};
+  sheetList.forEach(function(sh){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sh.rows),sheetName(sh.name,used));});
+  var out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  return new Blob([out],{type:XLSX_MIME});
+}
+/* Word (.docx) -> block list: headings, paragraphs, bullets, tables */
+async function docxBlocks(buf){
+  var r=await mammoth.convertToHtml({arrayBuffer:buf});
+  var d=new DOMParser().parseFromString(r.value,'text/html');
+  function tableOf(tbl){var rows=[];Array.prototype.forEach.call(tbl.rows,function(tr){var cells=[];Array.prototype.forEach.call(tr.cells,function(td){cells.push(td.textContent.replace(/\s+/g,' ').trim());});rows.push(cells);});return trimRows(rows);}
+  var blocks=[];
+  Array.prototype.forEach.call(d.body.childNodes,function(el){
+    if(el.nodeType!==1)return;
+    var tag=el.tagName.toLowerCase();
+    if(/^h[1-6]$/.test(tag)){var t=el.textContent.trim();if(t)blocks.push({type:'heading',level:parseInt(tag.charAt(1),10),text:t});}
+    else if(tag==='p'){var p=el.textContent.trim();if(p)blocks.push({type:'para',text:p});}
+    else if(tag==='ul'||tag==='ol'){Array.prototype.forEach.call(el.children,function(li){var lt=li.textContent.trim();if(lt)blocks.push({type:'bullet',text:lt});});}
+    else if(tag==='table'){var tb=tableOf(el);if(tb.length)blocks.push({type:'table',rows:tb});}
+  });
+  return blocks;
+}
+/* PowerPoint (.pptx) -> per-slide text lines + tables, read from the slide XML */
+async function pptxSlides(buf){
+  var zip=await JSZip.loadAsync(buf);
+  var names=Object.keys(zip.files).filter(function(n){return /^ppt\/slides\/slide\d+\.xml$/.test(n);});
+  names.sort(function(a,b){return parseInt(a.match(/slide(\d+)\.xml/)[1],10)-parseInt(b.match(/slide(\d+)\.xml/)[1],10);});
+  var slides=[];
+  for(var i=0;i<names.length;i++){
+    var xml=await zip.files[names[i]].async('string');
+    var d=new DOMParser().parseFromString(xml,'text/xml');
+    var tables=[];
+    Array.prototype.forEach.call(d.getElementsByTagName('a:tbl'),function(tbl){
+      var rows=[];
+      Array.prototype.forEach.call(tbl.getElementsByTagName('a:tr'),function(tr){
+        var cells=[];
+        Array.prototype.forEach.call(tr.getElementsByTagName('a:tc'),function(tc){
+          cells.push(Array.prototype.map.call(tc.getElementsByTagName('a:t'),function(t){return t.textContent;}).join('').replace(/\s+/g,' ').trim());
+        });
+        rows.push(cells);
+      });
+      rows=trimRows(rows);if(rows.length)tables.push(rows);
+    });
+    var lines=[];
+    Array.prototype.forEach.call(d.getElementsByTagName('a:p'),function(p){
+      var node=p,inTbl=false;
+      while(node){if(node.tagName==='a:tbl'){inTbl=true;break;}node=node.parentNode;}
+      if(inTbl)return;
+      var t=Array.prototype.map.call(p.getElementsByTagName('a:t'),function(x){return x.textContent;}).join('').replace(/\s+/g,' ').trim();
+      if(t)lines.push(t);
+    });
+    slides.push({lines:lines,tables:tables});
+  }
+  return slides;
+}
+/* PDF -> per-page text lines grouped by vertical position (pdf.js) */
+function pdfPageLines(items){
+  var arr=[];
+  items.forEach(function(it){if(it.str&&it.str.trim())arr.push({x:it.transform[4],y:it.transform[5],str:it.str});});
+  arr.sort(function(a,b){return (b.y-a.y)||(a.x-b.x);});
+  var lines=[];
+  arr.forEach(function(it){
+    var L=lines[lines.length-1];
+    if(L&&Math.abs(L.y-it.y)<=3)L.items.push(it);
+    else lines.push({y:it.y,items:[it]});
+  });
+  var out=[];
+  lines.forEach(function(L){
+    L.items.sort(function(a,b){return a.x-b.x;});
+    var text=L.items.map(function(i){return i.str;}).join(' ').replace(/\s+/g,' ').trim();
+    if(text)out.push({y:L.y,items:L.items,text:text});
+  });
+  return out;
+}
+async function pdfTextPages(buf){
+  var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  if(pdf.numPages>100)throw new Error('TOO_MANY_PAGES');
+  var pages=[];
+  for(var n=1;n<=pdf.numPages;n++){
+    var page=await pdf.getPage(n);
+    var tc=await page.getTextContent();
+    pages.push({lines:pdfPageLines(tc.items)});
+  }
+  return pages;
+}
+function pdfPageRows(lines){
+  var starts=[];
+  lines.forEach(function(L){L.items.forEach(function(it){starts.push(it.x);});});
+  starts.sort(function(a,b){return a-b;});
+  var cols=[];
+  starts.forEach(function(x){if(!cols.length||x-cols[cols.length-1]>14)cols.push(x);});
+  if(!cols.length)return lines.map(function(L){return [L.text];});
+  return lines.map(function(L){
+    var row=[];for(var i=0;i<cols.length;i++)row.push('');
+    L.items.forEach(function(it){
+      var ci=0;
+      for(var i=0;i<cols.length;i++){if(it.x>=cols[i]-6)ci=i;}
+      row[ci]=row[ci]?row[ci]+' '+it.str:it.str;
+    });
+    return row.map(function(c){return c.replace(/\s+/g,' ').trim();});
+  });
+}
+/* .docx building helpers (docx library) */
+function docxBorders(){
+  var D=window.docx;var b={style:D.BorderStyle.SINGLE,size:4,color:'C9CED6'};
+  return {top:b,bottom:b,left:b,right:b,insideHorizontal:b,insideVertical:b};
+}
+function docxTable(rows){
+  var D=window.docx;var w=0;
+  rows.forEach(function(r){if(r.length>w)w=r.length;});
+  return new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},borders:docxBorders(),rows:rows.map(function(r,ri){
+    var cells=[];
+    for(var i=0;i<w;i++){
+      var txt=r[i]==null?'':String(r[i]);
+      cells.push(new D.TableCell({children:[new D.Paragraph({children:[new D.TextRun({text:txt,bold:ri===0})]})]}));
+    }
+    return new D.TableRow({children:cells});
+  })});
+}
+async function docxBlob(children){
+  var D=window.docx;
+  var doc=new D.Document({sections:[{children:children}]});
+  return await D.Packer.toBlob(doc);
+}
+function docxHeading(text,level){
+  var D=window.docx;
+  return new D.Paragraph({heading:level===2?D.HeadingLevel.HEADING_2:D.HeadingLevel.HEADING_1,children:[new D.TextRun({text:text})]});
+}
+function docxPara(text,bold){
+  var D=window.docx;
+  return new D.Paragraph({children:[new D.TextRun({text:text,bold:!!bold})]});
+}
+/* jsPDF helpers */
+function jsPdfTable(doc,rows,y,margin){
+  var head=rows.length?[rows[0]]:[];var body=rows.slice(1);
+  doc.autoTable({head:head,body:body,startY:y,margin:{left:margin,right:margin},styles:{fontSize:8,cellPadding:3,overflow:'linebreak'},headStyles:{fillColor:[217,45,32],textColor:255,fontStyle:'bold'}});
+  return doc.lastAutoTable.finalY;
+}
+/* ---------- conversion cores: ArrayBuffer in, {blob|pptx, note} out ---------- */
+async function coreExcelToPdf(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var doc=null,totalRows=0;
+  sheets.forEach(function(sh,idx){
+    var cols=sh.rows.length?sh.rows[0].length:0;
+    var orient=cols>5?'landscape':'portrait';
+    if(!doc)doc=new window.jspdf.jsPDF({orientation:orient,unit:'pt',format:'a4'});
+    else doc.addPage('a4',orient);
+    var pw=doc.internal.pageSize.getWidth(),margin=36;
+    doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(36,36,36);
+    doc.text(sh.name,margin,42);
+    totalRows+=sh.rows.length;
+    if(!sh.rows.length){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('(This sheet is empty.)',margin,66);return;}
+    jsPdfTable(doc,sh.rows,54,margin);
+  });
+  return {blob:doc.output('blob'),note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalRows+' rows'};
+}
+async function coreExcelToWord(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var D=window.docx;var children=[];var totalRows=0;
+  sheets.forEach(function(sh,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    children.push(docxHeading(sh.name,1));
+    totalRows+=sh.rows.length;
+    if(sh.rows.length)children.push(docxTable(sh.rows));
+    else children.push(docxPara('(This sheet is empty.)'));
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalRows+' rows'};
+}
+async function coreExcelToPpt(buf){
+  var sheets=xlsxSheets(buf);
+  if(!sheets.length)throw new Error('EMPTY');
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  var totalSlides=0;
+  sheets.forEach(function(sh){
+    var rows=sh.rows;
+    if(!rows.length){
+      var s0=pptx.addSlide();totalSlides++;
+      s0.addText(sh.name,{x:0.5,y:0.35,w:12.3,h:0.7,fontSize:24,bold:true,color:'242424'});
+      s0.addText('This sheet is empty.',{x:0.5,y:1.3,w:12.3,h:0.6,fontSize:14,color:'595959'});
+      return;
+    }
+    var head=rows[0],body=rows.slice(1),per=14,chunks=[];
+    if(!body.length)chunks.push([]);
+    for(var i=0;i<body.length;i+=per)chunks.push(body.slice(i,i+per));
+    var ncols=head.length;
+    var colW=[];for(var c=0;c<ncols;c++)colW.push(12.3/ncols);
+    chunks.forEach(function(chunk,ci){
+      var s=pptx.addSlide();totalSlides++;
+      s.addText(sh.name+(ci>0?' (continued)':''),{x:0.5,y:0.3,w:12.3,h:0.65,fontSize:24,bold:true,color:'242424'});
+      var tbl=[head.map(function(h){return {text:String(h),options:{bold:true,fill:{color:'D92D20'},color:'FFFFFF'}};})];
+      chunk.forEach(function(r){tbl.push(r.map(function(c){return String(c);}));});
+      s.addTable(tbl,{x:0.5,y:1.15,w:12.3,colW:colW,fontSize:ncols>6?10:12,border:{pt:0.5,color:'D9DEE6'},valign:'middle'});
+    });
+  });
+  return {pptx:pptx,note:sheets.length+' sheet'+(sheets.length>1?'s':'')+' · '+totalSlides+' slides'};
+}
+async function coreWordToPdf(buf){
+  var blocks=await docxBlocks(buf);
+  var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+  var W=595.28,H=841.89,M=48,maxW=W-2*M,y=58;
+  function need(h){if(y+h>H-50){doc.addPage();y=58;}}
+  function write(text,size,bold,indent,before,after){
+    if(before)y+=before;
+    doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
+    var lines=doc.splitTextToSize(text,maxW-(indent||0));
+    lines.forEach(function(ln){need(size*1.4);doc.text(ln,M+(indent||0),y);y+=size*1.4;});
+    y+=(after==null?7:after);
+  }
+  var tables=0,paras=0;
+  if(!blocks.length)write('No readable text was found in this document.',11,false,0,0,0);
+  blocks.forEach(function(b){
+    if(b.type==='heading')write(b.text,b.level===1?17:b.level===2?14:12.5,true,0,8,7);
+    else if(b.type==='para'){write(b.text,11,false,0,0,7);paras++;}
+    else if(b.type==='bullet'){write('•  '+b.text,11,false,14,0,4);paras++;}
+    else if(b.type==='table'){need(40);y=jsPdfTable(doc,b.rows,y,M)+16;tables++;}
+  });
+  return {blob:doc.output('blob'),note:paras+' paragraphs'+(tables?' · '+tables+' table'+(tables>1?'s':''):'')};
+}
+async function coreWordToExcel(buf){
+  var blocks=await docxBlocks(buf);
+  var sheets=[];var texts=[];
+  blocks.forEach(function(b){
+    if(b.type==='table')sheets.push({name:'Table '+(sheets.length+1),rows:b.rows});
+    else if(b.text)texts.push([b.text]);
+  });
+  if(!sheets.length){
+    if(!texts.length)throw new Error('EMPTY');
+    return {blob:xlsxBlob([{name:'Text',rows:texts}]),note:'No tables found — '+texts.length+' text lines placed in one column'};
+  }
+  return {blob:xlsxBlob(sheets),note:sheets.length+' table'+(sheets.length>1?'s':'')+' → '+sheets.length+' sheet'+(sheets.length>1?'s':'')};
+}
+async function coreWordToPpt(buf){
+  var blocks=await docxBlocks(buf);
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  var slidesData=[];var cur=null;
+  function start(title){cur={title:title,items:[]};slidesData.push(cur);}
+  blocks.forEach(function(b){
+    if(b.type==='heading'&&b.level===1){start(b.text);}
+    else{
+      if(!cur)start('Document');
+      if(cur.items.length>=12)start(cur.title+' (continued)');
+      if(b.type==='table')b.rows.forEach(function(r){cur.items.push(r.join('  |  '));});
+      else if(b.text)cur.items.push(b.text);
+    }
+  });
+  if(!slidesData.length)start('Document');
+  slidesData.forEach(function(sd){
+    var s=pptx.addSlide();
+    s.addText(sd.title,{x:0.6,y:0.4,w:12.1,h:0.9,fontSize:28,bold:true,color:'242424'});
+    if(sd.items.length)s.addText(sd.items.map(function(t){return {text:t,options:{bullet:true,breakLine:true,fontSize:15}};}),{x:0.7,y:1.5,w:11.9,h:5.4,valign:'top',color:'333333'});
+    else s.addText('No further text on this slide.',{x:0.7,y:1.5,w:11.9,h:0.6,fontSize:15,color:'595959'});
+  });
+  return {pptx:pptx,note:slidesData.length+' slide'+(slidesData.length>1?'s':'')};
+}
+async function corePptxToPdf(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});
+  var W=841.89,H=595.28,M=44,maxW=W-2*M;
+  slides.forEach(function(sl,idx){
+    if(idx>0)doc.addPage('a4','landscape');
+    var y=54;
+    function need(h){if(y+h>H-44){/* one PDF page per slide by design; overflow is clipped honestly */}}
+    function write(text,size,bold,after){
+      doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(36,36,36);
+      var lines=doc.splitTextToSize(text,maxW);
+      lines.forEach(function(ln){if(y<H-40){doc.text(ln,M,y);y+=size*1.4;}});
+      y+=(after==null?6:after);
+    }
+    if(!sl.lines.length&&!sl.tables.length){write('Slide '+(idx+1),16,true,8);write('(No text on this slide.)',11.5,false,0);}
+    else{
+      sl.lines.forEach(function(ln,i){write(ln,i===0?16:11.5,i===0,i===0?10:5);});
+      sl.tables.forEach(function(tb){if(y<H-90)y=jsPdfTable(doc,tb,y,M)+14;});
+    }
+  });
+  return {blob:doc.output('blob'),note:slides.length+' slide'+(slides.length>1?'s':'')+' → '+slides.length+' pages'};
+}
+async function corePptxToWord(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var D=window.docx;var children=[];
+  slides.forEach(function(sl,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    children.push(docxHeading('Slide '+(idx+1),1));
+    if(!sl.lines.length&&!sl.tables.length)children.push(docxPara('(No text on this slide.)'));
+    sl.lines.forEach(function(ln,i){children.push(docxPara(ln,i===0));});
+    sl.tables.forEach(function(tb){children.push(docxTable(tb));});
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:slides.length+' slide'+(slides.length>1?'s':'')};
+}
+async function corePptxToExcel(buf){
+  var slides=await pptxSlides(buf);
+  if(!slides.length)throw new Error('EMPTY');
+  var sheets=slides.map(function(sl,idx){
+    var rows=[];
+    sl.tables.forEach(function(tb,ti){if(ti>0)rows.push([]);tb.forEach(function(r){rows.push(r);});});
+    if(!rows.length)rows=sl.lines.map(function(l){return [l];});
+    if(!rows.length)rows=[['(No text on this slide.)']];
+    return {name:'Slide '+(idx+1),rows:rows};
+  });
+  return {blob:xlsxBlob(sheets),note:slides.length+' slide'+(slides.length>1?'s':'')+' → '+sheets.length+' sheets'};
+}
+async function corePdfToWord(buf){
+  var pages=await pdfTextPages(buf);
+  var D=window.docx;var children=[];var totalLines=0;
+  pages.forEach(function(pg,idx){
+    if(idx>0)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    if(!pg.lines.length)children.push(docxPara('(No text found on this page — it may be a scanned image.)'));
+    pg.lines.forEach(function(L){children.push(docxPara(L.text));totalLines++;});
+  });
+  var blob=await docxBlob(children);
+  return {blob:blob,note:pages.length+' page'+(pages.length>1?'s':'')+' · '+totalLines+' lines of text'};
+}
+async function corePdfToExcel(buf){
+  var pages=await pdfTextPages(buf);
+  var sheets=pages.map(function(pg,idx){
+    if(!pg.lines.length)return {name:'Page '+(idx+1),rows:[['(No text found on this page — it may be a scanned image.)']]};
+    return {name:'Page '+(idx+1),rows:pdfPageRows(pg.lines)};
+  });
+  return {blob:xlsxBlob(sheets),note:pages.length+' page'+(pages.length>1?'s':'')+' → '+sheets.length+' sheets'};
+}
+async function corePdfToPpt(buf){
+  var pages=await pdfTextPages(buf);
+  var pptx=new PptxGenJS();
+  pptx.defineLayout({name:'KZ_WIDE',width:13.33,height:7.5});pptx.layout='KZ_WIDE';
+  pages.forEach(function(pg,idx){
+    var s=pptx.addSlide();
+    s.addText('Page '+(idx+1),{x:0.6,y:0.35,w:12.1,h:0.7,fontSize:24,bold:true,color:'242424'});
+    if(!pg.lines.length)s.addText('No text found on this page — it may be a scanned image.',{x:0.7,y:1.3,w:11.9,h:0.6,fontSize:14,color:'595959'});
+    else{
+      var fs=pg.lines.length>36?11:13;
+      s.addText(pg.lines.map(function(L){return {text:L.text,options:{breakLine:true,fontSize:fs}};}),{x:0.7,y:1.25,w:11.9,h:5.8,valign:'top',color:'333333'});
+    }
+  });
+  return {pptx:pptx,note:pages.length+' page'+(pages.length>1?'s':'')+' → '+pages.length+' slides'};
+}
+/* ---------- shared UI wiring for the Office converters ---------- */
+function officeInit(opts){
+  var file=null;
+  bindDrop(function(f){file=f[0];listFiles([file],function(){file=null;});clearErr();});
+  document.getElementById('tGo').onclick=async function(){
+    clearErr();
+    if(!file){tErr('Please choose a file first.');return;}
+    if(file.size>opts.maxMB*1048576){tErr('That file is too large (over '+opts.maxMB+' MB) for in-browser conversion on most devices. Please choose a smaller file.');return;}
+    var ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(opts.exts.indexOf(ext)<0){tErr(opts.extMsg);return;}
+    var btn=this;btn.disabled=true;var old=btn.textContent;btn.textContent='Converting…';prog(12);
+    try{await opts.run(file);}
+    catch(e){
+      prog(null);
+      if(e&&e.message==='TOO_MANY_PAGES')tErr('That PDF has over 100 pages. Please choose a PDF with 100 pages or fewer.');
+      else if(e&&e.message==='EMPTY')tErr('No readable content was found in this file. It may be empty, protected or in an older format.');
+      else tErr(opts.failMsg);
+    }
+    btn.disabled=false;btn.textContent=old;
+  };
+}
+function officeRes(file,out,outName,btnLabel,verb){
+  prog(100);
+  var wt=winText(file.size,out.blob?out.blob.size:0);
+  var sub=out.note||'';
+  if(wt)sub+=(sub?' · ':'')+wt;
+  tRes(verb,sub,out.blob,outName,btnLabel);
+}
+async function officePptxRes(file,out,outName,btnLabel,verb){
+  var blob=await out.pptx.write({outputType:'blob'});
+  if(!(blob instanceof Blob))blob=new Blob([blob],{type:PPTX_MIME});
+  officeRes(file,{blob:blob,note:out.note},outName,btnLabel,verb);
+}
+var ACCEPT_XLSX='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xlsx,.xls';
+var ACCEPT_DOCX='application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx';
+var ACCEPT_PPTX='application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx';
+var NOTE_STYLE='text-align:left;margin-top:14px';
+
+/* ---------- Office: Excel to PDF ---------- */
+TPL['excel-to-pdf']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['excel-to-pdf']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensureJsPdf();prog(40);
+  var out=await coreExcelToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','Excel file converted to PDF');
+}});};
+
+/* ---------- Office: Excel to Word ---------- */
+TPL['excel-to-word']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['excel-to-word']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensureDocx();prog(40);
+  var out=await coreExcelToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','Excel file converted to Word');
+}});};
+
+/* ---------- Office: Excel to PowerPoint ---------- */
+TPL['excel-to-powerpoint']=dropHTML(ACCEPT_XLSX,false,'Choose an Excel file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: each sheet becomes one or more slides holding its table (about 14 rows per slide). Charts, images and cell colours are not carried over.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['excel-to-powerpoint']=function(){officeInit({maxMB:25,exts:['xlsx','xls'],extMsg:'Please choose an Excel file (.xlsx or .xls).',failMsg:'That file could not be read as an Excel workbook. It may be damaged or password-protected.',run:async function(file){
+  await ensureXlsx();await ensurePptx();prog(40);
+  var out=await coreExcelToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','Excel file converted to PowerPoint');
+}});};
+
+/* ---------- Office: Word to PDF ---------- */
+TPL['word-to-pdf']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: the PDF uses a clean, simplified layout — headings, paragraphs, lists and tables are kept, but exact Word fonts, styling, images and page breaks are not reproduced.</p><div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['word-to-pdf']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensureJsPdf();prog(40);
+  var out=await coreWordToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','Word document converted to PDF');
+}});};
+
+/* ---------- Office: Word to Excel ---------- */
+TPL['word-to-excel']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: this tool looks for tables in your document — each table becomes its own Excel sheet. If the document has no tables, its text is placed in a single column instead.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['word-to-excel']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensureXlsx();prog(40);
+  var out=await coreWordToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','Word document converted to Excel');
+}});};
+
+/* ---------- Office: Word to PowerPoint ---------- */
+TPL['word-to-powerpoint']=dropHTML(ACCEPT_DOCX,false,'Choose a Word file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: slides are built from your headings — each main heading starts a new slide and the text under it becomes bullet points. Images and tables become plain text lines.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['word-to-powerpoint']=function(){officeInit({maxMB:25,exts:['docx'],extMsg:'Please choose a Word .docx file. Older .doc files are not supported — in Word, use Save As and choose the .docx format first.',failMsg:'That file could not be read as a Word document. It may be damaged, protected, or an older .doc file.',run:async function(file){
+  await ensureMammoth();await ensurePptx();prog(40);
+  var out=await coreWordToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','Word document converted to PowerPoint');
+}});};
+
+/* ---------- Office: PowerPoint to PDF ---------- */
+TPL['powerpoint-to-pdf']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: this creates a text-based PDF — one page per slide with the slide text and tables. Slide designs, backgrounds, images and charts are not included.</p><div class="action"><button class="btn" id="tGo">Convert to PDF</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-pdf']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureJsPdf();prog(40);
+  var out=await corePptxToPdf(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.pdf','Download PDF','PowerPoint converted to PDF');
+}});};
+
+/* ---------- Office: PowerPoint to Word ---------- */
+TPL['powerpoint-to-word']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: the document holds each slide\u2019s text and tables, one slide after another. Slide designs, images and speaker notes are not included.</p><div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-word']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureDocx();prog(40);
+  var out=await corePptxToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','PowerPoint converted to Word');
+}});};
+
+/* ---------- Office: PowerPoint to Excel ---------- */
+TPL['powerpoint-to-excel']=dropHTML(ACCEPT_PPTX,false,'Choose a PowerPoint file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: tables found on a slide become proper spreadsheet rows. Other slide text is placed in a single column on that slide\u2019s sheet.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['powerpoint-to-excel']=function(){officeInit({maxMB:25,exts:['pptx'],extMsg:'Please choose a PowerPoint .pptx file. Older .ppt files are not supported — in PowerPoint, use Save As and choose the .pptx format first.',failMsg:'That file could not be read as a PowerPoint presentation. It may be damaged, protected, or an older .ppt file.',run:async function(file){
+  await ensureZip();await ensureXlsx();prog(40);
+  var out=await corePptxToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','PowerPoint converted to Excel');
+}});};
+
+/* ---------- Office: PDF to Word ---------- */
+TPL['pdf-to-word']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: only the text is carried over, page by page in reading order. Columns, images and the original layout are not preserved, and scanned-image PDFs contain no text to convert.</p><div class="action"><button class="btn" id="tGo">Convert to Word</button></div>'+FILE_NOTE;
+INIT['pdf-to-word']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensureDocx();prog(40);
+  var out=await corePdfToWord(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.docx','Download Word File','PDF converted to Word');
+}});};
+
+/* ---------- Office: PDF to Excel ---------- */
+TPL['pdf-to-excel']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: columns are rebuilt from the position of the text on each page. Tidy, table-style PDFs work best; merged cells, multi-column layouts and scanned images will not convert cleanly.</p><div class="action"><button class="btn" id="tGo">Convert to Excel</button></div>'+FILE_NOTE;
+INIT['pdf-to-excel']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensureXlsx();prog(40);
+  var out=await corePdfToExcel(await file.arrayBuffer());
+  officeRes(file,out,baseName(file)+'.xlsx','Download Excel File','PDF converted to Excel');
+}});};
+
+/* ---------- Office: PDF to PowerPoint ---------- */
+TPL['pdf-to-powerpoint']=dropHTML('application/pdf',false,'Choose a PDF file')+'<p class="privacy-line" style="'+NOTE_STYLE+'">Honest note: each PDF page becomes one slide holding that page\u2019s text. Images, colours and the original page layout are not carried over.</p><div class="action"><button class="btn" id="tGo">Convert to PowerPoint</button></div>'+FILE_NOTE;
+INIT['pdf-to-powerpoint']=function(){officeInit({maxMB:60,exts:['pdf'],extMsg:'Please choose a PDF file.',failMsg:'That file could not be read as a PDF. It may be protected or damaged.',run:async function(file){
+  await ensurePdfJs();await ensurePptx();prog(40);
+  var out=await corePdfToPpt(await file.arrayBuffer());
+  await officePptxRes(file,out,baseName(file)+'.pptx','Download PowerPoint File','PDF converted to PowerPoint');
+}});};
+
 
 /* ---------- open tool ---------- */
 function openTool(id){var t=toolById(id);if(!t)return;CURRENT_TOOL=id;pushRecent(id);

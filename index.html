@@ -222,6 +222,29 @@
       .cat-row .cnote { color: var(--muted); font-size: 0.88rem; margin-left: auto; text-align: right; }
       .cat-row .arr { color: var(--green); font-weight: 700; flex: none; font-size: 1.05rem; }
 
+      /* Current Lots */
+      .lot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .lot-card { border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+      .lot-photo { border-bottom: 1px solid var(--line-soft); background: var(--panel); }
+      .lot-photo img { width: 100%; height: 190px; object-fit: cover; }
+      .lot-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+      .lot-cat {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); margin: 0 0 6px;
+      }
+      .lot-title { margin: 0 0 12px; font-size: 1.08rem; font-weight: 700; color: var(--slate); line-height: 1.3; }
+      .lot-meta { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 10px 0; display: grid; gap: 6px; margin: 0 0 12px; }
+      .lot-meta .mrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.9rem; }
+      .lot-meta .mk {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; font-weight: 500;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); flex: none;
+      }
+      .lot-meta .mv { font-weight: 600; color: var(--slate); text-align: right; }
+      .lot-specs { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+      .lot-card .btn { margin-top: auto; width: 100%; }
+      @media (max-width: 920px) { .lot-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .lot-grid { grid-template-columns: 1fr; } }
+
       /* About */
       .about-card {
         border: 1px solid var(--line); background: #fff;
@@ -618,6 +641,18 @@
         </div>
       </section>
 
+      <!-- Current Lots -->
+      <section id="current-lots" style="display: none">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-label">Current Lots</p>
+            <h2>Verified stock available now</h2>
+            <p>Each lot listed here has passed our verification standard &mdash; packing list checked and brand status confirmed in writing. Supplier details are shared only under a signed agreement. Request the full lot file for the complete specification, packing details and terms.</p>
+          </div>
+          <div class="lot-grid" id="lot-grid"></div>
+        </div>
+      </section>
+
       <!-- About -->
       <section id="about">
         <div class="wrap">
@@ -776,6 +811,62 @@
           done.textContent = "Your email app should now open with the enquiry addressed to info@kitzivo.com — just press send there.";
           done.classList.add("show");
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        // Current Lots data — one entry per VERIFIED lot only.
+        // While this array is empty, the Current Lots section stays
+        // completely hidden. Entry fields:
+        // photo, alt, category, title, quantity, price, location, specs.
+        // Never add a supplier name or supplier contact here.
+        var CURRENT_LOTS = [];
+
+        var section = document.getElementById("current-lots");
+        var grid = document.getElementById("lot-grid");
+        if (!section || !grid || !CURRENT_LOTS.length) { return; }
+
+        function el(tag, cls, text) {
+          var node = document.createElement(tag);
+          if (cls) { node.className = cls; }
+          if (text != null) { node.textContent = text; }
+          return node;
+        }
+        function metaRow(key, value) {
+          var row = el("div", "mrow");
+          row.appendChild(el("span", "mk", key));
+          row.appendChild(el("span", "mv", value));
+          return row;
+        }
+
+        CURRENT_LOTS.forEach(function (lot) {
+          var card = el("article", "lot-card");
+          if (lot.photo) {
+            var photoWrap = el("div", "lot-photo");
+            var img = document.createElement("img");
+            img.src = lot.photo;
+            img.alt = lot.alt || lot.title || "";
+            img.loading = "lazy";
+            photoWrap.appendChild(img);
+            card.appendChild(photoWrap);
+          }
+          var body = el("div", "lot-body");
+          body.appendChild(el("p", "lot-cat", lot.category));
+          body.appendChild(el("h3", "lot-title", lot.title));
+          var meta = el("div", "lot-meta");
+          meta.appendChild(metaRow("Quantity", lot.quantity));
+          meta.appendChild(metaRow("Price", lot.price));
+          meta.appendChild(metaRow("Location", lot.location));
+          body.appendChild(meta);
+          if (lot.specs) { body.appendChild(el("p", "lot-specs", lot.specs)); }
+          var btn = el("a", "btn btn-green", "Request the full lot file");
+          btn.href = "#contact";
+          body.appendChild(btn);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+
+        section.style.display = "";
       })();
     </script>
   </body>

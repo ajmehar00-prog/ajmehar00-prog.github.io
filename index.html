@@ -820,7 +820,16 @@
         // completely hidden. Entry fields:
         // photo, alt, category, title, quantity, price, location, specs.
         // Never add a supplier name or supplier contact here.
-        var CURRENT_LOTS = [];
+        var CURRENT_LOTS = [
+          {
+            category: "Garments",
+            title: "Men's Black T-Shirts",
+            quantity: "21,774 pcs",
+            price: "On request",
+            location: "Bangladesh",
+            specs: "Men's black crew-neck T-shirts, non-branded — label changing available. Full lot file available on request."
+          }
+        ];
 
         var section = document.getElementById("current-lots");
         var grid = document.getElementById("lot-grid");
